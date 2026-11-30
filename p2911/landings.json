@@ -1,0 +1,118 @@
+{
+ "source": "chủ nhà 29/11/2026 08:47Z (Telegram): \"có\" – trả lời câu hỏi 08:15Z \"có lát gạch luôn chiếu tới thang sắt T2/T3 không ạ?\" · HỦY 11:47Z: chủ nhà \"chỗ hành lang ốp ra ngoài sắt làm gì\" + \"ko đang nói chỗ ốp gạch ad65077\" → không lát trên chiếu thép (xem cancelled_1147)",
+ "finish": "gach_terrazzo_ad65077",
+ "finish_txt": "lát gạch terrazzo AD65077 600×600 mờ liền với hành lang (chủ nhà 29/11)",
+ "build_note": "cần mặt sàn thép kín (thép tấm/tôn) + lớp lót (tấm xi măng 12–18 mm hoặc vữa mỏng) rồi keo + gạch; mặt gạch chiếu = mặt gạch hành lang, bậc cuối cao bằng các bậc khác (hạ bản chiếu theo chiều dày lớp lát); KS kiểm thêm tải lớp lát ≈ 50–100 kg/m²",
+ "items": [],
+ "views": [],
+ "cancelled_1147": {
+  "source": "chủ nhà 29/11/2026 11:42Z (Telegram): \"chỗ hành lang ốp ra ngoài sắt làm gì\" + 11:47Z \"ko đang nói chỗ ốp gạch ad65077\"",
+  "read_as": "bỏ lát AD65077 trên cả 3 chiếu thang sắt – chiếu giữ mặt thép (nan / tấm thép như cũ), gạch AD65077 dừng ở mép hành lang T2-14 / ban công T3-12",
+  "items": [
+   {
+    "id": 479,
+    "fl": "T2",
+    "ref": "TOI-T2",
+    "old": [
+     15.9,
+     -7.9,
+     3.5,
+     16.8,
+     -7.0,
+     3.6
+    ],
+    "area": 0.81
+   },
+   {
+    "id": 480,
+    "fl": "T2",
+    "ref": "TOI-T2-MOI",
+    "old": [
+     16.8,
+     -7.9,
+     3.5,
+     18.95,
+     -7.0,
+     3.6
+    ],
+    "area": 1.935
+   },
+   {
+    "id": 481,
+    "fl": "T3",
+    "ref": "TOI-T3",
+    "old": [
+     15.9,
+     -7.9,
+     7.1,
+     16.8,
+     -7.0,
+     7.2
+    ],
+    "area": 0.81
+   }
+  ],
+  "views": [
+   {
+    "id": "chieu-toi-t2",
+    "name": "Chiếu tới thang sắt T2 – lát gạch AD65077 liền lối đi trước văn phòng",
+    "pos": [
+     20.6,
+     -4.6,
+     8.2
+    ],
+    "target": [
+     16.9,
+     -7.5,
+     3.7
+    ],
+    "show_up_to": "T2",
+    "layers_on": [],
+    "cut": {
+     "mode": "none"
+    },
+    "clip_z": 6.3,
+    "bb": [
+     14.6,
+     -9.9,
+     3.4,
+     19.0,
+     -6.4,
+     4.8
+    ],
+    "p2911": true,
+    "note": "ẩn phần trên +2,70 · chiếu tới TOI-T2 0,90×0,90 + TOI-T2-MOI 2,15×0,90 lát AD65077 600×600 như hành lang (chủ nhà 29/11) · bậc thang vẫn nan thép"
+   },
+   {
+    "id": "chieu-toi-t3",
+    "name": "Chiếu tới thang sắt T3 – lát gạch AD65077 liền ban công trước căn G",
+    "pos": [
+     20.6,
+     -4.6,
+     11.8
+    ],
+    "target": [
+     16.2,
+     -7.5,
+     7.3
+    ],
+    "show_up_to": "T3",
+    "layers_on": [],
+    "cut": {
+     "mode": "none"
+    },
+    "clip_z": 9.9,
+    "bb": [
+     14.6,
+     -9.9,
+     7.0,
+     17.2,
+     -6.4,
+     8.4
+    ],
+    "p2911": true,
+    "note": "ẩn phần trên +2,70 · chiếu tới TOI-T3 0,90×0,90 lát AD65077 600×600 liền ban công T3-12 (chủ nhà 29/11)"
+   }
+  ]
+ }
+}

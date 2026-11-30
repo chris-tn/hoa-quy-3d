@@ -1,0 +1,2315 @@
+{
+ "system": "cap",
+ "source": "HO SO THI CONG 20.5.2023.pdf",
+ "calibration": {
+  "61": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.03207911,
+     0.0,
+     -8.04724636
+    ],
+    [
+     0.0,
+     -0.03208213,
+     7.73467972
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0007,
+   "refs": [
+    "grid 1*/C",
+    "grid 1*/B",
+    "grid 1*/A",
+    "grid 1/C",
+    "grid 1/B",
+    "grid 1/A",
+    "grid 2/C",
+    "grid 2/B",
+    "grid 2/A",
+    "grid 3/C",
+    "grid 3/B",
+    "grid 3/A",
+    "grid 4/C",
+    "grid 4/B",
+    "grid 4/A",
+    "grid 5/C",
+    "grid 5/B",
+    "grid 5/A",
+    "check: cột 1*/A góc ngoài → (-0.002, -10.000); scene cột 265 (−0.003, −10.003) → sai 0.003 m"
+   ]
+  },
+  "62": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.03207911,
+     0.0,
+     -8.04724636
+    ],
+    [
+     0.0,
+     -0.03208213,
+     7.73467972
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0007,
+   "refs": [
+    "grid 1*/C",
+    "grid 1*/B",
+    "grid 1*/A",
+    "grid 1/C",
+    "grid 1/B",
+    "grid 1/A",
+    "grid 2/C",
+    "grid 2/B",
+    "grid 2/A",
+    "grid 3/C",
+    "grid 3/B",
+    "grid 3/A",
+    "grid 4/C",
+    "grid 4/B",
+    "grid 4/A",
+    "grid 5/C",
+    "grid 5/B",
+    "grid 5/A",
+    "check: đỉnh nét gần góc 1*/A nhất → (-0.002, -10.000), sai 0.002 m"
+   ]
+  },
+  "63": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.03207911,
+     0.0,
+     -8.04724636
+    ],
+    [
+     0.0,
+     -0.03208213,
+     7.73467972
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0007,
+   "refs": [
+    "grid 1*/C",
+    "grid 1*/B",
+    "grid 1*/A",
+    "grid 1/C",
+    "grid 1/B",
+    "grid 1/A",
+    "grid 2/C",
+    "grid 2/B",
+    "grid 2/A",
+    "grid 3/C",
+    "grid 3/B",
+    "grid 3/A",
+    "grid 4/C",
+    "grid 4/B",
+    "grid 4/A",
+    "grid 5/C",
+    "grid 5/B",
+    "grid 5/A",
+    "check: đỉnh nét gần góc 1*/A nhất → (-0.002, -10.000), sai 0.002 m"
+   ]
+  },
+  "67": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.03207911,
+     0.0,
+     -8.04724636
+    ],
+    [
+     0.0,
+     -0.03208213,
+     7.73467972
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0007,
+   "refs": [
+    "grid 1*/C",
+    "grid 1*/B",
+    "grid 1*/A",
+    "grid 1/C",
+    "grid 1/B",
+    "grid 1/A",
+    "grid 2/C",
+    "grid 2/B",
+    "grid 2/A",
+    "grid 3/C",
+    "grid 3/B",
+    "grid 3/A",
+    "grid 4/C",
+    "grid 4/B",
+    "grid 4/A",
+    "grid 5/C",
+    "grid 5/B",
+    "grid 5/A",
+    "check: đỉnh nét gần góc 1*/A nhất → (-0.002, -10.000), sai 0.002 m"
+   ]
+  },
+  "69": {
+   "affine_px_or_pt_to_xy": [
+    [
+     -0.01283079,
+     0.0,
+     13.55437435
+    ],
+    [
+     0.0,
+     0.01283266,
+     -11.42264468
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0001,
+   "refs": [
+    "tờ chi tiết, không có lưới trục: khung ngoài 2100×1800 + khung trong 1700×1400 của M.B BỂ NƯỚC NGẦM ↔ bể trên p67 (x 3,20–5,30, y −9,80…−8,00; lòng 3,40–5,10, −9,60…−8,20)",
+    "xoay 180° (vị trí lỗ Đ3 theo x trùng p67 3,60–4,20 chỉ khi xoay 180°); tỉ lệ 1 m = 77,94 pt (≈1:25 trên A3 thu nhỏ)"
+   ]
+  }
+ },
+ "legend": [
+  {
+   "symbol": "C – nét liền đậm có chấm tròn",
+   "meaning_vi": "Ống cấp nước lạnh",
+   "type": "ong_cap_chinh / ong_cap_nhanh"
+  },
+  {
+   "symbol": "CB – nét đứt dài",
+   "meaning_vi": "Ống bơm nước lên bồn",
+   "type": "ong_bom_len_bon (và ong_hut_bom: đoạn hút từ bể về máy bơm, cùng nét)"
+  },
+  {
+   "symbol": "TP1 – nét gạch chấm",
+   "meaning_vi": "Ống thoát phân D90",
+   "type": "(hệ thoát nước – không số hoá ở đây)"
+  },
+  {
+   "symbol": "TB – nét đứt",
+   "meaning_vi": "Ống thoát bẩn D60",
+   "type": "(hệ thoát nước – không số hoá ở đây)"
+  },
+  {
+   "symbol": "nét răng cưa đậm (không có trong bảng ghi chú)",
+   "meaning_vi": "Ống cấp nước nóng D25 từ bình nóng lạnh",
+   "type": "ong_cap_nong"
+  },
+  {
+   "symbol": "chữ NN trong khung nét đứt bo góc",
+   "meaning_vi": "Bình nóng lạnh (máy nước nóng)",
+   "type": "may_nuoc_nong"
+  },
+  {
+   "symbol": "vòng tròn + ô chữ nhật gạch chéo trên ống (ĐỒNG HỒ NƯỚC)",
+   "meaning_vi": "Đồng hồ nước + van khoá",
+   "type": "dong_ho_nuoc / van"
+  },
+  {
+   "symbol": "ô chữ nhật gạch chéo kèm cuộn dây (MÁY BƠM)",
+   "meaning_vi": "Máy bơm",
+   "type": "may_bom"
+  },
+  {
+   "symbol": "ký hiệu vòi + chữ VÒI RỬA",
+   "meaning_vi": "Vòi rửa",
+   "type": "voi"
+  },
+  {
+   "symbol": "khung nét đứt đậm 2 lớp (thành 200)",
+   "meaning_vi": "Bể nước ngầm",
+   "type": "be_nuoc_ngam"
+  },
+  {
+   "symbol": "ô vuông gạch chéo trong bể",
+   "meaning_vi": "Lỗ thăm / tấm đan Đ3 600×600",
+   "type": "lo_tham"
+  },
+  {
+   "symbol": "bồn trụ nằm có đai (BỒN INOX 1500L)",
+   "meaning_vi": "Bồn nước inox 1500 L trên mái",
+   "type": "bon_nuoc"
+  },
+  {
+   "symbol": "C1-D34PVC / CB-D27PVC (bảng nhãn ống đứng)",
+   "meaning_vi": "Ống đứng cấp nước từ bồn / ống đứng bơm lên bồn",
+   "type": "riser ong_cap_chinh / ong_bom_len_bon"
+  },
+  {
+   "symbol": "ký hiệu lavabo, bồn cầu, sen, bồn tắm, chậu bếp (kiến trúc)",
+   "meaning_vi": "Thiết bị dùng nước (điểm cấp)",
+   "type": "lavabo / bon_cau / sen_tam / bon_tam / chau_rua_bep / may_giat / may_say / binh_loc_nuoc"
+  }
+ ],
+ "items": [
+  {
+   "id": "cap-1",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "SITE",
+   "pts": [
+    [
+     23.03,
+     -9.66,
+     -0.9
+    ],
+    [
+     20.6,
+     -9.66,
+     -0.9
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "NƯỚC CẤP THUỶ CỤC",
+   "page": 61,
+   "uncertain": true,
+   "note": "Đấu nối nước thuỷ cục từ phía đường (vỉa hè, ngoài ranh trục 5); đoạn trước đồng hồ không ghi Ø – lấy D27 như sau đồng hồ. Ống vẽ liền qua van khoá (20,96–21,25) và đồng hồ (20,60–20,90), nên đoạn này kéo tới 20,60, nối liền với cap-4."
+  },
+  {
+   "id": "cap-2",
+   "kind": "point",
+   "type": "van",
+   "fl": "SITE",
+   "pts": [
+    [
+     21.105,
+     -9.66,
+     -0.9
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "Van khoá cạnh đồng hồ (ô chữ nhật gạch chéo 20,96–21,25)."
+  },
+  {
+   "id": "cap-3",
+   "kind": "point",
+   "type": "dong_ho_nuoc",
+   "fl": "SITE",
+   "pts": [
+    [
+     20.775,
+     -9.66,
+     -0.9
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "ĐỒNG HỒ NƯỚC",
+   "page": 61,
+   "uncertain": false,
+   "note": "Đồng hồ nước ngoài ranh lô (x≈20,6–20,9, vỉa hè) – cao độ giả định −0,90 (hộp đồng hồ âm)."
+  },
+  {
+   "id": "cap-4",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "SITE",
+   "pts": [
+    [
+     20.6,
+     -9.66,
+     -0.9
+    ],
+    [
+     15.0,
+     -9.66,
+     -0.9
+    ],
+    [
+     15.0,
+     -9.66,
+     -0.35
+    ],
+    [
+     4.04,
+     -9.66,
+     -0.35
+    ],
+    [
+     3.9,
+     -9.3,
+     -0.35
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "D27",
+   "page": 61,
+   "uncertain": false,
+   "note": "Ống cấp nước thuỷ cục dọc trục A (cách ranh 0,34 m), mũi tên chảy về bể nước ngầm; vào bể tại lỗ thăm Đ3. Ngoài sân (x>15) chôn −0,90, trong nhà (x<15) dưới nền −0,35 (bước đứng tại x=15 là giả định cao độ). Điểm cuối dời theo vị trí lỗ thăm p67 (p61 vẽ tại x 3,70)."
+  },
+  {
+   "id": "cap-5",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "SITE",
+   "pts": [
+    [
+     19.69,
+     -9.66,
+     -0.9
+    ],
+    [
+     19.69,
+     -0.06,
+     -0.9
+    ],
+    [
+     12.04,
+     -0.06,
+     -0.9
+    ],
+    [
+     12.04,
+     -0.15,
+     -0.9
+    ],
+    [
+     12.04,
+     -0.15,
+     0.0
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "D27",
+   "page": 61,
+   "uncertain": false,
+   "note": "Nhánh nước thuỷ cục dọc tường rào mặt tiền (trục 5) rồi dọc ranh trục C tới vòi rửa sân vườn."
+  },
+  {
+   "id": "cap-6",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "SITE",
+   "pts": [
+    [
+     17.98,
+     -0.06,
+     -0.9
+    ],
+    [
+     17.98,
+     -0.15,
+     -0.9
+    ],
+    [
+     17.98,
+     -0.15,
+     0.0
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "Ø nhánh không ghi riêng – lấy theo tuyến D27 trên bản vẽ"
+  },
+  {
+   "id": "cap-7",
+   "kind": "point",
+   "type": "voi",
+   "fl": "SITE",
+   "pts": [
+    [
+     12.04,
+     -0.15,
+     0.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "VÒI RỬA",
+   "page": 61,
+   "uncertain": false,
+   "note": "Vòi rửa sân vườn – cao ~0,6 m trên sân (−0,60)."
+  },
+  {
+   "id": "cap-8",
+   "kind": "point",
+   "type": "voi",
+   "fl": "SITE",
+   "pts": [
+    [
+     17.98,
+     -0.15,
+     0.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "VÒI RỬA",
+   "page": 61,
+   "uncertain": false,
+   "note": "Vòi rửa sân vườn – cao ~0,7 m trên sân (−0,70)."
+  },
+  {
+   "id": "cap-9",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "SITE",
+   "pts": [
+    [
+     16.37,
+     -9.66,
+     -0.9
+    ],
+    [
+     16.37,
+     -9.95,
+     -0.9
+    ],
+    [
+     16.54,
+     -9.95,
+     -0.9
+    ],
+    [
+     16.54,
+     -9.84,
+     -0.9
+    ],
+    [
+     16.54,
+     -9.84,
+     0.0
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "Ø nhánh không ghi riêng – lấy theo tuyến D27 trên bản vẽ"
+  },
+  {
+   "id": "cap-10",
+   "kind": "point",
+   "type": "voi",
+   "fl": "SITE",
+   "pts": [
+    [
+     16.54,
+     -9.84,
+     0.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "VÒI RỬA",
+   "page": 61,
+   "uncertain": false,
+   "note": "Vòi rửa sân trước (cạnh ranh trục A)."
+  },
+  {
+   "id": "cap-11",
+   "kind": "box",
+   "type": "be_nuoc_ngam",
+   "fl": "MONG",
+   "pts": [
+    [
+     3.2,
+     -9.8,
+     -1.6
+    ],
+    [
+     5.3,
+     -8.0,
+     -0.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "BỂ NƯỚC NGẦM 2100×1800",
+   "page": 67,
+   "uncertain": false,
+   "note": "Vị trí theo p67 (MB tầng 1 định vị hầm – bể nước: 1250 từ mép cột trục 1, 400|2100|1500 tới trục 2, rộng 1800 từ trục A); kích thước theo p69: ngoài 2100×1800, thành gạch thẻ 200, lòng 1700×1400×1200 (≈2,86 m³), nắp đan BTCT 100, đáy BT đá 1x2 M200 dày 200, lót BT đá 4x6 M100 dày 100 rộng 2300 (đáy lót −1,70). Đỉnh −0,10 (quy ước), tổng cao 1500. Nằm dưới cầu thang T1. p61 vẽ bể lệch 0,20 m về phía trục 1* (x 3,00–5,10) – dùng p67 vì có kích thước."
+  },
+  {
+   "id": "cap-12",
+   "kind": "box",
+   "type": "lo_tham",
+   "fl": "MONG",
+   "pts": [
+    [
+     3.6,
+     -9.6,
+     -0.1
+    ],
+    [
+     4.2,
+     -9.0,
+     0.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đ3",
+   "page": 67,
+   "uncertain": false,
+   "note": "Lỗ thăm / tấm đan Đ3 600×600 trên nắp bể (ô gạch chéo p67; p69: Đ3 600, cách mép trong 250). Đầu ống cấp vào và ống hút ra đều vẽ tới tâm ô này."
+  },
+  {
+   "id": "cap-13",
+   "kind": "pipe",
+   "type": "ong_hut_bom",
+   "fl": "T1",
+   "pts": [
+    [
+     3.9,
+     -9.3,
+     -1.3
+    ],
+    [
+     3.9,
+     -9.3,
+     0.3
+    ],
+    [
+     2.89,
+     -9.3,
+     0.3
+    ],
+    [
+     2.89,
+     -7.87,
+     0.3
+    ],
+    [
+     2.79,
+     -7.78,
+     0.3
+    ],
+    [
+     0.4,
+     -7.78,
+     0.3
+    ],
+    [
+     0.4,
+     -7.78,
+     0.15
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "D27",
+   "page": 61,
+   "uncertain": false,
+   "note": "Ống hút từ bể nước ngầm (qua lỗ thăm) về máy bơm, vẽ nét đứt kiểu CB, mũi tên \"D27 ◄\" về phía máy bơm. Đầu hút trong bể giả định cách đáy lòng bể (−1,40) 0,1 m → −1,30, ra khỏi bể qua lỗ thăm rồi chạy +0,30 (không chạy dưới nền vì cắt qua hầm tự hoại sân sau). Đầu bể dời theo p67 (p61 vẽ tâm 3,70)."
+  },
+  {
+   "id": "cap-14",
+   "kind": "point",
+   "type": "may_bom",
+   "fl": "T1",
+   "pts": [
+    [
+     0.315,
+     -7.86,
+     0.15
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "MÁY BƠM",
+   "page": 61,
+   "uncertain": false,
+   "note": "Máy bơm đặt sát tường trục 1* ở sân sau (−0,100), ký hiệu 0,15×0,48 m (x 0,24–0,39, y −8,10…−7,62)."
+  },
+  {
+   "id": "cap-15",
+   "kind": "pipe",
+   "type": "ong_bom_len_bon",
+   "fl": "T1",
+   "pts": [
+    [
+     0.3,
+     -8.1,
+     0.15
+    ],
+    [
+     0.3,
+     -8.1,
+     0.3
+    ],
+    [
+     0.3,
+     -9.725,
+     0.3
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "D27",
+   "page": 61,
+   "uncertain": false,
+   "note": "Ống đẩy từ máy bơm (nét đứt CB, mũi tên ▼) xuống hộp gen góc 1*/A, nối ống đứng CB-D27PVC."
+  },
+  {
+   "id": "cap-16",
+   "kind": "riser",
+   "type": "ong_bom_len_bon",
+   "fl": "T1",
+   "pts": [
+    [
+     0.3,
+     -9.725,
+     0.3
+    ],
+    [
+     0.3,
+     -9.725,
+     3.6
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "CB-D27PVC",
+   "page": 61,
+   "uncertain": false,
+   "note": "Ống đứng bơm nước lên bồn trong hộp gen góc 1*/A (nhãn CB-D27PVC ở p61, p62, p63); đỉnh +8,55 để vượt qua nắp bồn (+8,45). Vị trí trong hộp gen dời 24/11 (verify) để không trùng ống đứng thoát nước TP1-D90/TH-D42 trong thoat.json; bản vẽ chỉ vẽ ký hiệu hộp gen, không định vị từng ống chính xác hơn vài cm."
+  },
+  {
+   "id": "cap-17",
+   "kind": "riser",
+   "type": "ong_bom_len_bon",
+   "fl": "T2",
+   "pts": [
+    [
+     0.3,
+     -9.725,
+     3.6
+    ],
+    [
+     0.3,
+     -9.725,
+     7.2
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "CB-D27PVC",
+   "page": 62,
+   "uncertain": false,
+   "note": "Ống đứng bơm nước lên bồn trong hộp gen góc 1*/A (nhãn CB-D27PVC ở p61, p62, p63); đỉnh +8,55 để vượt qua nắp bồn (+8,45). Vị trí trong hộp gen dời 24/11 (verify) để không trùng ống đứng thoát nước TP1-D90/TH-D42 trong thoat.json; bản vẽ chỉ vẽ ký hiệu hộp gen, không định vị từng ống chính xác hơn vài cm."
+  },
+  {
+   "id": "cap-18",
+   "kind": "riser",
+   "type": "ong_bom_len_bon",
+   "fl": "MAI",
+   "pts": [
+    [
+     0.3,
+     -9.725,
+     7.2
+    ],
+    [
+     0.3,
+     -9.725,
+     8.55
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "CB-D27PVC",
+   "page": 63,
+   "uncertain": false,
+   "note": "Ống đứng bơm nước lên bồn trong hộp gen góc 1*/A (nhãn CB-D27PVC ở p61, p62, p63); đỉnh +8,55 để vượt qua nắp bồn (+8,45). Vị trí trong hộp gen dời 24/11 (verify) để không trùng ống đứng thoát nước TP1-D90/TH-D42 trong thoat.json; bản vẽ chỉ vẽ ký hiệu hộp gen, không định vị từng ống chính xác hơn vài cm."
+  },
+  {
+   "id": "cap-19",
+   "kind": "pipe",
+   "type": "ong_bom_len_bon",
+   "fl": "MAI",
+   "pts": [
+    [
+     0.3,
+     -9.725,
+     8.55
+    ],
+    [
+     1.21,
+     -9.07,
+     8.55
+    ],
+    [
+     1.21,
+     -9.07,
+     8.36
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "D27",
+   "page": 63,
+   "uncertain": false,
+   "note": "Trên mái: ống CB đi chéo từ hộp gen tới miệng (vòng tròn) trên đỉnh bồn inox (nét đứt, mũi tên ▲ \"D27\"). Cao độ +8,55 giả định (vượt đỉnh nắp bồn +8,45 theo MC A-A trang 4); đổ xuống qua miệng nắp (+8,45) vào đỉnh thân bồn +8,36."
+  },
+  {
+   "id": "cap-20",
+   "kind": "box",
+   "type": "bon_nuoc",
+   "fl": "MAI",
+   "pts": [
+    [
+     0.46,
+     -9.573,
+     7.35
+    ],
+    [
+     1.96,
+     -8.564,
+     8.36
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "BỒN INOX 1500L",
+   "page": 63,
+   "uncertain": false,
+   "note": "Bồn inox nằm ngang 1500 L trên mái BTCT 2023 (+7,20) ở góc trục 1*/A. Mặt bằng p63: thân x 0,46–1,96 × y −9,57…−8,56 (dài 1,50, Ø1,01). Cao độ theo MẶT CẮT A-A (trang 4 cùng bộ HS 2023, tỉ lệ 3600 = 124,68 pt): bồn đứng trên chân đế cao ≈0,15 m trên sàn mái → đáy thân +7,35, đỉnh thân +8,36, đỉnh nắp thăm +8,45. Khung chữ nhật đôi 0,0–2,4 × −10,0…−8,0 quanh bồn trên p63 là TƯỜNG BAO CHE BỒN dày ~0,1 m, cao 2,0 m trên sàn mái (MB mái trang 7 ghi 2400×2000; MC A-A trang 4 và MC B-B trang 3 ghi cao 1000+1000) – không phải bệ đặt bồn; là cấu kiện kiến trúc nên không đưa vào hệ cấp nước. LƯU Ý: khi cải tạo, mái +7,20 thành sàn T3 → bồn dời lên mái mới (mô hình 3D hiện tại: bồn đứng 1 500 L trên giá thép ô 1*–1/B–A ≈ +11,5)."
+  },
+  {
+   "id": "cap-21",
+   "kind": "point",
+   "type": "van",
+   "fl": "MAI",
+   "pts": [
+    [
+     0.35,
+     -9.07,
+     7.45
+    ]
+   ],
+   "d_mm": 34,
+   "count": 1,
+   "label": "",
+   "page": 63,
+   "uncertain": false,
+   "note": "Van khoá ở đầu ra bồn (ký hiệu van tay trên ống D34, p63 x 0,17–0,47). Cao độ +7,45 = đầu ra ở chỏm bồn phía trục 1*, cách đáy thân 0,10 (giả định)."
+  },
+  {
+   "id": "cap-22",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "pts": [
+    [
+     0.46,
+     -9.07,
+     7.45
+    ],
+    [
+     0.25,
+     -9.07,
+     7.45
+    ],
+    [
+     0.25,
+     -9.07,
+     7.35
+    ],
+    [
+     0.25,
+     -9.86,
+     7.35
+    ]
+   ],
+   "d_mm": 34,
+   "count": 1,
+   "label": "D34",
+   "page": 63,
+   "uncertain": false,
+   "note": "Ống ra bồn D34 (mũi tên ▼) từ chỏm bồn phía trục 1* qua van, xuống tuyến mái +7,35 rồi tới ống đứng C1 ở hộp gen góc 1*/A. Đầu ra +7,45 giả định (bản vẽ không ghi)."
+  },
+  {
+   "id": "cap-23",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "pts": [
+    [
+     0.25,
+     -9.62,
+     7.35
+    ],
+    [
+     6.49,
+     -9.62,
+     7.35
+    ],
+    [
+     7.06,
+     -9.92,
+     7.35
+    ]
+   ],
+   "d_mm": 34,
+   "count": 1,
+   "label": "D34",
+   "page": 63,
+   "uncertain": false,
+   "note": "Nhánh D34 trên mái dọc trục A (mũi tên ►) tới ống đứng C1-D34PVC thứ hai ở trục 2/A."
+  },
+  {
+   "id": "cap-24",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T1",
+   "pts": [
+    [
+     0.25,
+     -9.86,
+     0.3
+    ],
+    [
+     0.25,
+     -9.86,
+     3.6
+    ]
+   ],
+   "d_mm": 34,
+   "count": 1,
+   "label": "C1-D34PVC",
+   "page": 61,
+   "uncertain": false,
+   "note": "Ống đứng cấp nước từ bồn mái xuống T2 (WC3) và T1 (WC1, WC2, bếp…), hộp gen góc 1*/A. Vị trí trong hộp gen dời 24/11 (verify) để không trùng ống đứng thoát nước TP1-D90/TH-D42 trong thoat.json; bản vẽ chỉ vẽ ký hiệu hộp gen, không định vị từng ống chính xác hơn vài cm."
+  },
+  {
+   "id": "cap-25",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T2",
+   "pts": [
+    [
+     0.25,
+     -9.86,
+     3.6
+    ],
+    [
+     0.25,
+     -9.86,
+     7.2
+    ]
+   ],
+   "d_mm": 34,
+   "count": 1,
+   "label": "C1-D34PVC",
+   "page": 62,
+   "uncertain": false,
+   "note": "Ống đứng cấp nước từ bồn mái xuống T2 (WC3) và T1 (WC1, WC2, bếp…), hộp gen góc 1*/A. Vị trí trong hộp gen dời 24/11 (verify) để không trùng ống đứng thoát nước TP1-D90/TH-D42 trong thoat.json; bản vẽ chỉ vẽ ký hiệu hộp gen, không định vị từng ống chính xác hơn vài cm."
+  },
+  {
+   "id": "cap-26",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "pts": [
+    [
+     0.25,
+     -9.86,
+     7.2
+    ],
+    [
+     0.25,
+     -9.86,
+     7.35
+    ]
+   ],
+   "d_mm": 34,
+   "count": 1,
+   "label": "C1-D34PVC",
+   "page": 63,
+   "uncertain": false,
+   "note": "Ống đứng cấp nước từ bồn mái xuống T2 (WC3) và T1 (WC1, WC2, bếp…), hộp gen góc 1*/A. Vị trí trong hộp gen dời 24/11 (verify) để không trùng ống đứng thoát nước TP1-D90/TH-D42 trong thoat.json; bản vẽ chỉ vẽ ký hiệu hộp gen, không định vị từng ống chính xác hơn vài cm."
+  },
+  {
+   "id": "cap-27",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T2",
+   "pts": [
+    [
+     7.06,
+     -9.92,
+     3.9
+    ],
+    [
+     7.06,
+     -9.92,
+     7.2
+    ]
+   ],
+   "d_mm": 34,
+   "count": 1,
+   "label": "C1-D34PVC",
+   "page": 62,
+   "uncertain": false,
+   "note": "Ống đứng C1 thứ hai tại trục 2/A: từ mái xuống sân thượng T2 cấp vòi rửa (nhãn ở p62 và p63)."
+  },
+  {
+   "id": "cap-28",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "pts": [
+    [
+     7.06,
+     -9.92,
+     7.2
+    ],
+    [
+     7.06,
+     -9.92,
+     7.35
+    ]
+   ],
+   "d_mm": 34,
+   "count": 1,
+   "label": "C1-D34PVC",
+   "page": 63,
+   "uncertain": false,
+   "note": "Ống đứng C1 thứ hai tại trục 2/A: từ mái xuống sân thượng T2 cấp vòi rửa (nhãn ở p62 và p63)."
+  },
+  {
+   "id": "cap-29",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "pts": [
+    [
+     7.06,
+     -9.92,
+     3.9
+    ],
+    [
+     14.6,
+     -9.92,
+     3.9
+    ],
+    [
+     14.6,
+     -9.7,
+     3.9
+    ],
+    [
+     14.6,
+     -9.7,
+     4.2
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "D27",
+   "page": 62,
+   "uncertain": false,
+   "note": "Sân thượng T2 (mái T1): ống dọc lan can trục A (mũi tên ►) tới vòi rửa gần trục 4."
+  },
+  {
+   "id": "cap-30",
+   "kind": "point",
+   "type": "voi",
+   "fl": "T2",
+   "pts": [
+    [
+     14.6,
+     -9.7,
+     4.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "VÒI RỬA",
+   "page": 62,
+   "uncertain": false,
+   "note": "Vòi rửa sân thượng T2."
+  },
+  {
+   "id": "cap-31",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "pts": [
+    [
+     0.25,
+     -9.86,
+     3.9
+    ],
+    [
+     0.1,
+     -9.66,
+     3.9
+    ],
+    [
+     0.1,
+     -8.43,
+     3.9
+    ],
+    [
+     0.3,
+     -8.43,
+     3.9
+    ],
+    [
+     0.3,
+     -8.43,
+     4.2
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "D27",
+   "page": 62,
+   "uncertain": false,
+   "note": "WC3: tuyến lạnh dọc tường trục 1* (mũi tên ▲) tới lavabo."
+  },
+  {
+   "id": "cap-32",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "pts": [
+    [
+     0.1,
+     -9.08,
+     3.9
+    ],
+    [
+     0.28,
+     -9.08,
+     3.9
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 62,
+   "uncertain": false,
+   "note": "WC3: nhánh bồn cầu. Ø nhánh không ghi riêng – lấy theo tuyến D27 trên bản vẽ"
+  },
+  {
+   "id": "cap-33",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "pts": [
+    [
+     0.25,
+     -9.86,
+     3.9
+    ],
+    [
+     0.31,
+     -9.93,
+     3.9
+    ],
+    [
+     1.3,
+     -9.93,
+     3.9
+    ],
+    [
+     1.3,
+     -9.87,
+     3.9
+    ],
+    [
+     1.3,
+     -9.87,
+     4.7
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "D27",
+   "page": 62,
+   "uncertain": false,
+   "note": "WC3: tuyến lạnh dọc tường trục A (mũi tên ►) tới sen tắm."
+  },
+  {
+   "id": "cap-34",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "pts": [
+    [
+     0.88,
+     -9.93,
+     3.9
+    ],
+    [
+     0.88,
+     -9.76,
+     3.9
+    ],
+    [
+     0.88,
+     -9.76,
+     5.6
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 62,
+   "uncertain": false,
+   "note": "WC3: nhánh lạnh vào bình nóng lạnh. Ø nhánh không ghi riêng – lấy theo tuyến D27 trên bản vẽ"
+  },
+  {
+   "id": "cap-35",
+   "kind": "point",
+   "type": "may_nuoc_nong",
+   "fl": "T2",
+   "pts": [
+    [
+     0.825,
+     -9.715,
+     5.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "NN",
+   "page": 62,
+   "uncertain": false,
+   "note": "Bình nóng lạnh WC3 (khung nét đứt 0,65–1,00 × −9,86…−9,57); treo tường, cao độ giả định +2,00 trên sàn."
+  },
+  {
+   "id": "cap-36",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "pts": [
+    [
+     0.726,
+     -9.57,
+     5.6
+    ],
+    [
+     0.726,
+     -9.57,
+     3.9
+    ],
+    [
+     0.726,
+     -8.25,
+     3.9
+    ],
+    [
+     0.25,
+     -8.25,
+     3.9
+    ],
+    [
+     0.25,
+     -8.25,
+     4.2
+    ]
+   ],
+   "d_mm": 25,
+   "count": 1,
+   "label": "D25",
+   "page": 62,
+   "uncertain": false,
+   "note": "WC3: nước nóng từ bình NN lên lavabo (nét răng cưa, mũi tên ▲ \"D25\")."
+  },
+  {
+   "id": "cap-37",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "pts": [
+    [
+     1.0,
+     -9.735,
+     5.6
+    ],
+    [
+     1.0,
+     -9.735,
+     3.9
+    ],
+    [
+     1.44,
+     -9.735,
+     3.9
+    ],
+    [
+     1.5,
+     -9.8,
+     3.9
+    ],
+    [
+     1.5,
+     -9.85,
+     3.9
+    ],
+    [
+     1.5,
+     -9.85,
+     4.7
+    ]
+   ],
+   "d_mm": 25,
+   "count": 1,
+   "label": "D25",
+   "page": 62,
+   "uncertain": false,
+   "note": "WC3: nước nóng từ bình NN tới sen tắm (mũi tên ► \"D25\")."
+  },
+  {
+   "id": "cap-38",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "pts": [
+    [
+     0.7,
+     -9.631,
+     5.6
+    ],
+    [
+     0.7,
+     -9.631,
+     3.9
+    ],
+    [
+     0.364,
+     -9.631,
+     3.9
+    ],
+    [
+     0.37,
+     -9.72,
+     3.9
+    ]
+   ],
+   "d_mm": 25,
+   "count": 1,
+   "label": "CẤP CHO WC T1",
+   "page": 62,
+   "uncertain": false,
+   "note": "WC3: nhánh nước nóng đi xuống hộp gen góc 1*/A cấp cho WC1 tầng 1. Ø không ghi riêng – lấy D25."
+  },
+  {
+   "id": "cap-39",
+   "kind": "riser",
+   "type": "ong_cap_nong",
+   "fl": "T1",
+   "pts": [
+    [
+     0.37,
+     -9.72,
+     0.3
+    ],
+    [
+     0.37,
+     -9.72,
+     3.6
+    ]
+   ],
+   "d_mm": 25,
+   "count": 1,
+   "label": "CẤP CHO WC T1 / CẤP TỪ BÌNH NÓNG LẠNH WC T2",
+   "page": 61,
+   "uncertain": false,
+   "note": "Ống đứng nước nóng (không có nhãn riêng trong bảng ống đứng) – suy từ ghi chú p62 \"CẤP CHO WC T1\" và p61 \"CẤP TỪ BÌNH NÓNG LẠNH WC T2\"."
+  },
+  {
+   "id": "cap-40",
+   "kind": "riser",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "pts": [
+    [
+     0.37,
+     -9.72,
+     3.6
+    ],
+    [
+     0.37,
+     -9.72,
+     3.9
+    ]
+   ],
+   "d_mm": 25,
+   "count": 1,
+   "label": "CẤP CHO WC T1 / CẤP TỪ BÌNH NÓNG LẠNH WC T2",
+   "page": 62,
+   "uncertain": false,
+   "note": "Ống đứng nước nóng (không có nhãn riêng trong bảng ống đứng) – suy từ ghi chú p62 \"CẤP CHO WC T1\" và p61 \"CẤP TỪ BÌNH NÓNG LẠNH WC T2\"."
+  },
+  {
+   "id": "cap-41",
+   "kind": "point",
+   "type": "lavabo",
+   "fl": "T2",
+   "pts": [
+    [
+     0.28,
+     -8.35,
+     4.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "WC3",
+   "page": 62,
+   "uncertain": false,
+   "note": "Lavabo WC3."
+  },
+  {
+   "id": "cap-42",
+   "kind": "point",
+   "type": "bon_cau",
+   "fl": "T2",
+   "pts": [
+    [
+     0.28,
+     -9.08,
+     3.9
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "WC3",
+   "page": 62,
+   "uncertain": false,
+   "note": "Bồn cầu WC3 (két nước sát tường trục 1*)."
+  },
+  {
+   "id": "cap-43",
+   "kind": "point",
+   "type": "sen_tam",
+   "fl": "T2",
+   "pts": [
+    [
+     1.4,
+     -9.86,
+     4.7
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "WC3",
+   "page": 62,
+   "uncertain": false,
+   "note": "Sen tắm WC3 (sát tường trục A)."
+  },
+  {
+   "id": "cap-44",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "pts": [
+    [
+     0.25,
+     -9.86,
+     0.3
+    ],
+    [
+     0.07,
+     -9.6,
+     0.3
+    ],
+    [
+     0.07,
+     -0.14,
+     0.3
+    ],
+    [
+     1.59,
+     -0.14,
+     0.3
+    ],
+    [
+     1.59,
+     -0.24,
+     0.3
+    ],
+    [
+     1.59,
+     -0.24,
+     2.0
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "D27",
+   "page": 61,
+   "uncertain": false,
+   "note": "Tuyến lạnh chính T1 từ ống đứng C1 dọc tường trục 1* (mũi tên ▲) tới góc 1*/C rồi dọc trục C (mũi tên ►) vào bình NN WC2."
+  },
+  {
+   "id": "cap-45",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "pts": [
+    [
+     0.07,
+     -0.6,
+     0.3
+    ],
+    [
+     0.19,
+     -0.6,
+     0.3
+    ],
+    [
+     0.19,
+     -0.6,
+     0.6
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "WC2: nhánh vòi bồn tắm. Ø nhánh không ghi riêng – lấy theo tuyến D27 trên bản vẽ"
+  },
+  {
+   "id": "cap-46",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "pts": [
+    [
+     0.07,
+     -1.5,
+     0.3
+    ],
+    [
+     0.21,
+     -1.5,
+     0.3
+    ],
+    [
+     0.21,
+     -1.5,
+     1.1
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "WC2: nhánh sen tắm. Ø nhánh không ghi riêng – lấy theo tuyến D27 trên bản vẽ"
+  },
+  {
+   "id": "cap-47",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "pts": [
+    [
+     0.07,
+     -2.42,
+     0.3
+    ],
+    [
+     0.32,
+     -2.42,
+     0.3
+    ],
+    [
+     0.32,
+     -2.42,
+     0.6
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "WC2: nhánh lavabo. Ø nhánh không ghi riêng – lấy theo tuyến D27 trên bản vẽ"
+  },
+  {
+   "id": "cap-48",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "pts": [
+    [
+     0.07,
+     -3.34,
+     0.3
+    ],
+    [
+     0.25,
+     -3.34,
+     0.3
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "WC2: nhánh bồn cầu (kèm vòi xịt). Ø nhánh không ghi riêng – lấy theo tuyến D27 trên bản vẽ"
+  },
+  {
+   "id": "cap-49",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "pts": [
+    [
+     0.07,
+     -3.94,
+     0.3
+    ],
+    [
+     2.91,
+     -3.94,
+     0.3
+    ],
+    [
+     2.91,
+     -4.11,
+     0.3
+    ],
+    [
+     2.91,
+     -4.11,
+     0.6
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "D27",
+   "page": 61,
+   "uncertain": false,
+   "note": "Tuyến lạnh dọc tường WC2/phòng giặt (mũi tên ►) tới chậu rửa bếp."
+  },
+  {
+   "id": "cap-50",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "pts": [
+    [
+     0.54,
+     -3.94,
+     0.3
+    ],
+    [
+     0.54,
+     -4.15,
+     0.3
+    ],
+    [
+     0.54,
+     -4.15,
+     0.9
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "Nhánh xuống ô \"SẤY\". Ø nhánh không ghi riêng – lấy theo tuyến D27 trên bản vẽ"
+  },
+  {
+   "id": "cap-51",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "pts": [
+    [
+     1.17,
+     -3.94,
+     0.3
+    ],
+    [
+     1.17,
+     -4.12,
+     0.3
+    ],
+    [
+     1.17,
+     -4.12,
+     0.9
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "Nhánh xuống ô \"GIẶT\". Ø nhánh không ghi riêng – lấy theo tuyến D27 trên bản vẽ"
+  },
+  {
+   "id": "cap-52",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "pts": [
+    [
+     0.07,
+     -8.22,
+     0.3
+    ],
+    [
+     2.37,
+     -8.22,
+     0.3
+    ],
+    [
+     2.37,
+     -8.08,
+     0.3
+    ],
+    [
+     2.37,
+     -8.08,
+     0.6
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "D27",
+   "page": 61,
+   "uncertain": false,
+   "note": "Nhánh lạnh qua sân sau (mũi tên ►) tới bình lọc nước."
+  },
+  {
+   "id": "cap-53",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "pts": [
+    [
+     0.58,
+     -8.22,
+     0.3
+    ],
+    [
+     0.58,
+     -8.09,
+     0.3
+    ],
+    [
+     0.58,
+     -8.09,
+     0.5
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "Nhánh vòi rửa sân sau. Ø nhánh không ghi riêng – lấy theo tuyến D27 trên bản vẽ"
+  },
+  {
+   "id": "cap-54",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "pts": [
+    [
+     0.25,
+     -9.86,
+     0.3
+    ],
+    [
+     0.5,
+     -9.95,
+     0.3
+    ],
+    [
+     2.38,
+     -9.95,
+     0.3
+    ],
+    [
+     2.38,
+     -9.62,
+     0.3
+    ],
+    [
+     2.38,
+     -9.62,
+     0.6
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "D27",
+   "page": 61,
+   "uncertain": false,
+   "note": "WC1: tuyến lạnh dọc tường trục A (mũi tên ►) tới lavabo."
+  },
+  {
+   "id": "cap-55",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "pts": [
+    [
+     1.5,
+     -9.95,
+     0.3
+    ],
+    [
+     1.5,
+     -9.69,
+     0.3
+    ]
+   ],
+   "d_mm": 27,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "WC1: nhánh bồn cầu. Ø nhánh không ghi riêng – lấy theo tuyến D27 trên bản vẽ"
+  },
+  {
+   "id": "cap-56",
+   "kind": "point",
+   "type": "may_nuoc_nong",
+   "fl": "T1",
+   "pts": [
+    [
+     1.6,
+     -0.355,
+     2.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "NN",
+   "page": 61,
+   "uncertain": false,
+   "note": "Bình nóng lạnh WC2 (khung nét đứt 1,43–1,77 × −0,50…−0,21, phía đầu bồn tắm); treo tường, cao độ giả định +2,00."
+  },
+  {
+   "id": "cap-57",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T1",
+   "pts": [
+    [
+     1.43,
+     -0.43,
+     2.0
+    ],
+    [
+     1.43,
+     -0.43,
+     0.3
+    ],
+    [
+     0.36,
+     -0.43,
+     0.3
+    ],
+    [
+     0.36,
+     -3.75,
+     0.3
+    ],
+    [
+     3.0,
+     -3.75,
+     0.3
+    ],
+    [
+     3.0,
+     -4.05,
+     0.3
+    ],
+    [
+     3.0,
+     -4.05,
+     0.6
+    ]
+   ],
+   "d_mm": 25,
+   "count": 1,
+   "label": "D25",
+   "page": 61,
+   "uncertain": false,
+   "note": "Nước nóng từ bình NN WC2 (mũi tên ◄, ▼, ►) dọc tường WC2 tới chậu rửa bếp."
+  },
+  {
+   "id": "cap-58",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T1",
+   "pts": [
+    [
+     0.36,
+     -0.426,
+     0.3
+    ],
+    [
+     0.22,
+     -0.426,
+     0.3
+    ],
+    [
+     0.22,
+     -0.426,
+     0.6
+    ]
+   ],
+   "d_mm": 25,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "WC2: nhánh nóng vòi bồn tắm. Ø lấy D25."
+  },
+  {
+   "id": "cap-59",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T1",
+   "pts": [
+    [
+     0.36,
+     -1.296,
+     0.3
+    ],
+    [
+     0.22,
+     -1.296,
+     0.3
+    ],
+    [
+     0.22,
+     -1.296,
+     1.1
+    ]
+   ],
+   "d_mm": 25,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "WC2: nhánh nóng sen tắm. Ø lấy D25."
+  },
+  {
+   "id": "cap-60",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T1",
+   "pts": [
+    [
+     0.36,
+     -2.285,
+     0.3
+    ],
+    [
+     0.24,
+     -2.285,
+     0.3
+    ],
+    [
+     0.24,
+     -2.285,
+     0.6
+    ]
+   ],
+   "d_mm": 25,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "WC2: nhánh nóng lavabo. Ø lấy D25."
+  },
+  {
+   "id": "cap-61",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T1",
+   "pts": [
+    [
+     0.37,
+     -9.72,
+     0.3
+    ],
+    [
+     0.39,
+     -9.56,
+     0.3
+    ],
+    [
+     0.45,
+     -9.5,
+     0.3
+    ],
+    [
+     2.18,
+     -9.5,
+     0.3
+    ],
+    [
+     2.23,
+     -9.59,
+     0.3
+    ],
+    [
+     2.23,
+     -9.59,
+     0.6
+    ]
+   ],
+   "d_mm": 25,
+   "count": 1,
+   "label": "D25 – CẤP TỪ BÌNH NÓNG LẠNH WC T2",
+   "page": 61,
+   "uncertain": false,
+   "note": "WC1: nước nóng lấy từ bình NN của WC3 tầng 2 qua hộp gen (mũi tên ► \"D25\") tới lavabo."
+  },
+  {
+   "id": "cap-62",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T1",
+   "pts": [
+    [
+     0.65,
+     -9.5,
+     0.3
+    ],
+    [
+     0.65,
+     -9.59,
+     0.3
+    ],
+    [
+     0.65,
+     -9.59,
+     1.1
+    ]
+   ],
+   "d_mm": 25,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "WC1: nhánh nóng sen tắm. Ø lấy D25."
+  },
+  {
+   "id": "cap-63",
+   "kind": "point",
+   "type": "bon_tam",
+   "fl": "T1",
+   "pts": [
+    [
+     0.21,
+     -0.52,
+     0.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "WC2",
+   "page": 61,
+   "uncertain": false,
+   "note": "Vòi trộn bồn tắm WC2 (nhánh lạnh y −0,60 + nóng y −0,43)."
+  },
+  {
+   "id": "cap-64",
+   "kind": "point",
+   "type": "sen_tam",
+   "fl": "T1",
+   "pts": [
+    [
+     0.21,
+     -1.4,
+     1.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "WC2",
+   "page": 61,
+   "uncertain": false,
+   "note": "Sen tắm WC2 (nhánh lạnh y −1,50 + nóng y −1,30)."
+  },
+  {
+   "id": "cap-65",
+   "kind": "point",
+   "type": "lavabo",
+   "fl": "T1",
+   "pts": [
+    [
+     0.3,
+     -2.36,
+     0.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "WC2",
+   "page": 61,
+   "uncertain": false,
+   "note": "Lavabo WC2."
+  },
+  {
+   "id": "cap-66",
+   "kind": "point",
+   "type": "bon_cau",
+   "fl": "T1",
+   "pts": [
+    [
+     0.25,
+     -3.34,
+     0.3
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "WC2",
+   "page": 61,
+   "uncertain": false,
+   "note": "Bồn cầu WC2 (có ký hiệu vòi xịt cạnh bồn)."
+  },
+  {
+   "id": "cap-67",
+   "kind": "point",
+   "type": "chau_rua_bep",
+   "fl": "T1",
+   "pts": [
+    [
+     2.95,
+     -4.1,
+     0.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "",
+   "page": 61,
+   "uncertain": false,
+   "note": "Chậu rửa bếp (đôi) – nhận cả lạnh D27 và nóng D25."
+  },
+  {
+   "id": "cap-68",
+   "kind": "point",
+   "type": "may_say",
+   "fl": "T1",
+   "pts": [
+    [
+     0.54,
+     -4.15,
+     0.9
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "SẤY",
+   "page": 61,
+   "uncertain": true,
+   "note": "Ô \"SẤY\" có nhánh cấp nước vẽ vào (có thể máy giặt-sấy); cao độ vòi giả định +0,90."
+  },
+  {
+   "id": "cap-69",
+   "kind": "point",
+   "type": "may_giat",
+   "fl": "T1",
+   "pts": [
+    [
+     1.17,
+     -4.12,
+     0.9
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "GIẶT",
+   "page": 61,
+   "uncertain": false,
+   "note": "Máy giặt; cao độ vòi giả định +0,90."
+  },
+  {
+   "id": "cap-70",
+   "kind": "point",
+   "type": "binh_loc_nuoc",
+   "fl": "T1",
+   "pts": [
+    [
+     2.37,
+     -8.05,
+     0.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "BÌNH LỌC NƯỚC",
+   "page": 61,
+   "uncertain": true,
+   "note": "Bình lọc nước – mũi tên ghi chú chỉ vào đầu ống (2,37; −8,08), cạnh ô chữ nhật 1,92–2,48 × −8,05…−7,72; vị trí thiết bị thực tế không rõ."
+  },
+  {
+   "id": "cap-71",
+   "kind": "point",
+   "type": "voi",
+   "fl": "T1",
+   "pts": [
+    [
+     0.58,
+     -8.09,
+     0.5
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "VÒI RỬA",
+   "page": 61,
+   "uncertain": false,
+   "note": "Vòi rửa sân sau (sân −0,100)."
+  },
+  {
+   "id": "cap-72",
+   "kind": "point",
+   "type": "lavabo",
+   "fl": "T1",
+   "pts": [
+    [
+     2.3,
+     -9.6,
+     0.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "WC1",
+   "page": 61,
+   "uncertain": false,
+   "note": "Lavabo WC1."
+  },
+  {
+   "id": "cap-73",
+   "kind": "point",
+   "type": "bon_cau",
+   "fl": "T1",
+   "pts": [
+    [
+     1.5,
+     -9.69,
+     0.3
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "WC1",
+   "page": 61,
+   "uncertain": false,
+   "note": "Bồn cầu WC1."
+  },
+  {
+   "id": "cap-74",
+   "kind": "point",
+   "type": "sen_tam",
+   "fl": "T1",
+   "pts": [
+    [
+     0.55,
+     -9.57,
+     1.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "WC1",
+   "page": 61,
+   "uncertain": true,
+   "note": "Sen tắm WC1 – chỉ thấy nhánh nóng D25 vẽ tới; không thấy nhánh lạnh riêng."
+  }
+ ],
+ "notes": [
+  "Ghi chú khung tên (p61–69): \"Thi công theo kích thước đã được xác định ở BV, khi không hợp lý phải thông báo để kịp thay đổi\".",
+  "Bảng ghi chú p61–p63: TP1 ống thoát phân D90; TB ống thoát bẩn D60; CB ống bơm nước lên bồn; C ống cấp nước lạnh.",
+  "Bảng nhãn ống đứng góc 1*/A: p61, p62: C1-D34PVC, TH-D42PVC, TP1-D90PVC, TB1-D60PVC, CB-D27PVC; p63 (mái): C1-D34PVC, TH-D42PVC, CB-D27PVC. Thêm một C1-D34PVC tại trục 2/A (p62, p63). TH/TP1/TB1 thuộc hệ thoát – không số hoá ở đây.",
+  "Cỡ ống ghi trên bản vẽ: D34 (ống ra bồn mái + ống đứng C1), D27 (nước thuỷ cục, tuyến lạnh T1/T2, ống bơm CB, ống hút), D25 (nước nóng). Các nhánh ngắn tới thiết bị không ghi Ø riêng.",
+  "Sơ đồ: nước thuỷ cục → đồng hồ + van (vỉa hè, x≈20,6–21,3) → D27 dọc trục A → bể nước ngầm dưới thang (p67). Vòi rửa sân trước/sân vườn (3 vòi) lấy trực tiếp nước thuỷ cục. Máy bơm ở sân sau hút từ bể (D27) → CB-D27 lên BỒN INOX 1500L trên mái 2023 → C1-D34 xuống hộp gen góc 1*/A cấp WC3 (T2) và T1 (WC1, WC2, máy giặt/sấy, chậu bếp, bình lọc, vòi sân sau); C1-D34 thứ hai ở trục 2/A cấp vòi rửa sân thượng T2.",
+  "Nước nóng: bình NN ở WC2 (T1) cấp bồn tắm, sen, lavabo WC2 và chậu bếp; bình NN ở WC3 (T2) cấp lavabo, sen WC3 và đi xuống hộp gen cấp WC1 tầng 1 (ghi chú \"CẤP CHO WC T1\" p62 / \"CẤP TỪ BÌNH NÓNG LẠNH WC T2\" p61).",
+  "p69 bể nước ngầm: M.B 2100×1800, thành 200, lòng 1700×1400; mặt cắt 1-1: đan BTCT 100, lòng cao 1200, đáy BT đá 1x2 vữa XM M200 dày 200, BT lót đá 4x6 vữa XM M100 dày 100 (rộng 2300), tổng 1500; đan Đ1 (2 cái) 1800×700×80 thép Ø6a150; đan Đ2 (3 cái) 1800×700×80 Ø6a150 có khoét 600×300; Đ3 600×600 (lỗ thăm). Ghi chú p69: bể nước xây bằng gạch đặc mác 75 vữa XM M75; trát láng 2 lần bằng vữa XM M75 đánh màu bằng XM nguyên chất; đan dùng bêtông M200 đá 10x20 rửa sạch; dùng thép AI có Ra=2100 kG/cm².",
+  "p69 chuỗi kích thước dưới mặt cắt 1-1 ghi 100|200|900|200|600|200|100 (có thêm một đoạn 200 ở giữa) nhưng mặt cắt và mặt bằng không vẽ vách ngăn – có thể là lỗi ghi kích thước; không mô hình vách ngăn.",
+  "p67 định vị bể nước ngầm: 1250 từ mép cột trục 1 tới mép bể, 400|2100|1500 tới trục 2, rộng 1800 từ trục A (x 3,20–5,30; y −9,80…−8,00). p61 vẽ bể ở x 3,00–5,10 (lệch 0,20 m) – dùng p67.",
+  "CAO ĐỘ (bản vẽ không ghi): tuyến T1 +0,30 (kể cả ống hút/ống đẩy máy bơm); tuyến T2 +3,90; tuyến trên mái +7,35 (ống CB vượt bồn ở +8,55, đổ vào nắp +8,45; đầu ra bồn +7,45); tuyến ngoài sân/vỉa hè chôn −0,90; ống thuỷ cục đoạn trong nhà (x<15) dưới nền −0,35; lavabo/bồn tắm/chậu bếp/bình lọc +0,60, bồn cầu +0,30, sen +1,10 trên sàn; máy giặt/sấy +0,90; vòi rửa ≈0,6 m trên mặt sân (0,00 ở sân vườn −0,60/−0,70, +0,50 ở sân sau −0,10, +4,20 ở sân thượng T2); bình nóng lạnh +2,00 trên sàn; máy bơm +0,15; bồn mái trên chân đế 0,15: thân +7,35…+8,36 (MC A-A trang 4); bể ngầm đỉnh −0,10.",
+  "Ống đứng trong hộp gen góc 1*/A (x 0,2–0,9; y −9,92…−9,72): các tầng vẽ lệch nhau vài cm; lấy C1 (0,25; −9,86), CB (0,30; −9,725), nước nóng WC3→WC1 (0,37; −9,72) – dời 24/11 để tránh trùng ống đứng thoát TP1 (0,328; −9,806) D90, TB1 (0,257; −9,798) D60, TH (0,309; −9,852) D42, TM (0,372; −9,858) D60 của thoat.json. Ống đứng được tách theo tầng (T1 <+3,60, T2 +3,60…+7,20, MAI >+7,20).",
+  "CẢI TẠO: sàn mái +7,20 (2023) trở thành sàn T3 → bồn nước mái và các ống trên mái 2023 sẽ phải dời lên mái mới; hệ cấp nước hiện trạng 2023 chỉ phục vụ T1–T2.",
+  "Kiểm tra lại 24/11 (verify): tờ HS 2023 trang 3 (MC B-B), trang 4 (MC A-A) và trang 7 (MB mái) cho thấy bồn inox nằm trên chân đế thấp đặt thẳng trên sàn mái +7,20, trong tường bao che 2400×2000 cao 2,0 m. Đối tượng phá dỡ BON-1500L-BE trong scene.json (\"bệ xây 2,4×2,0 cao ~1,0\") không khớp HS 2023 (bao che cao 2,0, không có bệ). Nếu ghi chú đó lấy từ khảo sát hiện trạng thì cần đối chiếu lại."
+ ],
+ "verification": {
+  "checked_by": "verify agent",
+  "date": "2026-11-24",
+  "fixes": [
+   "Hiệu chỉnh đo lại độc lập: lấy 6 trục dọc + 3 trục ngang từ chính nét lưới (1* 250,80 / 1 306,96 / 2 462,84 / 3 593,76 / 4 718,44 / 5 874,32 pt; C 241,04 / B 396,92 / A 552,80 pt), kiểm bằng chuỗi kích thước 1800|5000|4200|4000|5000 và 5000|5000 (sai ≤1 mm). Bốn tờ 61/62/63/67 có lưới trùng nhau tuyệt đối. Affine cũ lệch ≤1,9 mm trên toàn tờ nên GIỮ NGUYÊN. Hướng đúng: 1*→5 = +x (trái→phải tờ), C→A = −y (trên→dưới tờ). Không lật gương, không xoay: WC2/giặt-sấy nằm dải 1*–1 phía C, WC1 + hộp gen nằm góc 1*/A, đồng hồ nước nằm ngoài trục 5 phía đường. Đối chiếu scene.json: tất cả thiết bị WC rơi đúng phòng T1-07 WC1, T1-08 WC2, T1-09 Giặt-sấy, T1-12 Sân sau, T2-08 WC. Cột 1/A và 2/A trên tờ (1,70–1,95 / 6,65–6,90) khớp scene (1,697–1,903 / 6,697–6,903).",
+   "Trang nguồn của các đoạn ống đứng sửa theo tầng: cap-17 61→62, cap-18 61→63, cap-24 63→61, cap-25 63→62, cap-28 62→63, cap-39 62→61 (đoạn T1 = p61, T2 = p62, mái = p63; trước đó cả 3 đoạn CB ghi p61, C1 T1/T2 ghi p63, nóng T1 ghi p62).",
+   "cap-13 (ống hút): đầu hút −1,40 → −1,30. Lòng bể: đỉnh −0,10, đan 100, lòng cao 1 200 → đáy lòng −1,40 (p69). Giá trị cũ nằm ngay trên đáy, ngược với ghi chú \"cách đáy ~0,1 m\".",
+   "cap-20 (bồn inox 1500 L): z 7,20–8,21 → 7,35–8,36. MC A-A 2023 (trang 4) vẽ bồn đứng trên chân đế ≈0,15 m (đỉnh nắp +8,45). Ghi chú \"khung chữ nhật có thể là bệ đặt bồn\" sửa thành: đó là tường bao che bồn 2,4×2,0 m, cao 2,0 m (MB mái trang 7, MC A-A trang 4, MC B-B trang 3).",
+   "cap-18/cap-19 (ống CB trên mái): ống đứng lên +8,30 → +8,55; chạy ngang +8,30 → +8,55, đổ qua miệng nắp (+8,45) vào đỉnh thân bồn +8,36. Cao độ cũ +8,30 cắt xuyên thân bồn sau khi sửa bồn theo MC A-A.",
+   "cap-21/cap-22 (van + ống ra bồn): đầu ra +7,35 → +7,45, có đoạn đứng xuống tuyến mái +7,35. Đầu ra cũ +7,35 trùng đáy thân bồn sau khi nâng bồn.",
+   "cap-1 (ống thuỷ cục ngoài ranh): điểm cuối 21,25 → 20,60. Trên p61 ống vẽ liền qua van và đồng hồ; bản cũ để hở 0,65 m giữa cap-1 và cap-4, chỉ có 2 điểm đánh dấu.",
+   "Ống đứng trong hộp gen 1*/A dời để không trùng ống đứng thoát nước (thoat.json): CB-D27 (cap-16/17/18) (0,325; −9,79) → (0,30; −9,725). Vị trí cũ cách tâm TP1-D90 (0,328; −9,806) 1,6 cm, tức nằm lọt trong ống D90 suốt T1. C1-D34 (cap-24/25/26) (0,27; −9,85) → (0,25; −9,86). Vị trí cũ chạm TH-D42 (khe 1 mm). Đầu nối của cap-15, 19, 22, 23, 31, 33, 44, 54 dời theo. Độ dời 2–7 cm, vẫn trong hộp gen 0,2–0,4 × −9,7…−9,9 vẽ trên p61/p62; bản vẽ không định vị riêng từng ống.",
+   "Không phát hiện thiết bị thiếu, trùng hay tự thêm. Kiểm 2 chiều: mọi nét ống đậm (w ≥ 1,0 pt) trên p61/p62/p63 đều nằm trong 0,10 m quanh một ống trong JSON, trừ nét viền ký hiệu (bể, khung NN, máy bơm, mũi tên chú thích). Ngược lại, mọi đoạn ống trong JSON đều có nét vẽ trong 0,08 m, trừ đầu ống vào lỗ thăm đã cố ý dời theo p67 (0,20 m) và các đoạn đứng. Cỡ ống D27/D25/D34 khớp chữ trên tờ."
+  ],
+  "residual_m": {
+   "61": 0.001,
+   "62": 0.001,
+   "63": 0.001,
+   "67": 0.001,
+   "69": 0.0001,
+   "note": "61/62/63/67: phần dư lớn nhất của phép khớp affine độc lập trên 18 giao điểm lưới; affine lưu trong calibration lệch affine độc lập ≤0,0019 m trên toàn khổ giấy. 69: 8 góc khung ngoài + khung trong M.B bể khớp với bể p67, xoay 180°. Kiểm chéo: lỗ Đ3 p69 ra x 3,60–4,20, y −9,55…−8,95, so với p67 x 3,60–4,20, y −9,60…−9,00 (lệch 0,05 m theo y)."
+  },
+  "counts_sheet_vs_json": {
+   "voi (vòi rửa)": "tờ 5 (p61: 2 sân vườn ranh C + 1 sân trước ranh A + 1 sân sau; p62: 1 sân thượng) / JSON 5",
+   "lavabo": "tờ 3 (WC1, WC2, WC3) / JSON 3",
+   "bon_cau": "tờ 3 / JSON 3",
+   "sen_tam": "tờ 3 / JSON 3",
+   "bon_tam": "tờ 1 (WC2) / JSON 1",
+   "chau_rua_bep": "tờ 1 (chậu đôi) / JSON 1",
+   "may_giat": "tờ 1 / JSON 1",
+   "may_say": "tờ 1 (có nhánh cấp) / JSON 1",
+   "binh_loc_nuoc": "tờ 1 / JSON 1",
+   "may_nuoc_nong (NN)": "tờ 2 (WC2 p61, WC3 p62) / JSON 2",
+   "may_bom": "tờ 1 / JSON 1",
+   "dong_ho_nuoc": "tờ 1 / JSON 1",
+   "van": "tờ 2 (cạnh đồng hồ p61, đầu ra bồn p63) / JSON 2",
+   "be_nuoc_ngam": "tờ 1 (p61, p67, p69) / JSON 1",
+   "lo_tham (Đ3)": "tờ 1 / JSON 1",
+   "bon_nuoc (BỒN INOX 1500L)": "tờ 1 / JSON 1",
+   "ống đứng (stack)": "tờ 4: C1-D34 1*/A, C1-D34 2/A, CB-D27 1*/A, nước nóng WC3→WC1 (theo ghi chú). JSON 4 stack = 10 đoạn tách tầng (C1 1*/A ×3, C1 2/A ×2, CB ×3, nóng ×2); xy các đoạn mỗi stack trùng nhau",
+   "ong_cap_chinh": "tờ 4 tuyến (thuỷ cục ngoài ranh, thuỷ cục D27 dọc trục A vào bể, D34 ra bồn, D34 mái tới 2/A) / JSON 4",
+   "ong_cap_nhanh": "tờ 20 (SITE 3 nhánh vòi; T1: tuyến chính + 11 nhánh; T2: 4 WC3 + 1 sân thượng) / JSON 20",
+   "ong_cap_nong": "tờ 9 (T1: 6; T2: 3) / JSON 9",
+   "ong_bom_len_bon": "tờ 2 (ống đẩy T1, ống CB trên mái) / JSON 2",
+   "ong_hut_bom": "tờ 1 / JSON 1",
+   "không số hoá (hệ thoát)": "TP1-D90, TB1-D60, TH-D42 trong bảng nhãn; phễu thu sàn (ô vuông nhỏ có chấm tròn, ô lưới) – thuộc thoat.json"
+  },
+  "remaining_doubts": [
+   "Vị trí bể nước ngầm: p61 vẽ bể ở x 3,00–5,10 (lỗ thăm 3,40–4,00); p67 ghi kích thước 1250 / 400|2100|1500 cho x 3,20–5,30. Dùng p67, nên đầu ống thuỷ cục (cap-4) và ống hút (cap-13) được dời 0,20 m tới lỗ thăm p67.",
+   "Hộp gen 1*/A chỉ vẽ ký hiệu: 4 vòng tròn trên p61/p62, cùng bộ đó trên p63 nhưng lệch 0,094 m về phía trục 1*, cho 5 nhãn C1/TH/TP1/TB1/CB. Không gán được ống nào vào vòng nào. Vị trí C1/CB/nóng chỉ là bố trí hợp lý trong hộp gen, sai số khoảng ±5 cm.",
+   "WC1: sen chỉ có nhánh nóng D25 (cap-62); không có nhánh lạnh nào vẽ tới.",
+   "Ô \"SẤY\" có nhánh cấp nước vẽ tới (có thể là máy giặt-sấy). Vị trí thiết bị BÌNH LỌC NƯỚC không rõ: mũi tên chú thích chỉ vào đầu ống.",
+   "Ký hiệu nét mảnh hình chữ T ở x 0,43–0,58, y −3,78…−3,90 (mép WC2, giữa ống nóng và ống lạnh): không nối với nét ống nào. Có thể là van hoặc vòi gắn tường. Không số hoá.",
+   "Cao độ bản vẽ mặt bằng không ghi. Mọi cao độ là quy ước, trừ bồn mái: thân +7,35…+8,36, lấy từ MC A-A trang 4. Đầu ra bồn +7,45 và ống CB vượt bồn +8,55 là giả định.",
+   "Ống thuỷ cục cap-4 chạy −0,35 dọc trục A (y −9,66) xuyên vùng thành bể (y −9,60…−9,80) từ x 5,30 tới 4,04, rồi vào lỗ thăm. Đây là hình học của p61; ngoài thực tế ống có thể vào bể qua thành hoặc nắp.",
+   "Tường bao che bồn 2400×2000 cao 2,0 m trên mái (trang 3, 4, 7) là cấu kiện kiến trúc, không đưa vào cap.json. Mục phá dỡ BON-1500L-BE trong scene.json ghi \"bệ xây cao ~1,0\", khác HS 2023.",
+   "Lỗ thăm Đ3: p69 (xoay 180°) lệch p67 0,05 m theo y. Dùng p67.",
+   "tools/build_cap.py vẫn sinh ra bản TRƯỚC khi kiểm. Chạy lại script này sẽ xoá các sửa trên. Muốn làm mới hình kiểm thì chạy tools/cap_overlay.py (đọc trực tiếp cap.json).",
+   "Ống đứng nước nóng WC3→WC1 không có trong bảng nhãn ống đứng. Chỉ suy ra từ 2 ghi chú \"CẤP CHO WC T1\" (p62) và \"CẤP TỪ BÌNH NÓNG LẠNH WC T2\" (p61)."
+  ]
+ }
+}

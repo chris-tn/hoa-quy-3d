@@ -1,0 +1,599 @@
+{
+ "source": "chủ nhà 29/11/2026 (Telegram): 10:59Z \"hay. xem bỏ bàn ăn ở xanh lá + sửa thêm bếp thành khu ban ăn luôn được ko?\" (photo_2628 khoanh: xanh lá = bàn ăn 6 ghế T1, cam = bán đảo bếp + 2 ghế quầy; photo_2629 ảnh mẫu đảo + bàn ăn nối thấp hơn) · 11:21Z \"bỏ tủ này đi\" (photo_2631 khoanh tủ thấp gỗ + ghế băng nệm xanh ở hành lang trước mảng ốp xám PN3) · 11:26Z \"vuông góc với góc L của bếp\" (photo_2635 ảnh mẫu: bàn đá trắng vân mây gắn vuông góc vào hông đảo, thấp hơn mặt đảo, đầu ngoài đỡ bằng kệ gỗ sồi mở) · 11:27Z \"ko! bằng mặt bếp chứ sao thấp hơn đc\" (mặt bàn bằng mặt bếp 0,85, không thấp hơn) · 11:30Z \"ủa vậy để bàn thấp hơn\" (sau khi em báo bàn 0,85 phải dùng ghế quầy → quay lại bàn thấp 0,75 + ghế ăn thường) · 11:58Z ĐỔI Ý (photo_2648 khoanh cam chân L đen): \"bỏ chữ L chỗ màu cam - chữ L xoay về chỗ tủ lạnh, bếp chỗ tủ lạnh - bồn rửa chỗ bếp, tủ lạnh đưa về phía nối tiếp thẳng với bếp! bàn ăn trả về vị trí cũ - thêm máy rửa chén để bàn bên cạnh bồn rửa chén bên trái\" · 12:58Z \"tất cả ống thoát nhà bếp phải đưa ra sau nhà\" (photo_2651, khoanh ống hút mùi dọc tường tây) + \"tủ lạnh qua đây để bếp dài thêm\" (photo_2652, khoanh sàn phòng ăn sát tường tây cạnh tủ lạnh) · 13:08Z \"t1 tủ lạnh 2 cánh, thêm nồi chiên ko dầu trong góc L, máy rửa chén cạnh tủ lạnh r tới lavabo rửa chén, k có trống như hiện tại\" · 29/11 13:50Z chủ nhà \"2/ thêm 1 tủ đứng giữa tủ lạnh và máy rửa chén, dời máy rửa chén vào 50cm, tủ cao tới trần để nhiều ngăn cao 60cm đẻ các máy xay, máy sữa đậu nành,…\"",
+ "read_as": "29/11 11:58Z (thay bản bàn đá nối đảo 11:30Z – lưu ở \"superseded_1158\"): bỏ bán đảo (chân L cũ x 6,125–7,025: tủ + mặt đá nhô 0,30 + máy rửa bát âm tủ); chân L mới dọc vách WC1 x 2,87–3,47, y −9,20…−8,20 (tới mép hành lang), bếp từ xoay đặt trên chân L đúng chỗ tủ lạnh cũ (kitchen_scene_patch.py, trước p2611 để máng hút mùi theo); chậu dời về chỗ bếp từ cũ trên quầy dài (x 4,90–5,40); máy rửa chén để bàn 0,55 bên TRÁI chậu khi đứng quay mặt vào quầy (phía +x, x 5,53–6,08); tủ lạnh 0,70 nối thẳng cuối quầy dài (x 6,125–6,825, sát tường tây); bàn ăn gỗ 6 ghế về chỗ cũ; vẫn bỏ 2 ghế quầy + tủ thấp + ghế băng hành lang · 12:58Z: tủ lạnh sang phía phòng ăn sát tường tây (x 6,885–7,585), quầy dài + tủ trên kéo tới x 6,875; ống hút mùi + ống thoát nước bếp đi về phía sau nhà · 13:08Z: tủ lạnh 2 cánh side by side 0,91 × 0,72 × 1,78; từ đầu quầy phía tủ lạnh: máy rửa chén để bàn sát tủ lạnh → chậu ngay sau (không chừa mặt đá trống ở đó); nồi chiên không dầu trên mặt đá góc chữ L · 13:50Z: tủ đứng 0,50 cao tới trần ở cuối quầy dài (x 6,375–6,875) giữa tủ lạnh và máy rửa chén, ngăn mở cao 0,60; máy rửa chén + chậu dời vào 0,50; quầy + tủ trên rút về x 6,375",
+ "remove": [
+  {
+   "id": 569,
+   "ref": "K-ghe-bar-1"
+  },
+  {
+   "id": 570,
+   "ref": "K-ghe-bar-2"
+  },
+  {
+   "id": 580,
+   "ref": "S-tu-thap",
+   "old": [
+    3.1,
+    -6.96,
+    0.0,
+    4.7,
+    -6.56,
+    0.75
+   ]
+  },
+  {
+   "id": 581,
+   "ref": "S-ghe-bang",
+   "old": [
+    4.82,
+    -6.92,
+    0.0,
+    5.4,
+    -6.56,
+    0.46
+   ]
+  },
+  {
+   "id": 567,
+   "ref": "K-may-rua-bat",
+   "old": [
+    6.125,
+    -8.4,
+    0.0,
+    6.725,
+    -7.95,
+    0.82
+   ]
+  },
+  {
+   "id": 568,
+   "ref": "K-mat-nho",
+   "old": [
+    6.725,
+    -9.8,
+    0.82,
+    7.025,
+    -7.95,
+    0.85
+   ]
+  }
+ ],
+ "edit": [
+  {
+   "id": 563,
+   "ref": "K-mat-bep-L",
+   "old_p": [
+    [
+     6.725,
+     -9.8
+    ],
+    [
+     2.87,
+     -9.8
+    ],
+    [
+     2.87,
+     -9.2
+    ],
+    [
+     6.125,
+     -9.2
+    ],
+    [
+     6.125,
+     -7.95
+    ],
+    [
+     6.725,
+     -7.95
+    ],
+    [
+     6.725,
+     -9.2
+    ]
+   ],
+   "set": {
+    "p": {
+     "o": [
+      [
+       6.375,
+       -9.8
+      ],
+      [
+       2.87,
+       -9.8
+      ],
+      [
+       2.87,
+       -8.2
+      ],
+      [
+       3.47,
+       -8.2
+      ],
+      [
+       3.47,
+       -9.2
+      ],
+      [
+       6.375,
+       -9.2
+      ]
+     ],
+     "i": [],
+     "pl": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "t": 0.85
+    }
+   },
+   "name": "bếp L 29/11: chân dài dọc tường tây 3,505 + chân L dọc vách WC1 1,00 (bếp từ) + tủ đứng cuối quầy",
+   "info": "bếp L 29/11: chân dài dọc tường tây 3,505 + chân L dọc vách WC1 1,00 (bếp từ) + tủ đứng cuối quầy (kitchen_counter) | T1-02 | cao 0.85 m | chủ nhà 29/11 11:58Z, 12:58Z, 13:08Z, 13:50Z: bỏ bán đảo, chân L xoay về chỗ tủ lạnh cũ (dọc vách WC1 x 2,87–3,47 tới mép hành lang y −8,20, bếp từ + máng hút mùi); chân dài dọc tường tây x 2,87–6,375; từ phía tủ lạnh: tủ lạnh 2 cánh (phòng ăn) → tủ đứng cao tới trần x 6,375–6,875 → máy rửa chén để bàn → chậu → mặt đá làm việc x 3,47–5,23 → nồi chiên ở góc L → bếp từ; sâu 0,60, cao 0,85; góc x 2,87–3,47 × y −9,80…−9,20 = tủ góc"
+  },
+  {
+   "id": 564,
+   "ref": "K-chau",
+   "old": [
+    4.06,
+    -9.7,
+    0.66,
+    4.56,
+    -9.3,
+    0.85
+   ],
+   "new": [
+    5.23,
+    -9.7,
+    0.66,
+    5.73,
+    -9.3,
+    0.85
+   ],
+   "name": "chậu rửa 0,50×0,40 trên chân dài (29/11 cạnh máy rửa chén)",
+   "info": "chậu rửa 0,50×0,40 trên chân dài (29/11 cạnh máy rửa chén) (sink) | T1-02 | cao 0.85 m | chủ nhà 29/11 11:58Z \"bồn rửa chỗ bếp\" + 13:08Z \"máy rửa chén cạnh tủ lạnh r tới lavabo rửa chén, k có trống\": chậu x 5,23–5,73 ngay sau máy rửa chén để bàn (13:50Z dời vào 0,50 theo máy rửa chén); vòi sát tường tây; cấp + thoát nước dời theo chậu (≈ 1,2 m so với chậu cũ x 4,31; thoát D60 âm sàn dọc tường tây về phía sau nhà – chủ nhà 12:58Z; máy rửa chén xả vào xi phông chậu, cấp từ van chia dưới chậu) – KS M&E"
+  },
+  {
+   "id": 566,
+   "ref": "K-tu-lanh",
+   "old": [
+    2.87,
+    -9.17,
+    0.0,
+    3.57,
+    -8.47,
+    1.85
+   ],
+   "new": [
+    6.885,
+    -9.79,
+    0.0,
+    7.795,
+    -9.07,
+    1.78
+   ],
+   "name": "tủ lạnh 2 cánh side by side 0,91×0,72 cao 1,78 sát tường tây phía phòng ăn (29/11)",
+   "info": "tủ lạnh 2 cánh side by side 0,91×0,72 cao 1,78 sát tường tây phía phòng ăn (29/11) (fridge) | T1-03 | cao 1.78 m | chủ nhà 29/11 12:58Z \"tủ lạnh qua đây để bếp dài thêm\" + 13:08Z \"tủ lạnh 2 cánh\": side by side 2 cánh (kích thước phổ biến 912 × 716 × 1 780 – chốt theo máy mua), đứng ngay sau đầu quầy dài (x 6,885–7,795), lưng sát tường tây (chừa 5–10 cm thoát nhiệt sau / 2 bên theo hãng), mặt quay vào nhà; 2 cánh mở 2 bên, cánh trái cần ≥ 90° mở – sát máy rửa chén / quầy nên chọn tủ có bản lề mở trong lòng cánh (zero-clearance) hoặc lùi tủ 5 cm; ổ cắm hiện hữu sau tủ (x ≈ 7,02 cao 0,40) dùng được; trước tủ còn ≈ 1,2 m tới ghế bàn ăn",
+   "set": {
+    "room": "T1-03"
+   }
+  }
+ ],
+ "add": [
+  {
+   "id": 8904,
+   "fl": "T1",
+   "cat": "furniture",
+   "mat": "furn_white",
+   "ref": "K-may-rua-chen-de-ban",
+   "type": "dishwasher",
+   "room": "T1-02",
+   "name": "máy rửa chén để bàn 0,55×0,50 cao 0,45 (29/11)",
+   "info": "máy rửa chén để bàn 0,55×0,50 cao 0,45 (29/11) (dishwasher) | T1-02 | cao 0.45 m | chủ nhà 29/11 11:58Z + 13:08Z \"máy rửa chén cạnh tủ lạnh r tới lavabo rửa chén\": trên mặt đá sát tủ đứng (x 5,81–6,36; 13:50Z dời vào 0,50 nhường chỗ tủ đứng), chậu ngay bên cạnh; loại để bàn 6–8 bộ cỡ 55 × 50 × 45 (kích thước tạm, chốt theo máy mua); xả vào xi phông chậu, cấp nước từ van chia dưới chậu; ổ cắm trên mặt đá; dưới tủ trên còn 0,15 – không mở cửa máy lúc đang sấy để hơi không vào tủ trên",
+   "b": [
+    [
+     5.81,
+     -9.75,
+     0.85,
+     6.36,
+     -9.25,
+     1.3
+    ]
+   ]
+  },
+  {
+   "id": 8905,
+   "fl": "T1",
+   "cat": "furniture",
+   "mat": "furn_dark",
+   "ref": "K-noi-chien",
+   "type": "air_fryer",
+   "room": "T1-02",
+   "back": "x0",
+   "name": "nồi chiên không dầu ≈ 0,35×0,35 cao 0,32 (29/11, góc chữ L)",
+   "info": "nồi chiên không dầu ≈ 0,35×0,35 cao 0,32 (29/11, góc chữ L) (air_fryer) | T1-02 | cao 0.32 m | chủ nhà 29/11 13:08Z \"thêm nồi chiên ko dầu trong góc L\": đặt trên mặt đá ở góc chữ L (x 2,92–3,27, y −9,77…−9,42), mặt + giỏ quay ra quầy dài, cách bếp từ 0,31; dưới tủ trên còn ≈ 0,28 – khi chiên kéo ra mép mặt đá cho thoát hơi nóng; ổ cắm đôi ở góc (KS M&E)",
+   "vl": {
+    "body": "den_mo",
+    "base": "den_mo",
+    "box_top": "den_mo",
+    "box_sides": "den_mo"
+   },
+   "b": [
+    [
+     2.92,
+     -9.77,
+     0.85,
+     3.27,
+     -9.42,
+     1.17
+    ]
+   ]
+  },
+  {
+   "id": 8906,
+   "fl": "T1",
+   "cat": "furniture",
+   "mat": "furn_white",
+   "ref": "K-tu-dung",
+   "type": "tall_shelf",
+   "room": "T1-02",
+   "back": "y0",
+   "name": "tủ đứng 0,50 × 0,60 cao tới trần (đáy dầm +3,25), 5 ngăn mở cao 0,60 (29/11)",
+   "info": "tủ đứng 0,50 × 0,60 cao tới trần (đáy dầm +3,25), 5 ngăn mở cao 0,60 (29/11) (tall_shelf) | T1-02 | cao 3.25 m | 29/11 13:50Z chủ nhà \"2/ thêm 1 tủ đứng giữa tủ lạnh và máy rửa chén, dời máy rửa chén vào 50cm, tủ cao tới trần để nhiều ngăn cao 60cm đẻ các máy xay, máy sữa đậu nành,…\": cuối quầy dài x 6,375–6,875 giữa tủ lạnh 2 cánh và máy rửa chén; thân trắng như tủ bếp, chân lõm 0,10, 5 ngăn mở cao 0,60 (đáy ngăn +0,10 / +0,70 / +1,30 / +1,90 / +2,50), nóc +3,10–3,25 ốp kín tới đáy dầm T2-D3/2; ngăn +0,70 và +1,30 (tầm tay) để máy xay, máy làm sữa đậu nành – mỗi ngăn 1 ổ cắm đôi + lỗ thoát hơi phía sau; công tắc 2 chiều cầu thang hiện hữu (x ≈ 6,55, +1,20) bị tủ che → dời ra mặt cột / hông tủ – KS M&E; cánh trái tủ lạnh 2 cánh mở sát hông tủ đứng → chừa khe 5–10 cm hoặc chọn tủ lạnh bản lề mở trong lòng cánh",
+   "vl": {
+    "body": "tu_bep_trang",
+    "plinth": "den_mo",
+    "box_top": "tu_bep_trang",
+    "box_sides": "tu_bep_trang"
+   },
+   "b": [
+    [
+     6.375,
+     -9.8,
+     0.0,
+     6.875,
+     -9.2,
+     3.25
+    ]
+   ]
+  }
+ ],
+ "views": [
+  {
+   "id": "bep-t1",
+   "name": "Bếp tầng 1 – tủ lạnh 2 cánh · tủ đứng ngăn máy · máy rửa chén · chậu · mặt đá · nồi chiên góc L · bếp từ vách WC1, ống hút mùi ra sau nhà (chủ nhà 29/11)",
+   "pos": [
+    8.4,
+    -6.2,
+    3.2
+   ],
+   "target": [
+    4.6,
+    -9.0,
+    1.0
+   ],
+   "show_up_to": "T1",
+   "layers_on": [],
+   "cut": {
+    "mode": "none"
+   },
+   "clip_z": 3.3,
+   "bb": [
+    -0.2,
+    -9.9,
+    0.0,
+    7.8,
+    -8.0,
+    3.0
+   ],
+   "p2911": true,
+   "note": "ẩn phần trên +3,10 · từ tủ lạnh 2 cánh (phía phòng ăn) → tủ đứng cao tới trần, 5 ngăn 0,60 để máy xay, máy làm sữa đậu nành → máy rửa chén để bàn → chậu → mặt đá → nồi chiên không dầu ở góc L → bếp từ + máng hút mùi trên chân L vách WC1 (ống Ø150 qua trần WC1 ra tường sau) · bàn ăn 6 ghế chỗ cũ (chủ nhà 29/11)"
+  },
+  {
+   "id": "hanh-lang-t1",
+   "name": "Hành lang tầng 1 – bỏ tủ thấp + ghế băng trước mảng ốp xám PN3 (chủ nhà 29/11)",
+   "pos": [
+    6.3,
+    -9.4,
+    4.3
+   ],
+   "target": [
+    3.9,
+    -6.8,
+    0.5
+   ],
+   "show_up_to": "T1",
+   "layers_on": [],
+   "cut": {
+    "mode": "none"
+   },
+   "clip_z": 2.7,
+   "bb": [
+    1.8,
+    -9.9,
+    0.0,
+    7.1,
+    -6.3,
+    2.7
+   ],
+   "p2911": true,
+   "note": "ẩn phần trên +2,70 · bỏ tủ thấp gỗ sồi 1,6 m + ghế băng nệm sage ở hành lang trước mảng ốp than tre xám PN3 (chủ nhà 29/11 \"bỏ tủ này đi\")"
+  }
+ ],
+ "superseded_1158": {
+  "edit": [
+   {
+    "id": 571,
+    "ref": "PA-ban-an",
+    "old": [
+     7.9,
+     -7.85,
+     0.0,
+     9.9,
+     -6.95,
+     0.75
+    ],
+    "new": [
+     6.725,
+     -8.85,
+     0.0,
+     9.125,
+     -7.95,
+     0.75
+    ],
+    "set": {
+     "mat": "furn_stone",
+     "top_only": true,
+     "vl": {
+      "top": "da_van_may_trang",
+      "box_top": "da_van_may_trang",
+      "box_sides": "da_van_may_trang"
+     }
+    },
+    "name": "bàn ăn nối đảo bếp 2,40 × 0,90 mặt đá trắng vân mây (29/11)",
+    "info": "bàn ăn nối đảo bếp 2,40 × 0,90 mặt đá trắng vân mây (29/11) (dining_table) | T1-03 | cao 0.75 m | chủ nhà 29/11 (photo_2628/2629/2635, 11:30Z \"để bàn thấp hơn\"): bỏ bàn ăn rời, bàn ăn gắn vuông góc vào bán đảo bếp (chân L) phía phòng ăn – mặt đá nung kết / đá trắng vân mây dày ≈ 30 trên cốt, mặt +0,75 thấp hơn mặt đảo +0,85 một bậc 0,10, ngồi ghế ăn thường; đầu trong luồn 0,30 dưới mặt đá nhô, bắt ke vào hông tủ bán đảo (x 6,725); đầu ngoài đỡ bằng kệ gỗ sồi mở; phần ngồi 1,76 m (x 7,025–8,785) → 6 ghế, 3 mỗi bên; mép nam cách tường A 0,95"
+   },
+   {
+    "id": 572,
+    "ref": "PA-ghe-1",
+    "old": [
+     8.08,
+     -6.91,
+     0.0,
+     8.52,
+     -6.42,
+     0.85
+    ],
+    "new": [
+     7.11,
+     -7.91,
+     0.0,
+     7.55,
+     -7.42,
+     0.85
+    ],
+    "add": "29/11 dời về bàn ăn nối đảo bếp (phía bắc)"
+   },
+   {
+    "id": 574,
+    "ref": "PA-ghe-3",
+    "old": [
+     8.68,
+     -6.91,
+     0.0,
+     9.12,
+     -6.42,
+     0.85
+    ],
+    "new": [
+     7.69,
+     -7.91,
+     0.0,
+     8.13,
+     -7.42,
+     0.85
+    ],
+    "add": "29/11 dời về bàn ăn nối đảo bếp (phía bắc)"
+   },
+   {
+    "id": 576,
+    "ref": "PA-ghe-5",
+    "old": [
+     9.28,
+     -6.91,
+     0.0,
+     9.72,
+     -6.42,
+     0.85
+    ],
+    "new": [
+     8.27,
+     -7.91,
+     0.0,
+     8.71,
+     -7.42,
+     0.85
+    ],
+    "add": "29/11 dời về bàn ăn nối đảo bếp (phía bắc)"
+   },
+   {
+    "id": 573,
+    "ref": "PA-ghe-2",
+    "old": [
+     8.08,
+     -8.38,
+     0.0,
+     8.52,
+     -7.89,
+     0.85
+    ],
+    "new": [
+     7.11,
+     -9.38,
+     0.0,
+     7.55,
+     -8.89,
+     0.85
+    ],
+    "add": "29/11 dời về bàn ăn nối đảo bếp (phía tường A, sau ghế còn 0,42 tới tường)"
+   },
+   {
+    "id": 575,
+    "ref": "PA-ghe-4",
+    "old": [
+     8.68,
+     -8.38,
+     0.0,
+     9.12,
+     -7.89,
+     0.85
+    ],
+    "new": [
+     7.69,
+     -9.38,
+     0.0,
+     8.13,
+     -8.89,
+     0.85
+    ],
+    "add": "29/11 dời về bàn ăn nối đảo bếp (phía tường A, sau ghế còn 0,42 tới tường)"
+   },
+   {
+    "id": 577,
+    "ref": "PA-ghe-6",
+    "old": [
+     9.28,
+     -8.38,
+     0.0,
+     9.72,
+     -7.89,
+     0.85
+    ],
+    "new": [
+     8.27,
+     -9.38,
+     0.0,
+     8.71,
+     -8.89,
+     0.85
+    ],
+    "add": "29/11 dời về bàn ăn nối đảo bếp (phía tường A, sau ghế còn 0,42 tới tường)"
+   },
+   {
+    "id": 568,
+    "ref": "K-mat-nho",
+    "old": [
+     6.725,
+     -9.8,
+     0.82,
+     7.025,
+     -7.95,
+     0.85
+    ],
+    "new": [
+     6.725,
+     -9.8,
+     0.82,
+     7.025,
+     -7.95,
+     0.85
+    ],
+    "add": "29/11 bỏ 2 ghế quầy – bàn ăn nối đảo (mặt +0,75) luồn dưới mặt đá nhô ở đoạn y −8,85…−7,95, bắt vào hông tủ bán đảo"
+   }
+  ],
+  "add": [
+   {
+    "id": 8903,
+    "fl": "T1",
+    "cat": "furniture",
+    "mat": "furn_wood",
+    "ref": "PA-ban-an-ke",
+    "type": "table_shelf",
+    "back": "x0",
+    "room": "T1-03",
+    "name": "kệ gỗ sồi mở đỡ đầu bàn ăn (2 ngăn, 29/11)",
+    "info": "kệ gỗ sồi mở đỡ đầu bàn ăn (2 ngăn, 29/11) (table_shelf) | T1-03 | cao 0.72 m | đầu ngoài bàn ăn nối đảo như ảnh mẫu photo_2635 – kệ gỗ sồi 0,86 × 0,34, 2 ngăn mở về phía đầu bàn, đỡ mặt đá",
+    "vl": {
+     "body": "go_soi",
+     "box_top": "go_soi",
+     "box_sides": "go_soi"
+    },
+    "b": [
+     [
+      8.785,
+      -8.83,
+      0.0,
+      9.125,
+      -7.97,
+      0.72
+     ]
+    ]
+   }
+  ],
+  "views": [
+   {
+    "id": "ban-an-t1",
+    "name": "Bàn ăn nối đảo bếp tầng 1 – vuông góc với chân L (chủ nhà 29/11)",
+    "pos": [
+     9.9,
+     -5.8,
+     2.8
+    ],
+    "target": [
+     7.5,
+     -8.5,
+     0.55
+    ],
+    "show_up_to": "T1",
+    "layers_on": [],
+    "cut": {
+     "mode": "none"
+    },
+    "clip_z": 2.7,
+    "bb": [
+     5.9,
+     -9.9,
+     0.0,
+     10.0,
+     -7.3,
+     1.0
+    ],
+    "p2911": true,
+    "note": "ẩn phần trên +2,70 · bàn đá trắng vân mây 2,40 × 0,90 cao 0,75 (thấp hơn mặt đảo 0,85) gắn vuông góc vào bán đảo, đầu ngoài kệ gỗ sồi mở · 6 ghế ăn · bỏ bàn ăn rời + 2 ghế quầy (chủ nhà 29/11)"
+   },
+   {
+    "id": "hanh-lang-t1",
+    "name": "Hành lang tầng 1 – bỏ tủ thấp + ghế băng trước mảng ốp xám PN3 (chủ nhà 29/11)",
+    "pos": [
+     6.3,
+     -9.4,
+     4.3
+    ],
+    "target": [
+     3.9,
+     -6.8,
+     0.5
+    ],
+    "show_up_to": "T1",
+    "layers_on": [],
+    "cut": {
+     "mode": "none"
+    },
+    "clip_z": 2.7,
+    "bb": [
+     1.8,
+     -9.9,
+     0.0,
+     7.1,
+     -6.3,
+     2.7
+    ],
+    "p2911": true,
+    "note": "ẩn phần trên +2,70 · bỏ tủ thấp gỗ sồi 1,6 m + ghế băng nệm sage ở hành lang trước mảng ốp than tre xám PN3 (chủ nhà 29/11 \"bỏ tủ này đi\")"
+   }
+  ],
+  "read_as": "T1 nhà chủ: bỏ bàn ăn rời + 2 ghế quầy; bàn ăn mới gắn VUÔNG GÓC vào bán đảo (chân L) phía phòng ăn, chạy theo phương x vào phòng ăn, mép bắc thẳng đầu bán đảo (y −7,95) → phía tường A còn 0,95 cho ghế; mặt đá trắng vân mây (như ảnh 2635) cao 0,75 THẤP hơn mặt bếp 0,85 (11:27Z chủ nhà muốn bằng mặt bếp, 11:30Z đổi lại \"để bàn thấp hơn\" để ngồi ghế ăn thường); đầu trong luồn 0,30 dưới mặt đá nhô, bắt vào hông tủ bán đảo x 6,725; đầu ngoài kệ gỗ sồi mở 2 ngăn; 6 ghế ăn cũ dời về 2 bên (3 + 3); bỏ tủ thấp 1,6 m + ghế băng nệm sage ở hành lang (cả 2 trong vòng khoanh photo_2631)"
+ }
+}

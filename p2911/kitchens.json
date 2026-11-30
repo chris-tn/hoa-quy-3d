@@ -1,0 +1,239 @@
+{
+ "source": "chủ nhà 29/11/2026 07:47Z (Telegram): \"có nâng hết các căn nhé! bố trí máy giăt + tủ lạnh đầy đủ\" (trả lời câu hỏi 07:05Z: quầy B 0,85 → 0,90? tủ lạnh căn D? máy giặt căn A?)",
+ "read_as": "nâng quầy bếp mọi căn hộ lên 0,90 (T2: A, B đang 0,85; T3: D, E, G đã 0,90) để máy giặt cao 0,85 lọt dưới mặt đá (lọt lòng 0,87); căn nào cũng đủ tủ lạnh + máy giặt: thêm máy giặt căn A, tủ lạnh căn D; tầng 1 nhà chủ (bếp thật đang dùng) giữ nguyên",
+ "layout": {
+  "A": "quầy I 1,65 dọc tường sảnh: chậu (đầu phía tủ lạnh) – máy giặt âm quầy 0,60 – bếp từ domino; bếp từ + máng hút mùi dời 0,12 m về phía phòng khách để đủ hốc 0,60 giữa chậu và bếp",
+  "D": "tủ lạnh 0,55 × 0,55 đứng góc tường cuối quầy phía sảnh (x 5,02–5,57, lưng tường chung D/E); quầy rút từ 3,12 còn 2,50 (x 2,47–4,97); máy giặt dời từ đầu quầy phía sảnh vào giữa bếp từ và chậu (x 3,70–4,30, sát tủ chậu – chung xi phông); tủ bếp trên dừng tại x 4,97 (trên tủ lạnh không có tủ treo, như căn G)",
+  "T1": "bếp T1 (29/11 11:58Z): chân L chuyển sang đầu vách WC1 (x 2,87–3,47, y −9,20…−8,20), bếp từ xoay đặt trên chân L đúng chỗ tủ lạnh cũ, máng hút mùi trên vách WC1, ống Ø150 qua trần WC1 ra tường sau (12:58Z); quầy + tủ trên dọc tường tây tới x 6,875, tủ lạnh sang phía phòng ăn (12:58Z); chậu, tủ lạnh, máy rửa chén để bàn, bỏ bán đảo: t1_dining_scene_patch.py"
+ },
+ "note": "chạy TRƯỚC p2611_scene_patch.py: máng hút mùi (mép dưới = mặt bếp + 0,65) và các đoạn tủ trên cắt chừa máng được p2611 tính lại từ bếp từ / tủ trên đã sửa ở đây. Tủ trên D (id 749) nằm trong meta.p2611.removed khi cảnh đã có p2611 – patch sửa ở đó.",
+ "items": [
+  {
+   "id": 622,
+   "fl": "T2",
+   "ref": "A-quay-bep",
+   "old": [
+    6.05,
+    -4.28,
+    3.6,
+    6.65,
+    -2.63,
+    4.45
+   ],
+   "new": [
+    6.05,
+    -4.28,
+    3.6,
+    6.65,
+    -2.63,
+    4.5
+   ],
+   "add": "29/11 chủ nhà: nâng quầy 0,85 → 0,90 (máy giặt 0,85 lọt dưới mặt đá) · chậu – máy giặt âm quầy – bếp từ"
+  },
+  {
+   "id": 624,
+   "fl": "T2",
+   "ref": "A-chau",
+   "old": [
+    6.138,
+    -4.267,
+    4.252,
+    6.562,
+    -3.843,
+    4.454
+   ],
+   "new": [
+    6.138,
+    -4.267,
+    4.302,
+    6.562,
+    -3.843,
+    4.504
+   ],
+   "add": "29/11: theo quầy nâng 0,90"
+  },
+  {
+   "id": 625,
+   "fl": "T2",
+   "ref": "A-bep-tu",
+   "old": [
+    6.09,
+    -3.323,
+    4.45,
+    6.59,
+    -3.023,
+    4.456
+   ],
+   "new": [
+    6.09,
+    -3.203,
+    4.5,
+    6.59,
+    -2.903,
+    4.506
+   ],
+   "add": "29/11: theo quầy nâng 0,90; dời 0,12 m về phía phòng khách (chừa hốc máy giặt 0,60 giữa chậu và bếp) – máng hút mùi dời theo"
+  },
+  {
+   "id": 647,
+   "fl": "T2",
+   "ref": "B-quay-bep",
+   "old": [
+    2.6,
+    -9.85,
+    3.6,
+    4.4,
+    -9.25,
+    4.45
+   ],
+   "new": [
+    2.6,
+    -9.85,
+    3.6,
+    4.4,
+    -9.25,
+    4.5
+   ],
+   "add": "29/11 chủ nhà: nâng quầy 0,85 → 0,90 (máy giặt 0,85 lọt dưới mặt đá)"
+  },
+  {
+   "id": 649,
+   "fl": "T2",
+   "ref": "B-chau",
+   "old": [
+    2.638,
+    -9.762,
+    4.252,
+    3.162,
+    -9.338,
+    4.454
+   ],
+   "new": [
+    2.638,
+    -9.762,
+    4.302,
+    3.162,
+    -9.338,
+    4.504
+   ],
+   "add": "29/11: theo quầy nâng 0,90"
+  },
+  {
+   "id": 650,
+   "fl": "T2",
+   "ref": "B-bep-tu",
+   "old": [
+    3.21,
+    -9.79,
+    4.45,
+    3.79,
+    -9.29,
+    4.456
+   ],
+   "new": [
+    3.21,
+    -9.79,
+    4.5,
+    3.79,
+    -9.29,
+    4.506
+   ],
+   "add": "29/11: theo quầy nâng 0,90 – máng hút mùi nâng theo"
+  },
+  {
+   "id": 700,
+   "fl": "T3",
+   "ref": "D-quay-bep",
+   "old": [
+    2.47,
+    -4.95,
+    7.2,
+    5.58,
+    -4.35,
+    8.1
+   ],
+   "new": [
+    2.47,
+    -4.95,
+    7.2,
+    4.97,
+    -4.36,
+    8.1
+   ],
+   "txt": [
+    [
+     "quầy chữ I 3,12 × 0,60",
+     "quầy chữ I 2,50 × 0,60"
+    ]
+   ],
+   "add": "29/11 chủ nhà (bố trí đủ tủ lạnh + máy giặt): quầy rút còn 2,50 (x 2,47–4,97), tủ lạnh 0,55 đứng góc cuối quầy phía sảnh; máy giặt âm quầy giữa bếp từ và chậu · 30/11: mặt quầy y −4,95…−4,36 (sâu 0,59) – chừa khuôn cửa WC D 710 (cu_1)"
+  },
+  {
+   "id": 749,
+   "fl": "T3",
+   "ref": "D-tu-tren",
+   "old": [
+    2.47,
+    -4.95,
+    8.7,
+    5.58,
+    -4.61,
+    9.4
+   ],
+   "new": [
+    2.47,
+    -4.95,
+    8.7,
+    4.97,
+    -4.61,
+    9.4
+   ],
+   "add": "29/11: dừng tại x 4,97 theo quầy – trên tủ lạnh không có tủ treo"
+  },
+  {
+   "id": 565,
+   "fl": "T1",
+   "ref": "K-bep-tu",
+   "old": [
+    5.17,
+    -9.73,
+    0.85,
+    5.75,
+    -9.25,
+    0.86
+   ],
+   "new": [
+    2.93,
+    -9.11,
+    0.85,
+    3.41,
+    -8.53,
+    0.86
+   ],
+   "add": "29/11 11:58Z chủ nhà: bếp từ dời sang chân L mới dọc vách WC1, đúng chỗ tủ lạnh cũ (xoay 90°, 0,58 dọc vách); máng hút mùi trên vách WC1, ống Ø150 đi trên trần WC1 ra tường sau (12:58Z); cần kéo lại dây bếp từ (≥ 4 mm², CB riêng) – KS M&E"
+  },
+  {
+   "id": 608,
+   "fl": "T1",
+   "ref": "K-tu-tren",
+   "old": [
+    2.87,
+    -9.8,
+    1.45,
+    6.725,
+    -9.45,
+    2.2
+   ],
+   "new": [
+    2.87,
+    -9.8,
+    1.45,
+    6.375,
+    -9.45,
+    2.2
+   ],
+   "add": "29/11 13:50Z: tủ trên dừng ở x 6,375 – đoạn cuối x 6,375–6,875 là tủ đứng cao tới đáy dầm (+3,25) chia ngăn 0,60 để máy xay, máy làm sữa đậu nành…; không còn cắt đoạn trên bếp (máng hút mùi ở vách WC1, ống ra tường sau)"
+  }
+ ],
+ "source_t1": "chủ nhà 29/11/2026 11:58Z (Telegram, photo_2648 khoanh cam chân L đen): \"tôi đổi ý: - bỏ chữ L chỗ màu cam - chữ L xoay về chỗ tủ lạnh, bếp chỗ tủ lạnh - bồn rửa chỗ bếp, tủ lạnh đưa về phía nối tiếp thẳng với bếp! bàn ăn trả về vị trí cũ - thêm máy rửa chén để bàn bên cạnh bồn rửa chén bên trái\" · 12:58Z \"tất cả ống thoát nhà bếp phải đưa ra sau nhà\" (photo_2651) + \"tủ lạnh qua đây để bếp dài thêm\" (photo_2652: tủ lạnh sang phía phòng ăn, quầy dài thêm) · 29/11 13:50Z chủ nhà \"2/ thêm 1 tủ đứng giữa tủ lạnh và máy rửa chén, dời máy rửa chén vào 50cm, tủ cao tới trần để nhiều ngăn cao 60cm đẻ các máy xay, máy sữa đậu nành,…\""
+}

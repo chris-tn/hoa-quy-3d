@@ -1,0 +1,3435 @@
+{
+ "system": "dien",
+ "source": "HO SO THI CONG 20.5.2023.pdf",
+ "pages": [
+  55,
+  56,
+  57
+ ],
+ "calibration": {
+  "56": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.0320772,
+     0.0,
+     -8.0459196
+    ],
+    [
+     0.0,
+     -0.032076,
+     7.7315884
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.001,
+   "refs": [
+    "grid 1*/A",
+    "grid 1*/B",
+    "grid 1*/C",
+    "grid 2/A",
+    "grid 2/B",
+    "grid 2/C",
+    "grid 3/A",
+    "grid 3/B",
+    "grid 3/C",
+    "grid 4/A",
+    "grid 4/B",
+    "grid 4/C",
+    "grid 5/A",
+    "grid 5/B",
+    "grid 5/C",
+    "grid 1/A",
+    "grid 1/B",
+    "grid 1/C"
+   ],
+   "grid_lines_pt": {
+    "x": {
+     "1*": 250.8,
+     "2": 462.84,
+     "3": 593.76,
+     "4": 718.44,
+     "5": 874.32,
+     "1": 306.96
+    },
+    "y": {
+     "A": 552.8,
+     "B": 396.92,
+     "C": 241.04
+    }
+   },
+   "scale": "31.175 pt/m (≈1:91)",
+   "orientation": "sheet +X (phải) = scene +x (trục 1* → 5); sheet +Y (xuống, PDF) = scene −y (trục C → A)",
+   "check": [
+    "cột 1*/C góc ngoài: tờ → (-0.001, -0.000) / scene (-0.003, 0.003) Δ=0.004 m",
+    "cột 1*/A góc ngoài: tờ → (-0.001, -10.000) / scene (-0.003, -10.003) Δ=0.004 m",
+    "cột 2/A góc ngoài: tờ → (6.902, -10.000) / scene (6.903, -10.003) Δ=0.003 m",
+    "chuỗi kích thước 1800/5000/4200/4000/5000 và 5000/5000 trùng vị trí trục (đều 31,176 pt/m)"
+   ]
+  },
+  "57": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.0320772,
+     0.0,
+     -8.0459196
+    ],
+    [
+     0.0,
+     -0.032076,
+     7.7315884
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.001,
+   "refs": [
+    "grid 1*/A",
+    "grid 1*/B",
+    "grid 1*/C",
+    "grid 2/A",
+    "grid 2/B",
+    "grid 2/C",
+    "grid 3/A",
+    "grid 3/B",
+    "grid 3/C",
+    "grid 4/A",
+    "grid 4/B",
+    "grid 4/C",
+    "grid 5/A",
+    "grid 5/B",
+    "grid 5/C",
+    "grid 1/A",
+    "grid 1/B",
+    "grid 1/C"
+   ],
+   "grid_lines_pt": {
+    "x": {
+     "1*": 250.8,
+     "2": 462.84,
+     "3": 593.76,
+     "4": 718.44,
+     "5": 874.32,
+     "1": 306.96
+    },
+    "y": {
+     "A": 552.8,
+     "B": 396.92,
+     "C": 241.04
+    }
+   },
+   "scale": "31.175 pt/m (≈1:91)",
+   "orientation": "sheet +X (phải) = scene +x (trục 1* → 5); sheet +Y (xuống, PDF) = scene −y (trục C → A)",
+   "check": [
+    "cột 1*/C góc ngoài: tờ → (-0.001, -0.000) / scene (-0.003, 0.003) Δ=0.004 m",
+    "cột 1*/A góc ngoài: tờ → (-0.001, -10.000) / scene (-0.003, -10.003) Δ=0.004 m",
+    "cột 2/A góc ngoài: tờ → (6.902, -10.000) / scene (6.903, -10.003) Δ=0.003 m",
+    "chuỗi kích thước 1800/5000/4200/4000/5000 và 5000/5000 trùng vị trí trục (đều 31,176 pt/m)"
+   ]
+  },
+  "55": {
+   "affine_px_or_pt_to_xy": null,
+   "units": "pt",
+   "residual_m": null,
+   "refs": [],
+   "note": "tờ 55 là sơ đồ nguyên lý (không có mặt bằng) – chỉ đọc số liệu mạch vào \"notes\""
+  }
+ },
+ "legend": [
+  {
+   "symbol": "vòng tròn đậm + vòng mảnh + chữ thập (+)",
+   "meaning_vi": "Đèn LED D250",
+   "type": "den_tran"
+  },
+  {
+   "symbol": "vòng tròn đậm + chữ X",
+   "meaning_vi": "Đèn LED nổi",
+   "type": "den_tran_noi"
+  },
+  {
+   "symbol": "thanh dài 2 đầu tô đen",
+   "meaning_vi": "Đèn huỳnh quang 1 bóng dài 1,2 m",
+   "type": "den_huynh_quang"
+  },
+  {
+   "symbol": "ô chữ nhật nhỏ nửa tô đen + chân",
+   "meaning_vi": "CB bật tắt điều hòa - bình NLMT",
+   "type": "aptomat"
+  },
+  {
+   "symbol": "chữ nhật lớn có tam giác tô đen",
+   "meaning_vi": "Bảng điện chính",
+   "type": "tu_dien_tong"
+  },
+  {
+   "symbol": "chữ nhật có chéo X + nút",
+   "meaning_vi": "Máy khử mùi 100W (trên mặt bằng dùng cho MÁY HÚT MÙI bếp)",
+   "type": "may_hut_mui"
+  },
+  {
+   "symbol": "bán nguyệt kép + chữ V + gạch xiên",
+   "meaning_vi": "Đèn ốp tường trang trí",
+   "type": "den_tuong"
+  },
+  {
+   "symbol": "chấm tròn đen + que có móc (1 hoặc 2 chấm)",
+   "meaning_vi": "Công tắc điện",
+   "type": "cong_tac"
+  },
+  {
+   "symbol": "bán nguyệt tô đen + 2 chân",
+   "meaning_vi": "Ổ cắm điện",
+   "type": "o_cam"
+  },
+  {
+   "symbol": "ô vuông nhỏ có tam giác tô đen",
+   "meaning_vi": "Bảng điện tầng",
+   "type": "tu_dien_tang"
+  },
+  {
+   "symbol": "chữ nhật 3 vạch + tia",
+   "meaning_vi": "Máy điều hòa (không xuất hiện trên tờ 56/57 – xem tờ 58–60)",
+   "type": "dieu_hoa_dan_lanh"
+  },
+  {
+   "symbol": "chữ nhật đứng + tia",
+   "meaning_vi": "Cục nóng điều hòa (không xuất hiện trên tờ 56/57)",
+   "type": "dieu_hoa_dan_nong"
+  },
+  {
+   "symbol": "chữ nhật có \"⊙TV\"",
+   "meaning_vi": "Ổ cắm anten",
+   "type": "internet_tv"
+  },
+  {
+   "symbol": "ô vuông có \"@\"",
+   "meaning_vi": "Internet (không xuất hiện trên tờ 56/57)",
+   "type": "internet_tv"
+  },
+  {
+   "symbol": "(ngoài chú thích) chấm đen + 2 nhánh có móc",
+   "meaning_vi": "Công tắc 2 chiều / cầu thang (suy luận)",
+   "type": "cong_tac_den_cau_thang"
+  },
+  {
+   "symbol": "(ngoài chú thích) ô vuông có cánh quạt trong WC",
+   "meaning_vi": "Quạt hút / khử mùi WC (suy luận)",
+   "type": "quat_hut"
+  },
+  {
+   "symbol": "nét chấm-gạch đậm (1,08 pt)",
+   "meaning_vi": "Tuyến dây điện (đi trần/âm tường, luồn ống)",
+   "type": "tuyen_day"
+  },
+  {
+   "symbol": "nét đứt đôi đậm vừa (0,6 pt)",
+   "meaning_vi": "Ống thoát khí máy hút mùi D90 / quạt hút WC (không phải điện)",
+   "type": "ong_hut_khi"
+  }
+ ],
+ "items": [
+  {
+   "id": "dien-1",
+   "kind": "point",
+   "type": "den_tran",
+   "fl": "T1",
+   "pts": [
+    [
+     1.4,
+     -9.026,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED D250 (ốp trần)",
+   "page": 56,
+   "uncertain": false,
+   "note": "ký hiệu vòng + chữ thập (+); cao độ = trần T1 quy ước +3,40",
+   "room": "WC1"
+  },
+  {
+   "id": "dien-2",
+   "kind": "point",
+   "type": "den_tran",
+   "fl": "T1",
+   "pts": [
+    [
+     1.0,
+     -2.902,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp/âm trần nhỏ (vòng + chữ thập, không vòng ngoài)",
+   "page": 56,
+   "uncertain": true,
+   "note": "ký hiệu vòng đậm nhỏ (≈3 pt) + chữ thập, khác ký hiệu D250 của chú thích (thiếu vòng mảnh ngoài, nhỏ bằng nửa) – loại đèn trần gần nhất là \"Đèn LED D250\"; vị trí khớp chuỗi kích thước 1000/1700/1000 bên trái tờ 56; cao độ = trần T1 quy ước +3,40",
+   "room": "WC2"
+  },
+  {
+   "id": "dien-3",
+   "kind": "point",
+   "type": "den_tran",
+   "fl": "T1",
+   "pts": [
+    [
+     1.0,
+     -1.201,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp/âm trần nhỏ (vòng + chữ thập, không vòng ngoài)",
+   "page": 56,
+   "uncertain": true,
+   "note": "ký hiệu vòng đậm nhỏ (≈3 pt) + chữ thập, khác ký hiệu D250 của chú thích (thiếu vòng mảnh ngoài, nhỏ bằng nửa) – loại đèn trần gần nhất là \"Đèn LED D250\"; vị trí khớp chuỗi kích thước 1000/1700/1000 bên trái tờ 56; cao độ = trần T1 quy ước +3,40",
+   "room": "WC2"
+  },
+  {
+   "id": "dien-4",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T1",
+   "pts": [
+    [
+     7.501,
+     -3.202,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 56,
+   "uncertain": false,
+   "note": "ký hiệu vòng + chữ X; cao độ = trần/mặt dưới sàn T2 quy ước +3,40",
+   "room": "Hiên"
+  },
+  {
+   "id": "dien-5",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T1",
+   "pts": [
+    [
+     7.501,
+     -1.401,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 56,
+   "uncertain": false,
+   "note": "ký hiệu vòng + chữ X; cao độ = trần/mặt dưới sàn T2 quy ước +3,40",
+   "room": "Hiên"
+  },
+  {
+   "id": "dien-6",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T1",
+   "pts": [
+    [
+     8.7,
+     -4.55,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 56,
+   "uncertain": false,
+   "note": "ký hiệu vòng + chữ X; cao độ = trần/mặt dưới sàn T2 quy ước +3,40",
+   "room": "Hiên"
+  },
+  {
+   "id": "dien-7",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T1",
+   "pts": [
+    [
+     10.5,
+     -4.55,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 56,
+   "uncertain": false,
+   "note": "ký hiệu vòng + chữ X; cao độ = trần/mặt dưới sàn T2 quy ước +3,40",
+   "room": "Hiên"
+  },
+  {
+   "id": "dien-8",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T1",
+   "pts": [
+    [
+     12.301,
+     -4.55,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 56,
+   "uncertain": false,
+   "note": "ký hiệu vòng + chữ X; treo dưới mép sàn T2 (sân thượng) đua ra phía bắc trục B; cao độ quy ước +3,40 (tờ 5 kiến trúc: dải sát tường P.ngủ 2 là BỒN CÂY thuộc SÂN VƯỜN, phía trên là mép sàn T2/sân thượng đua ra – nét đứt; không phải hiên −0,150)",
+   "room": "Sân vườn trục 3–4 (bồn cây phía bắc P.ngủ 2, dưới mép sàn T2)"
+  },
+  {
+   "id": "dien-9",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T1",
+   "pts": [
+    [
+     14.099,
+     -4.55,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 56,
+   "uncertain": false,
+   "note": "ký hiệu vòng + chữ X; treo dưới mép sàn T2 (sân thượng) đua ra phía bắc trục B; cao độ quy ước +3,40 (tờ 5 kiến trúc: dải sát tường P.ngủ 2 là BỒN CÂY thuộc SÂN VƯỜN, phía trên là mép sàn T2/sân thượng đua ra – nét đứt; không phải hiên −0,150)",
+   "room": "Sân vườn trục 3–4 (bồn cây phía bắc P.ngủ 2, dưới mép sàn T2)"
+  },
+  {
+   "id": "dien-10",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T1",
+   "pts": [
+    [
+     15.45,
+     -8.601,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 56,
+   "uncertain": false,
+   "note": "ký hiệu vòng + chữ X; dưới mép sàn T2 đua ra ngoài trục 4 (nét đứt ~x 15,9), trên bồn cây sát tường P.ngủ 2; cao độ quy ước +3,40 (tờ 5 kiến trúc: dải sát tường P.ngủ 2 là BỒN CÂY thuộc SÂN VƯỜN, phía trên là mép sàn T2/sân thượng đua ra – nét đứt; không phải hiên −0,150)",
+   "room": "Sân vườn trục 4–5 (phía đông P.ngủ 2, dưới mép sàn T2)"
+  },
+  {
+   "id": "dien-11",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T1",
+   "pts": [
+    [
+     15.45,
+     -5.3,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 56,
+   "uncertain": false,
+   "note": "ký hiệu vòng + chữ X; dưới mép sàn T2 đua ra ngoài trục 4 (nét đứt ~x 15,9), trên bồn cây sát tường P.ngủ 2; cao độ quy ước +3,40 (tờ 5 kiến trúc: dải sát tường P.ngủ 2 là BỒN CÂY thuộc SÂN VƯỜN, phía trên là mép sàn T2/sân thượng đua ra – nét đứt; không phải hiên −0,150)",
+   "room": "Sân vườn trục 4–5 (phía đông P.ngủ 2, dưới mép sàn T2)"
+  },
+  {
+   "id": "dien-12",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T1",
+   "pts": [
+    [
+     15.45,
+     -6.952,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 56,
+   "uncertain": false,
+   "note": "ký hiệu vòng + chữ X; dưới mép sàn T2 đua ra ngoài trục 4 (nét đứt ~x 15,9), trên bồn cây sát tường P.ngủ 2; cao độ quy ước +3,40 (tờ 5 kiến trúc: dải sát tường P.ngủ 2 là BỒN CÂY thuộc SÂN VƯỜN, phía trên là mép sàn T2/sân thượng đua ra – nét đứt; không phải hiên −0,150)",
+   "room": "Sân vườn trục 4–5 (phía đông P.ngủ 2, dưới mép sàn T2)"
+  },
+  {
+   "id": "dien-13",
+   "kind": "box",
+   "type": "den_huynh_quang",
+   "fl": "T1",
+   "pts": [
+    [
+     1.5,
+     -6.94,
+     3.35
+    ],
+    [
+     1.545,
+     -5.721,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn huỳnh quang 1 bóng dài 1,2 m",
+   "page": 56,
+   "uncertain": false,
+   "note": "ống đèn vẽ dọc tường trục 1 phía sân sau (dài trên bản vẽ ~1,22 m); cao độ không ghi – đặt sát trần +3,35…+3,40",
+   "room": "Sân sau"
+  },
+  {
+   "id": "dien-14",
+   "kind": "point",
+   "type": "quat_hut",
+   "fl": "T1",
+   "pts": [
+    [
+     0.376,
+     -3.251,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Quạt hút/khử mùi WC",
+   "page": 56,
+   "uncertain": true,
+   "note": "ký hiệu ô vuông có cánh quạt (không có trong chú thích; gần nhất: \"máy khử mùi 100W\"); nối tuyến đèn WC; trần +3,40",
+   "room": "WC2"
+  },
+  {
+   "id": "dien-15",
+   "kind": "point",
+   "type": "quat_hut",
+   "fl": "T1",
+   "pts": [
+    [
+     1.4,
+     -9.625,
+     3.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Quạt hút/khử mùi WC",
+   "page": 56,
+   "uncertain": true,
+   "note": "ký hiệu ô vuông có cánh quạt (không có trong chú thích; gần nhất: \"máy khử mùi 100W\"); nối tuyến đèn WC; trần +3,40",
+   "room": "WC1"
+  },
+  {
+   "id": "dien-16",
+   "kind": "box",
+   "type": "may_hut_mui",
+   "fl": "T1",
+   "pts": [
+    [
+     2.017,
+     -5.881,
+     1.6
+    ],
+    [
+     2.379,
+     -5.339,
+     1.9
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "MÁY HÚT MÙI (ký hiệu \"máy khử mùi 100W\")",
+   "page": 56,
+   "uncertain": true,
+   "note": "chữ \"MÁY HÚT MÙI\" có mũi chỉ trên bản vẽ; ổ cắm cấp H=1500; cao độ thân máy không ghi – giả định +1,60…+1,90",
+   "room": "Bếp - P.ăn - đảo"
+  },
+  {
+   "id": "dien-17",
+   "kind": "pipe",
+   "type": "ong_hut_khi",
+   "fl": "T1",
+   "pts": [
+    [
+     2.017,
+     -5.48,
+     2.6
+    ],
+    [
+     1.577,
+     -5.48,
+     2.6
+    ],
+    [
+     1.497,
+     -5.278,
+     2.6
+    ],
+    [
+     -0.049,
+     -5.278,
+     2.6
+    ]
+   ],
+   "d_mm": 90,
+   "count": 1,
+   "label": "ỐNG THOÁT D90 (ống thoát khí máy hút mùi)",
+   "page": 56,
+   "uncertain": true,
+   "note": "nét đứt đôi dày trên bản vẽ, ra ranh trục 1*; cao độ không ghi – giả định +2,60",
+   "room": "Bếp - P.ăn - đảo"
+  },
+  {
+   "id": "dien-18",
+   "kind": "pipe",
+   "type": "ong_hut_khi",
+   "fl": "T1",
+   "pts": [
+    [
+     0.326,
+     -3.314,
+     3.3
+    ],
+    [
+     -0.043,
+     -3.314,
+     3.3
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ống thoát khí quạt hút WC2",
+   "page": 56,
+   "uncertain": true,
+   "note": "nét đứt đôi từ quạt hút ra tường trục 1*; cao độ giả định trần +3,30",
+   "room": "WC2"
+  },
+  {
+   "id": "dien-19",
+   "kind": "pipe",
+   "type": "ong_hut_khi",
+   "fl": "T1",
+   "pts": [
+    [
+     1.289,
+     -9.708,
+     3.3
+    ],
+    [
+     0.746,
+     -9.708,
+     3.3
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ống thoát khí quạt hút WC1",
+   "page": 56,
+   "uncertain": true,
+   "note": "nét đứt đôi từ quạt hút vào hộp gen (ô gạch chéo); cao độ giả định trần +3,30",
+   "room": "WC1"
+  },
+  {
+   "id": "dien-20",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     3.129,
+     -0.254,
+     0.7
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=700)",
+   "page": 56,
+   "uncertain": false,
+   "note": "đầu giường; cao độ theo chữ H trên bản vẽ",
+   "room": "P.ngủ 1"
+  },
+  {
+   "id": "dien-21",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     6.564,
+     -0.254,
+     0.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 56,
+   "uncertain": false,
+   "note": "cao độ theo chữ H trên bản vẽ",
+   "room": "P.ngủ 1"
+  },
+  {
+   "id": "dien-22",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     1.764,
+     -3.401,
+     2.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=2400)",
+   "page": 56,
+   "uncertain": false,
+   "note": "cấp bình nước nóng (vẽ hình ô-van trên tường); cao độ theo chữ H trên bản vẽ",
+   "room": "WC2"
+  },
+  {
+   "id": "dien-23",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     5.427,
+     -3.851,
+     0.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 56,
+   "uncertain": false,
+   "note": "chung cụm với công tắc + CB điều hòa; cao độ theo chữ H trên bản vẽ",
+   "room": "P.ngủ 1"
+  },
+  {
+   "id": "dien-24",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     4.05,
+     -3.866,
+     1.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=1000)",
+   "page": 56,
+   "uncertain": false,
+   "note": "ổ cắm TV, cạnh ổ anten; cao độ theo chữ H trên bản vẽ",
+   "room": "P.ngủ 1"
+  },
+  {
+   "id": "dien-25",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     0.324,
+     -4.04,
+     0.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 56,
+   "uncertain": false,
+   "note": "máy sấy/giặt; cao độ theo chữ H trên bản vẽ",
+   "room": "Phòng sấy-giặt"
+  },
+  {
+   "id": "dien-26",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     4.335,
+     -4.04,
+     0.9
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=900)",
+   "page": 56,
+   "uncertain": false,
+   "note": "mặt bếp; cao độ theo chữ H trên bản vẽ",
+   "room": "Bếp - P.ăn - đảo"
+  },
+  {
+   "id": "dien-27",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     5.325,
+     -4.04,
+     0.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 56,
+   "uncertain": false,
+   "note": "tủ lạnh (TL); cao độ theo chữ H trên bản vẽ",
+   "room": "Bếp - P.ăn - đảo"
+  },
+  {
+   "id": "dien-28",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     1.953,
+     -4.144,
+     0.9
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=900)",
+   "page": 56,
+   "uncertain": false,
+   "note": "mặt bếp; cao độ theo chữ H trên bản vẽ",
+   "room": "Bếp - P.ăn - đảo"
+  },
+  {
+   "id": "dien-29",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     14.644,
+     -5.244,
+     0.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 56,
+   "uncertain": false,
+   "note": "cao độ theo chữ H trên bản vẽ",
+   "room": "P.ngủ 2"
+  },
+  {
+   "id": "dien-30",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     1.947,
+     -5.344,
+     1.5
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=1500)",
+   "page": 56,
+   "uncertain": false,
+   "note": "cấp máy hút mùi; cao độ theo chữ H trên bản vẽ",
+   "room": "Bếp - P.ăn - đảo"
+  },
+  {
+   "id": "dien-31",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     6.914,
+     -5.402,
+     0.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 56,
+   "uncertain": false,
+   "note": "dưới tủ điện chính; cao độ theo chữ H trên bản vẽ",
+   "room": "P.khách (+ kệ thấp, tủ điện)"
+  },
+  {
+   "id": "dien-32",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     3.7,
+     -6.815,
+     0.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện",
+   "page": 56,
+   "uncertain": true,
+   "note": "trên đảo bếp; H không ghi; H không ghi trên mặt bằng – lấy 400 theo chi tiết tờ 55",
+   "room": "Bếp - P.ăn - đảo"
+  },
+  {
+   "id": "dien-33",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     11.045,
+     -7.054,
+     0.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 56,
+   "uncertain": false,
+   "note": "cạnh cửa; cao độ theo chữ H trên bản vẽ",
+   "room": "P.ngủ 2"
+  },
+  {
+   "id": "dien-34",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     10.864,
+     -8.054,
+     1.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=1000)",
+   "page": 56,
+   "uncertain": false,
+   "note": "ổ cắm TV P.khách (mặt tây tường trục 3), cạnh ổ anten; cao độ theo chữ H trên bản vẽ",
+   "room": "P.khách (+ kệ thấp, tủ điện)"
+  },
+  {
+   "id": "dien-35",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     1.4,
+     -8.287,
+     2.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=2400)",
+   "page": 56,
+   "uncertain": false,
+   "note": "cấp bình nước nóng; cao độ theo chữ H trên bản vẽ",
+   "room": "WC1"
+  },
+  {
+   "id": "dien-36",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     7.02,
+     -9.759,
+     0.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 56,
+   "uncertain": false,
+   "note": "cao độ theo chữ H trên bản vẽ",
+   "room": "P.khách (+ kệ thấp, tủ điện)"
+  },
+  {
+   "id": "dien-37",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     10.744,
+     -9.759,
+     0.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 56,
+   "uncertain": false,
+   "note": "góc tây nam P.khách; cao độ theo chữ H trên bản vẽ",
+   "room": "P.khách (+ kệ thấp, tủ điện)"
+  },
+  {
+   "id": "dien-38",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     12.49,
+     -9.759,
+     0.7
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=700)",
+   "page": 56,
+   "uncertain": false,
+   "note": "đầu giường; cao độ theo chữ H trên bản vẽ",
+   "room": "P.ngủ 2"
+  },
+  {
+   "id": "dien-39",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T1",
+   "pts": [
+    [
+     13.312,
+     -9.759,
+     0.7
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=700)",
+   "page": 56,
+   "uncertain": false,
+   "note": "đầu giường; cao độ theo chữ H trên bản vẽ",
+   "room": "P.ngủ 2"
+  },
+  {
+   "id": "dien-40",
+   "kind": "point",
+   "type": "internet_tv",
+   "fl": "T1",
+   "pts": [
+    [
+     4.05,
+     -3.715,
+     1.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm anten TV (⊙TV)",
+   "page": 56,
+   "uncertain": false,
+   "note": "tường nam P.ngủ 1; cùng nhóm ổ cắm H=1000",
+   "room": "P.ngủ 1"
+  },
+  {
+   "id": "dien-41",
+   "kind": "point",
+   "type": "internet_tv",
+   "fl": "T1",
+   "pts": [
+    [
+     10.716,
+     -8.055,
+     1.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm anten TV (⊙TV)",
+   "page": 56,
+   "uncertain": false,
+   "note": "mặt tây tường trục 3 – vách TV P.khách; cùng nhóm ổ cắm H=1000",
+   "room": "P.khách (+ kệ thấp, tủ điện)"
+  },
+  {
+   "id": "dien-42",
+   "kind": "point",
+   "type": "cong_tac",
+   "fl": "T1",
+   "pts": [
+    [
+     1.941,
+     -1.95,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc",
+   "page": 56,
+   "uncertain": false,
+   "note": "đèn + quạt hút WC2 (tuyến nối tới); cao 1200 theo chi tiết tờ 55",
+   "room": "P.ngủ 1 – lối vào WC2"
+  },
+  {
+   "id": "dien-43",
+   "kind": "point",
+   "type": "cong_tac",
+   "fl": "T1",
+   "pts": [
+    [
+     5.584,
+     -3.853,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc",
+   "page": 56,
+   "uncertain": false,
+   "note": "cạnh cửa P.ngủ 1 (không có tuyến/đèn trong phòng trên bản vẽ); cao 1200 theo chi tiết tờ 55",
+   "room": "P.ngủ 1"
+  },
+  {
+   "id": "dien-44",
+   "kind": "point",
+   "type": "cong_tac",
+   "fl": "T1",
+   "pts": [
+    [
+     11.043,
+     -7.209,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc",
+   "page": 56,
+   "uncertain": false,
+   "note": "cạnh cửa P.ngủ 2 (không có tuyến/đèn trong phòng trên bản vẽ); cao 1200 theo chi tiết tờ 55",
+   "room": "P.ngủ 2"
+  },
+  {
+   "id": "dien-45",
+   "kind": "point",
+   "type": "cong_tac",
+   "fl": "T1",
+   "pts": [
+    [
+     2.694,
+     -8.106,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc",
+   "page": 56,
+   "uncertain": false,
+   "note": "điều khiển đèn huỳnh quang sân sau (tuyến nối tới); cao 1200 theo chi tiết tờ 55",
+   "room": "Bếp - P.ăn - đảo"
+  },
+  {
+   "id": "dien-46",
+   "kind": "point",
+   "type": "cong_tac",
+   "fl": "T1",
+   "pts": [
+    [
+     2.838,
+     -9.171,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc",
+   "page": 56,
+   "uncertain": false,
+   "note": "đèn + quạt hút WC1 (tuyến nối tới); cao 1200 theo chi tiết tờ 55",
+   "room": "Hành lang trước WC1"
+  },
+  {
+   "id": "dien-47",
+   "kind": "point",
+   "type": "cong_tac",
+   "fl": "T1",
+   "pts": [
+    [
+     7.116,
+     -5.389,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc đôi (2 phím)",
+   "page": 56,
+   "uncertain": false,
+   "note": "2 chấm cạnh nhau dưới tủ điện chính; không vẽ tuyến; cao 1200 theo chi tiết tờ 55 (chữ H=400 cạnh đó là của ổ cắm)",
+   "room": "P.khách (+ kệ thấp, tủ điện)"
+  },
+  {
+   "id": "dien-48",
+   "kind": "point",
+   "type": "cong_tac_den_cau_thang",
+   "fl": "T1",
+   "pts": [
+    [
+     6.649,
+     -0.714,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc 2 chiều (ký hiệu chấm + 2 nhánh)",
+   "page": 56,
+   "uncertain": true,
+   "note": "đầu bắc hiên (trong P.ngủ 1, sát tường trục 2) – có tuyến tới 2 đèn LED nổi ở hiên; cặp với công tắc 2 nhánh cạnh tủ điện; ký hiệu 2 nhánh không có trong chú thích – hiểu là công tắc đảo chiều; cao 1200",
+   "room": "P.ngủ 1"
+  },
+  {
+   "id": "dien-49",
+   "kind": "point",
+   "type": "cong_tac_den_cau_thang",
+   "fl": "T1",
+   "pts": [
+    [
+     7.469,
+     -5.398,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc 2 chiều (ký hiệu chấm + 2 nhánh)",
+   "page": 56,
+   "uncertain": true,
+   "note": "đầu nam hiên, dưới tủ điện chính – không vẽ tuyến; hiểu là cặp 2 chiều với công tắc ở đầu bắc hiên; ký hiệu 2 nhánh không có trong chú thích – hiểu là công tắc đảo chiều; cao 1200",
+   "room": "P.khách (+ kệ thấp, tủ điện)"
+  },
+  {
+   "id": "dien-50",
+   "kind": "point",
+   "type": "cong_tac_den_cau_thang",
+   "fl": "T1",
+   "pts": [
+    [
+     6.549,
+     -9.748,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc 2 chiều (ký hiệu chấm + 2 nhánh)",
+   "page": 56,
+   "uncertain": true,
+   "note": "chân cầu thang T1 – tuyến chạy dọc tường trục A dưới thang; cặp với công tắc 2 nhánh đầu thang T2; ký hiệu 2 nhánh không có trong chú thích – hiểu là công tắc đảo chiều; cao 1200",
+   "room": "Cầu thang"
+  },
+  {
+   "id": "dien-51",
+   "kind": "point",
+   "type": "aptomat",
+   "fl": "T1",
+   "pts": [
+    [
+     5.289,
+     -3.822,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "CB điều hòa P.ngủ 1 (ký hiệu \"CB bật tắt điều hòa - bình NLMT\")",
+   "page": 56,
+   "uncertain": false,
+   "note": "mạch suy ra theo phòng từ sơ đồ tờ 55 (mặt bằng không ghi tên mạch): BĐ1.2 – nhánh 1P-16A (2x2.5)mm2 ON-D16-N cấp điều hòa 12000BTU/h; cao 1200 (aptomat) theo chi tiết tờ 55",
+   "room": "P.ngủ 1"
+  },
+  {
+   "id": "dien-52",
+   "kind": "point",
+   "type": "aptomat",
+   "fl": "T1",
+   "pts": [
+    [
+     1.977,
+     -1.856,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "CB bình NLMT/nước nóng WC2 (ký hiệu \"CB bật tắt điều hòa - bình NLMT\")",
+   "page": 56,
+   "uncertain": false,
+   "note": "mạch suy ra theo phòng từ sơ đồ tờ 55 (mặt bằng không ghi tên mạch): BĐ1.2 (P.ngủ 1 - WC2); cao 1200 (aptomat) theo chi tiết tờ 55",
+   "room": "P.ngủ 1 – lối vào WC2"
+  },
+  {
+   "id": "dien-53",
+   "kind": "point",
+   "type": "aptomat",
+   "fl": "T1",
+   "pts": [
+    [
+     2.872,
+     -9.269,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "CB bình NLMT/nước nóng WC1 (ký hiệu \"CB bật tắt điều hòa - bình NLMT\")",
+   "page": 56,
+   "uncertain": false,
+   "note": "mạch suy ra theo phòng từ sơ đồ tờ 55 (mặt bằng không ghi tên mạch): BĐ1.1 (P.khách, P.ăn-bếp, WC1); cao 1200 (aptomat) theo chi tiết tờ 55",
+   "room": "Hành lang trước WC1"
+  },
+  {
+   "id": "dien-54",
+   "kind": "point",
+   "type": "aptomat",
+   "fl": "T1",
+   "pts": [
+    [
+     11.074,
+     -6.913,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "CB điều hòa P.ngủ 2 (ký hiệu \"CB bật tắt điều hòa - bình NLMT\")",
+   "page": 56,
+   "uncertain": false,
+   "note": "mạch suy ra theo phòng từ sơ đồ tờ 55 (mặt bằng không ghi tên mạch): BĐ1.3 – nhánh 1P-16A (2x2.5)mm2 ON-D16-N cấp điều hòa 12000BTU/h; cao 1200 (aptomat) theo chi tiết tờ 55",
+   "room": "P.ngủ 2"
+  },
+  {
+   "id": "dien-55",
+   "kind": "point",
+   "type": "aptomat",
+   "fl": "T1",
+   "pts": [
+    [
+     7.324,
+     -5.42,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "CB điều hòa P.khách (ký hiệu \"CB bật tắt điều hòa - bình NLMT\")",
+   "page": 56,
+   "uncertain": false,
+   "note": "mạch suy ra theo phòng từ sơ đồ tờ 55 (mặt bằng không ghi tên mạch): BĐ1.1 – nhánh 1P-16A (2x2.5)mm2 ON-D16-N cấp điều hòa 18000BTU/h; cao 1200 (aptomat) theo chi tiết tờ 55",
+   "room": "P.khách (+ kệ thấp, tủ điện)"
+  },
+  {
+   "id": "dien-56",
+   "kind": "point",
+   "type": "tu_dien_tong",
+   "fl": "T1",
+   "pts": [
+    [
+     7.176,
+     -5.256,
+     1.5
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Bảng điện chính (TĐT tầng 1)",
+   "page": 56,
+   "uncertain": true,
+   "note": "ký hiệu \"bảng điện chính\" ở kệ thấp cạnh cửa hiên/P.khách; mặt bằng không ghi tên – hiểu là TĐ tầng 1 (tờ 55); vị trí TĐ chính (MFD 50A) không vẽ riêng – có thể chung vị trí; cao +1,50 quy ước",
+   "room": "P.khách (+ kệ thấp, tủ điện)",
+   "circuit": "TĐT T1: vào (2X6)MM2 từ TĐ chính (40A 1P+N); ra BĐ1.1 40A, BĐ1.2 20A, BĐ1.3 20A, cổng 16A"
+  },
+  {
+   "id": "dien-57",
+   "kind": "point",
+   "type": "tu_dien_tang",
+   "fl": "SITE",
+   "pts": [
+    [
+     19.815,
+     -0.793,
+     0.8
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "HỘP ĐẤU NỐI CHỜ CẤP NGUỒN CHO CỔNG",
+   "page": 56,
+   "uncertain": true,
+   "note": "ký hiệu \"bảng điện tầng\" có chữ chú thích trên bản vẽ; cạnh trụ cổng trục 5/C; cao +1,50 trên sân trước (−0,70) = +0,80 (giả định)",
+   "room": "Sân vườn (tường rào trục C)",
+   "circuit": "TĐT T1 – MCB1P 16A – (2X4) PVC Ø20 – cấp chờ cho cổng tự động"
+  },
+  {
+   "id": "dien-58",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     12.07,
+     -0.152,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=1800)",
+   "page": 56,
+   "uncertain": false,
+   "note": "trên tường rào trục C, nhìn vào sân vườn (khoang trục 3–4); H=1800 tính từ cốt sân −0,600 (ghi cạnh trục 3) → +1,20 (nếu H tính từ ±0,000 thì +1,80)",
+   "room": "Sân vườn (tường rào trục C)"
+  },
+  {
+   "id": "dien-59",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     13.269,
+     -0.152,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=1800)",
+   "page": 56,
+   "uncertain": false,
+   "note": "trên tường rào trục C, nhìn vào sân vườn (khoang trục 3–4); H=1800 tính từ cốt sân −0,600 (ghi cạnh trục 3) → +1,20 (nếu H tính từ ±0,000 thì +1,80)",
+   "room": "Sân vườn (tường rào trục C)"
+  },
+  {
+   "id": "dien-60",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     14.971,
+     -0.152,
+     1.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=1800)",
+   "page": 56,
+   "uncertain": false,
+   "note": "trên tường rào trục C, nhìn vào sân vườn (khoang trục 3–4); H=1800 tính từ cốt sân −0,600 (ghi cạnh trục 3) → +1,20 (nếu H tính từ ±0,000 thì +1,80)",
+   "room": "Sân vườn (tường rào trục C)"
+  },
+  {
+   "id": "dien-61",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     16.17,
+     -0.152,
+     1.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=1800)",
+   "page": 56,
+   "uncertain": false,
+   "note": "trên tường rào trục C, nhìn vào sân vườn (khoang trục 4–5); H=1800 tính từ cốt sân −0,700 (ghi gần cổng) → +1,10 (nếu H tính từ ±0,000 thì +1,80)",
+   "room": "Sân vườn (tường rào trục C)"
+  },
+  {
+   "id": "dien-62",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     17.85,
+     -0.152,
+     1.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=1800)",
+   "page": 56,
+   "uncertain": false,
+   "note": "trên tường rào trục C, nhìn vào sân vườn (khoang trục 4–5); H=1800 tính từ cốt sân −0,700 (ghi gần cổng) → +1,10 (nếu H tính từ ±0,000 thì +1,80)",
+   "room": "Sân vườn (tường rào trục C)"
+  },
+  {
+   "id": "dien-63",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     19.051,
+     -0.152,
+     1.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=1800)",
+   "page": 56,
+   "uncertain": false,
+   "note": "trên tường rào trục C, nhìn vào sân vườn (khoang trục 4–5); H=1800 tính từ cốt sân −0,700 (ghi gần cổng) → +1,10 (nếu H tính từ ±0,000 thì +1,80)",
+   "room": "Sân vườn (tường rào trục C)"
+  },
+  {
+   "id": "dien-64",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     12.001,
+     -4.95,
+     0.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 56,
+   "uncertain": true,
+   "note": "mặt ngoài tường bắc P.ngủ 2 (trục B), hướng ra bồn cây/sân vườn; H=600 tính từ sân vườn −0,600 (cốt gần nhất trên tờ 5/56) → ±0,00; nếu H tính từ mặt bồn cây thì cao hơn (tờ 5 kiến trúc: dải sát tường P.ngủ 2 là BỒN CÂY thuộc SÂN VƯỜN, phía trên là mép sàn T2/sân thượng đua ra – nét đứt; không phải hiên −0,150)",
+   "room": "Sân vườn trục 3–4 (bồn cây phía bắc P.ngủ 2)"
+  },
+  {
+   "id": "dien-65",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     13.0,
+     -4.95,
+     0.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 56,
+   "uncertain": true,
+   "note": "mặt ngoài tường bắc P.ngủ 2 (trục B), hướng ra bồn cây/sân vườn; H=600 tính từ sân vườn −0,600 (cốt gần nhất trên tờ 5/56) → ±0,00; nếu H tính từ mặt bồn cây thì cao hơn (tờ 5 kiến trúc: dải sát tường P.ngủ 2 là BỒN CÂY thuộc SÂN VƯỜN, phía trên là mép sàn T2/sân thượng đua ra – nét đứt; không phải hiên −0,150)",
+   "room": "Sân vườn trục 3–4 (bồn cây phía bắc P.ngủ 2)"
+  },
+  {
+   "id": "dien-66",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     14.001,
+     -4.95,
+     0.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 56,
+   "uncertain": true,
+   "note": "mặt ngoài tường bắc P.ngủ 2 (trục B), hướng ra bồn cây/sân vườn; H=600 tính từ sân vườn −0,600 (cốt gần nhất trên tờ 5/56) → ±0,00; nếu H tính từ mặt bồn cây thì cao hơn (tờ 5 kiến trúc: dải sát tường P.ngủ 2 là BỒN CÂY thuộc SÂN VƯỜN, phía trên là mép sàn T2/sân thượng đua ra – nét đứt; không phải hiên −0,150)",
+   "room": "Sân vườn trục 3–4 (bồn cây phía bắc P.ngủ 2)"
+  },
+  {
+   "id": "dien-67",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     15.052,
+     -5.801,
+     -0.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 56,
+   "uncertain": false,
+   "note": "mặt ngoài tường trục 4 (P.ngủ 2) hướng ra sân vườn trục 4–5 (bồn cây sát tường); H=600 từ cốt sân −0,700 (cốt ghi gần cổng, trục 4–5) → −0,10",
+   "room": "Sân vườn trục 4–5 (tường đông P.ngủ 2)"
+  },
+  {
+   "id": "dien-68",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     15.052,
+     -6.801,
+     -0.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 56,
+   "uncertain": false,
+   "note": "mặt ngoài tường trục 4 (P.ngủ 2) hướng ra sân vườn trục 4–5 (bồn cây sát tường); H=600 từ cốt sân −0,700 (cốt ghi gần cổng, trục 4–5) → −0,10",
+   "room": "Sân vườn trục 4–5 (tường đông P.ngủ 2)"
+  },
+  {
+   "id": "dien-69",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     15.052,
+     -7.8,
+     -0.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 56,
+   "uncertain": false,
+   "note": "mặt ngoài tường trục 4 (P.ngủ 2) hướng ra sân vườn trục 4–5 (bồn cây sát tường); H=600 từ cốt sân −0,700 (cốt ghi gần cổng, trục 4–5) → −0,10",
+   "room": "Sân vườn trục 4–5 (tường đông P.ngủ 2)"
+  },
+  {
+   "id": "dien-70",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     16.999,
+     -9.848,
+     -0.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 56,
+   "uncertain": false,
+   "note": "trên tường rào trục A ở sân trước; H=600 từ sân trước −0,700 → −0,10",
+   "room": "Sân vườn trục 4–5 (tường rào trục A)"
+  },
+  {
+   "id": "dien-71",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     18.0,
+     -9.848,
+     -0.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 56,
+   "uncertain": false,
+   "note": "trên tường rào trục A ở sân trước; H=600 từ sân trước −0,700 → −0,10",
+   "room": "Sân vườn trục 4–5 (tường rào trục A)"
+  },
+  {
+   "id": "dien-72",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "SITE",
+   "pts": [
+    [
+     19.001,
+     -9.848,
+     -0.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 56,
+   "uncertain": false,
+   "note": "trên tường rào trục A ở sân trước; H=600 từ sân trước −0,700 → −0,10",
+   "room": "Sân vườn trục 4–5 (tường rào trục A)"
+  },
+  {
+   "id": "dien-73",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T1",
+   "pts": [
+    [
+     1.94,
+     -1.949,
+     1.2
+    ],
+    [
+     1.94,
+     -1.949,
+     3.4
+    ],
+    [
+     1.673,
+     -1.923,
+     3.4
+    ],
+    [
+     1.385,
+     -1.699,
+     3.4
+    ],
+    [
+     1.128,
+     -1.442,
+     3.4
+    ],
+    [
+     1.0,
+     -1.201,
+     3.4
+    ],
+    [
+     0.904,
+     -1.603,
+     3.4
+    ],
+    [
+     0.904,
+     -2.052,
+     3.4
+    ],
+    [
+     0.904,
+     -2.501,
+     3.4
+    ],
+    [
+     1.0,
+     -2.902,
+     3.4
+    ],
+    [
+     0.679,
+     -2.982,
+     3.4
+    ],
+    [
+     0.376,
+     -3.251,
+     3.4
+    ]
+   ],
+   "d_mm": 15,
+   "count": 1,
+   "label": "Tuyến dây đèn + quạt hút WC2",
+   "page": 56,
+   "uncertain": false,
+   "note": "nét chấm gạch đậm trên bản vẽ; chạy ngang ở trần +3,40 (giả định), xuống công tắc +1,20; ống ON-Ø15 (2x1,5)mm2 theo sơ đồ bảng điện phòng tờ 55",
+   "room": "P.ngủ 1 – lối vào WC2"
+  },
+  {
+   "id": "dien-74",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T1",
+   "pts": [
+    [
+     2.694,
+     -8.108,
+     1.2
+    ],
+    [
+     2.694,
+     -8.108,
+     3.4
+    ],
+    [
+     2.379,
+     -8.05,
+     3.4
+    ],
+    [
+     2.123,
+     -7.986,
+     3.4
+    ],
+    [
+     1.77,
+     -7.825,
+     3.4
+    ],
+    [
+     1.513,
+     -7.537,
+     3.4
+    ],
+    [
+     1.385,
+     -7.248,
+     3.4
+    ],
+    [
+     1.353,
+     -6.959,
+     3.4
+    ],
+    [
+     1.353,
+     -6.671,
+     3.4
+    ],
+    [
+     1.523,
+     -6.331,
+     3.4
+    ]
+   ],
+   "d_mm": 15,
+   "count": 1,
+   "label": "Tuyến dây đèn huỳnh quang sân sau",
+   "page": 56,
+   "uncertain": false,
+   "note": "nét chấm gạch đậm trên bản vẽ; chạy ngang ở trần +3,40 (giả định), xuống công tắc +1,20; ống ON-Ø15 (2x1,5)mm2 theo sơ đồ bảng điện phòng tờ 55",
+   "room": "Bếp - P.ăn - đảo"
+  },
+  {
+   "id": "dien-75",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T1",
+   "pts": [
+    [
+     6.649,
+     -0.714,
+     1.2
+    ],
+    [
+     6.649,
+     -0.714,
+     3.4
+    ],
+    [
+     6.678,
+     -1.025,
+     3.4
+    ],
+    [
+     6.902,
+     -1.25,
+     3.4
+    ],
+    [
+     7.191,
+     -1.378,
+     3.4
+    ],
+    [
+     7.501,
+     -1.401,
+     3.4
+    ],
+    [
+     7.608,
+     -1.795,
+     3.4
+    ],
+    [
+     7.672,
+     -2.308,
+     3.4
+    ],
+    [
+     7.608,
+     -2.789,
+     3.4
+    ],
+    [
+     7.501,
+     -3.202,
+     3.4
+    ]
+   ],
+   "d_mm": 15,
+   "count": 1,
+   "label": "Tuyến dây đèn hiên",
+   "page": 56,
+   "uncertain": false,
+   "note": "nét chấm gạch đậm trên bản vẽ; chạy ngang ở trần +3,40 (giả định), xuống công tắc +1,20; ống ON-Ø15 (2x1,5)mm2 theo sơ đồ bảng điện phòng tờ 55",
+   "room": "P.ngủ 1"
+  },
+  {
+   "id": "dien-76",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T1",
+   "pts": [
+    [
+     2.838,
+     -9.169,
+     1.2
+    ],
+    [
+     2.838,
+     -9.169,
+     3.4
+    ],
+    [
+     2.54,
+     -8.916,
+     3.4
+    ],
+    [
+     2.315,
+     -8.884,
+     3.4
+    ],
+    [
+     1.738,
+     -8.916,
+     3.4
+    ],
+    [
+     1.4,
+     -9.026,
+     3.4
+    ],
+    [
+     1.481,
+     -9.172,
+     3.4
+    ],
+    [
+     1.481,
+     -9.301,
+     3.4
+    ],
+    [
+     1.4,
+     -9.625,
+     3.4
+    ]
+   ],
+   "d_mm": 15,
+   "count": 1,
+   "label": "Tuyến dây đèn + quạt hút WC1",
+   "page": 56,
+   "uncertain": false,
+   "note": "nét chấm gạch đậm trên bản vẽ; chạy ngang ở trần +3,40 (giả định), xuống công tắc +1,20; ống ON-Ø15 (2x1,5)mm2 theo sơ đồ bảng điện phòng tờ 55",
+   "room": "Hành lang trước WC1"
+  },
+  {
+   "id": "dien-77",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T1",
+   "pts": [
+    [
+     6.549,
+     -9.747,
+     1.2
+    ],
+    [
+     6.549,
+     -9.747,
+     3.4
+    ],
+    [
+     6.501,
+     -9.609,
+     3.4
+    ],
+    [
+     4.862,
+     -9.609,
+     3.4
+    ]
+   ],
+   "d_mm": 15,
+   "count": 1,
+   "label": "Tuyến dây đèn cầu thang T1",
+   "page": 56,
+   "uncertain": false,
+   "note": "nét chấm gạch đậm trên bản vẽ; chạy ngang ở trần +3,40 (giả định), xuống công tắc +1,20; ống ON-Ø15 (2x1,5)mm2 theo sơ đồ bảng điện phòng tờ 55; đầu tây dừng ở đường cắt thang (x≈398 pt) – phần đi lên T2 không vẽ trên tờ 56; đoạn dọc trục A trùng mặt bằng với tuyến tờ 57 dien-121 (y −9,69) → cùng một cáp 2 chiều dien-50 ↔ đèn dien-118 ↔ dien-104; tờ không vẽ đoạn đứng nối 2 cao độ quy ước",
+   "room": "Cầu thang"
+  },
+  {
+   "id": "dien-78",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T1",
+   "pts": [
+    [
+     7.176,
+     -5.256,
+     1.5
+    ],
+    [
+     7.176,
+     -5.256,
+     3.4
+    ],
+    [
+     7.014,
+     -5.163,
+     3.4
+    ],
+    [
+     7.014,
+     -0.159,
+     3.4
+    ],
+    [
+     7.014,
+     -0.159,
+     1.2
+    ],
+    [
+     7.184,
+     -0.053,
+     1.2
+    ],
+    [
+     19.868,
+     -0.053,
+     1.2
+    ],
+    [
+     19.868,
+     -0.793,
+     1.2
+    ],
+    [
+     19.868,
+     -0.793,
+     0.8
+    ]
+   ],
+   "d_mm": 20,
+   "count": 1,
+   "label": "Tuyến cấp chờ cổng tự động + đèn tường rào",
+   "page": 56,
+   "uncertain": true,
+   "note": "nét chấm gạch đậm: từ tủ điện chính lên theo tường trục 2a (x≈6,8–6,9) tới tường rào trục C, chạy dọc tường rào qua 6 đèn ốp tường rồi xuống trục 5 tới hộp đấu nối cổng; cao độ giả định: trần hiên +3,40 → trong tường rào +1,20 → hộp +0,80",
+   "room": "P.khách (+ kệ thấp, tủ điện)",
+   "circuit": "TĐT T1 – MCB1P 16A – (2X4) PVC Ø20"
+  },
+  {
+   "id": "dien-79",
+   "kind": "point",
+   "type": "den_tran",
+   "fl": "T2",
+   "pts": [
+    [
+     1.0,
+     -8.901,
+     7.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED D250 (ốp trần)",
+   "page": 57,
+   "uncertain": false,
+   "note": "vòng + chữ thập; trần T2 quy ước +7,00",
+   "room": "WC3"
+  },
+  {
+   "id": "dien-80",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T2",
+   "pts": [
+    [
+     7.501,
+     -8.799,
+     7.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 57,
+   "uncertain": false,
+   "note": "vòng + chữ X; dãy đèn dọc trục 2 phía ngoài (ban công / trước cửa P.thờ); trần/mái quy ước +7,00",
+   "room": "Sân thượng ngoài trục 2 (trên P.khách / P.ngủ 2)"
+  },
+  {
+   "id": "dien-81",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T2",
+   "pts": [
+    [
+     7.501,
+     -7.402,
+     7.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 57,
+   "uncertain": false,
+   "note": "vòng + chữ X; dãy đèn dọc trục 2 phía ngoài (ban công / trước cửa P.thờ); trần/mái quy ước +7,00",
+   "room": "Sân thượng ngoài trục 2 (trên P.khách / P.ngủ 2)"
+  },
+  {
+   "id": "dien-82",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T2",
+   "pts": [
+    [
+     7.501,
+     -6.001,
+     7.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 57,
+   "uncertain": false,
+   "note": "vòng + chữ X; dãy đèn dọc trục 2 phía ngoài (ban công / trước cửa P.thờ); trần/mái quy ước +7,00",
+   "room": "Sân thượng ngoài trục 2 (trên P.khách / P.ngủ 2)"
+  },
+  {
+   "id": "dien-83",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T2",
+   "pts": [
+    [
+     7.501,
+     -4.001,
+     7.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 57,
+   "uncertain": false,
+   "note": "vòng + chữ X; dãy đèn dọc trục 2 phía ngoài (ban công / trước cửa P.thờ); trần/mái quy ước +7,00",
+   "room": "Ban công ngoài trục 2 (trụ lam)"
+  },
+  {
+   "id": "dien-84",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T2",
+   "pts": [
+    [
+     7.501,
+     -2.602,
+     7.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 57,
+   "uncertain": false,
+   "note": "vòng + chữ X; dãy đèn dọc trục 2 phía ngoài (ban công / trước cửa P.thờ); trần/mái quy ước +7,00",
+   "room": "Ban công ngoài trục 2 (trụ lam)"
+  },
+  {
+   "id": "dien-85",
+   "kind": "point",
+   "type": "den_tran_noi",
+   "fl": "T2",
+   "pts": [
+    [
+     7.501,
+     -1.201,
+     7.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn LED nổi",
+   "page": 57,
+   "uncertain": false,
+   "note": "vòng + chữ X; dãy đèn dọc trục 2 phía ngoài (ban công / trước cửa P.thờ); trần/mái quy ước +7,00",
+   "room": "Ban công ngoài trục 2 (trụ lam)"
+  },
+  {
+   "id": "dien-86",
+   "kind": "point",
+   "type": "quat_hut",
+   "fl": "T2",
+   "pts": [
+    [
+     0.376,
+     -9.201,
+     7.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Quạt hút/khử mùi WC3",
+   "page": 57,
+   "uncertain": true,
+   "note": "ô vuông có cánh quạt (không có trong chú thích); trần +7,00",
+   "room": "WC3"
+  },
+  {
+   "id": "dien-87",
+   "kind": "pipe",
+   "type": "ong_hut_khi",
+   "fl": "T2",
+   "pts": [
+    [
+     0.32,
+     -9.211,
+     6.9
+    ],
+    [
+     0.32,
+     -9.747,
+     6.9
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ống thoát khí quạt hút WC3",
+   "page": 57,
+   "uncertain": true,
+   "note": "nét đứt đôi từ quạt xuống hộp gen góc trục 1*/A (ô gạch chéo); cao độ giả định +6,90",
+   "room": "WC3"
+  },
+  {
+   "id": "dien-88",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T2",
+   "pts": [
+    [
+     2.191,
+     -0.241,
+     4.3
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=700)",
+   "page": 57,
+   "uncertain": false,
+   "note": "đầu giường; cao độ theo chữ H trên bản vẽ",
+   "room": "P.ngủ 3"
+  },
+  {
+   "id": "dien-89",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T2",
+   "pts": [
+    [
+     4.158,
+     -0.241,
+     4.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 57,
+   "uncertain": false,
+   "note": "cao độ theo chữ H trên bản vẽ",
+   "room": "P.Gym (ban công kín)"
+  },
+  {
+   "id": "dien-90",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T2",
+   "pts": [
+    [
+     7.045,
+     -0.241,
+     4.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 57,
+   "uncertain": false,
+   "note": "ngoài trục 2 (ban công); cao độ theo chữ H trên bản vẽ",
+   "room": "Ban công ngoài trục 2 (trụ lam)"
+  },
+  {
+   "id": "dien-91",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T2",
+   "pts": [
+    [
+     4.047,
+     -3.701,
+     4.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện",
+   "page": 57,
+   "uncertain": true,
+   "note": "cạnh cửa P.Gym; H không ghi – lấy 400 theo chi tiết tờ 55",
+   "room": "P.Gym (ban công kín)"
+  },
+  {
+   "id": "dien-92",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T2",
+   "pts": [
+    [
+     1.067,
+     -3.732,
+     4.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=1000)",
+   "page": 57,
+   "uncertain": false,
+   "note": "ổ cắm TV, cạnh ổ anten; cao độ theo chữ H trên bản vẽ",
+   "room": "P.ngủ 3"
+  },
+  {
+   "id": "dien-93",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T2",
+   "pts": [
+    [
+     2.655,
+     -3.743,
+     4.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 57,
+   "uncertain": false,
+   "note": "cụm với CB điều hòa + công tắc; cao độ theo chữ H trên bản vẽ",
+   "room": "P.ngủ 3"
+  },
+  {
+   "id": "dien-94",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T2",
+   "pts": [
+    [
+     4.062,
+     -5.239,
+     5.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=1400)",
+   "page": 57,
+   "uncertain": false,
+   "note": "bàn thờ; cao độ theo chữ H trên bản vẽ",
+   "room": "P.thờ"
+  },
+  {
+   "id": "dien-95",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T2",
+   "pts": [
+    [
+     4.062,
+     -7.0,
+     5.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=1400)",
+   "page": 57,
+   "uncertain": false,
+   "note": "bàn thờ; cao độ theo chữ H trên bản vẽ",
+   "room": "P.thờ"
+  },
+  {
+   "id": "dien-96",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T2",
+   "pts": [
+    [
+     6.66,
+     -7.127,
+     4.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=400)",
+   "page": 57,
+   "uncertain": false,
+   "note": "cạnh cửa P.thờ; cao độ theo chữ H trên bản vẽ",
+   "room": "P.thờ"
+  },
+  {
+   "id": "dien-97",
+   "kind": "point",
+   "type": "o_cam",
+   "fl": "T2",
+   "pts": [
+    [
+     1.764,
+     -9.101,
+     6.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm điện (H=2400)",
+   "page": 57,
+   "uncertain": false,
+   "note": "cấp bình nước nóng WC3; cao độ theo chữ H trên bản vẽ",
+   "room": "WC3"
+  },
+  {
+   "id": "dien-98",
+   "kind": "point",
+   "type": "internet_tv",
+   "fl": "T2",
+   "pts": [
+    [
+     1.067,
+     -3.583,
+     4.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Ổ cắm anten TV (⊙TV)",
+   "page": 57,
+   "uncertain": false,
+   "note": "cùng nhóm ổ cắm H=1000",
+   "room": "P.ngủ 3"
+  },
+  {
+   "id": "dien-99",
+   "kind": "point",
+   "type": "cong_tac",
+   "fl": "T2",
+   "pts": [
+    [
+     2.811,
+     -3.745,
+     4.8
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc",
+   "page": 57,
+   "uncertain": false,
+   "note": "cụm với ổ cắm H=400 + CB điều hòa (không có đèn/tuyến trong phòng); cao 1200 theo chi tiết tờ 55",
+   "room": "P.ngủ 3"
+  },
+  {
+   "id": "dien-100",
+   "kind": "point",
+   "type": "cong_tac_den_cau_thang",
+   "fl": "T2",
+   "pts": [
+    [
+     3.854,
+     -3.052,
+     4.8
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc 2 chiều (ký hiệu chấm + 2 nhánh)",
+   "page": 57,
+   "uncertain": true,
+   "note": "cạnh cửa trượt giữa P.ngủ 3 và phòng \"BAN CÔNG\" (P.Gym), phía P.ngủ 3; ký hiệu chấm + 2 nhánh có móc như dien-105 ở phía bên kia cửa – có thể là cặp 2 chiều; không có tuyến/đèn trên tờ 57; ký hiệu 2 nhánh không có trong chú thích; cao 1200 theo chi tiết tờ 55",
+   "room": "P.ngủ 3"
+  },
+  {
+   "id": "dien-101",
+   "kind": "point",
+   "type": "cong_tac",
+   "fl": "T2",
+   "pts": [
+    [
+     6.66,
+     -6.965,
+     4.8
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc",
+   "page": 57,
+   "uncertain": false,
+   "note": "cạnh cửa P.thờ (không có tuyến); cao 1200 theo chi tiết tờ 55",
+   "room": "P.thờ"
+  },
+  {
+   "id": "dien-102",
+   "kind": "point",
+   "type": "cong_tac",
+   "fl": "T2",
+   "pts": [
+    [
+     0.836,
+     -7.741,
+     4.8
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc",
+   "page": 57,
+   "uncertain": false,
+   "note": "đèn + quạt hút WC3 (tuyến nối tới); cao 1200 theo chi tiết tờ 55",
+   "room": "Kệ kho / lối vào WC3"
+  },
+  {
+   "id": "dien-103",
+   "kind": "point",
+   "type": "cong_tac",
+   "fl": "T2",
+   "pts": [
+    [
+     1.96,
+     -7.902,
+     4.8
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc",
+   "page": 57,
+   "uncertain": false,
+   "note": "đầu cầu thang T2, cạnh công tắc 2 chiều (không có tuyến riêng); cao 1200 theo chi tiết tờ 55",
+   "room": "Sảnh/hành lang T2"
+  },
+  {
+   "id": "dien-104",
+   "kind": "point",
+   "type": "cong_tac_den_cau_thang",
+   "fl": "T2",
+   "pts": [
+    [
+     1.949,
+     -8.022,
+     4.8
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc 2 chiều (ký hiệu chấm + 2 nhánh)",
+   "page": 57,
+   "uncertain": true,
+   "note": "đầu cầu thang T2 (bậc 21) – tuyến đi dọc giếng thang tới đèn tường thang; cặp với công tắc chân thang T1; ký hiệu 2 nhánh không có trong chú thích – hiểu là công tắc đảo chiều; cao 1200",
+   "room": "Sảnh/hành lang T2"
+  },
+  {
+   "id": "dien-105",
+   "kind": "point",
+   "type": "cong_tac_den_cau_thang",
+   "fl": "T2",
+   "pts": [
+    [
+     4.039,
+     -3.874,
+     4.8
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Công tắc 2 chiều (ký hiệu chấm + 2 nhánh)",
+   "page": 57,
+   "uncertain": true,
+   "note": "cạnh cửa P.Gym (ban công kín) – không có tuyến, không thấy công tắc cặp; ký hiệu 2 nhánh không có trong chú thích – hiểu là công tắc đảo chiều; cao 1200",
+   "room": "P.Gym (ban công kín)"
+  },
+  {
+   "id": "dien-106",
+   "kind": "point",
+   "type": "aptomat",
+   "fl": "T2",
+   "pts": [
+    [
+     2.517,
+     -3.713,
+     4.8
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "CB điều hòa P.ngủ 3 (ký hiệu \"CB bật tắt điều hòa - bình NLMT\")",
+   "page": 57,
+   "uncertain": false,
+   "note": "mạch suy ra từ sơ đồ tờ 55: BĐ2.1 – nhánh 1P-16A (2x2.5)mm2 ON-D16-N cấp điều hòa 12000BTU/h; cao 1200",
+   "room": "P.ngủ 3"
+  },
+  {
+   "id": "dien-107",
+   "kind": "point",
+   "type": "tu_dien_tang",
+   "fl": "T2",
+   "pts": [
+    [
+     1.925,
+     -4.825,
+     5.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "TĐ TẦNG 2",
+   "page": 57,
+   "uncertain": false,
+   "note": "chữ \"TĐ TẦNG 2\" có mũi chỉ trên bản vẽ; tại cột trục 1/B phía hành lang; cao +1,50 quy ước",
+   "room": "Sảnh/hành lang T2",
+   "circuit": "TĐT T2: vào (2X6)MM2 PVC Ø20 từ TĐ chính (25A 1P+N); MCB tổng 25A; ra BĐ2.1 20A, BĐ2.2 20A, BĐ2.3 20A"
+  },
+  {
+   "id": "dien-108",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "T2",
+   "pts": [
+    [
+     8.152,
+     -0.726,
+     3.85
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=250)",
+   "page": 57,
+   "uncertain": true,
+   "note": "trên các trụ lam (ô gạch chéo) mép ban công ngoài trục 2, hướng ra phía trước; H=250 từ sàn T2 (đèn đầu tiên không ghi H – lấy như các đèn còn lại)",
+   "room": "Ban công ngoài trục 2 (trụ lam)"
+  },
+  {
+   "id": "dien-109",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "T2",
+   "pts": [
+    [
+     8.152,
+     -1.977,
+     3.85
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=250)",
+   "page": 57,
+   "uncertain": false,
+   "note": "trên các trụ lam (ô gạch chéo) mép ban công ngoài trục 2, hướng ra phía trước; H=250 từ sàn T2",
+   "room": "Ban công ngoài trục 2 (trụ lam)"
+  },
+  {
+   "id": "dien-110",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "T2",
+   "pts": [
+    [
+     8.152,
+     -3.226,
+     3.85
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=250)",
+   "page": 57,
+   "uncertain": false,
+   "note": "trên các trụ lam (ô gạch chéo) mép ban công ngoài trục 2, hướng ra phía trước; H=250 từ sàn T2",
+   "room": "Ban công ngoài trục 2 (trụ lam)"
+  },
+  {
+   "id": "dien-111",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "T2",
+   "pts": [
+    [
+     8.152,
+     -4.477,
+     3.85
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=250)",
+   "page": 57,
+   "uncertain": false,
+   "note": "trên các trụ lam (ô gạch chéo) mép ban công ngoài trục 2, hướng ra phía trước; H=250 từ sàn T2",
+   "room": "Ban công ngoài trục 2 (trụ lam)"
+  },
+  {
+   "id": "dien-112",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "T2",
+   "pts": [
+    [
+     8.3,
+     -9.748,
+     4.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 57,
+   "uncertain": false,
+   "note": "tường lan can sân thượng trục A; H=600 từ sàn sân thượng (lấy = sàn T2 +3,60)",
+   "room": "Sân thượng ngoài trục 2 (trên P.khách / P.ngủ 2)"
+  },
+  {
+   "id": "dien-113",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "T2",
+   "pts": [
+    [
+     9.301,
+     -9.748,
+     4.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 57,
+   "uncertain": false,
+   "note": "tường lan can sân thượng trục A; H=600 từ sàn sân thượng (lấy = sàn T2 +3,60)",
+   "room": "Sân thượng ngoài trục 2 (trên P.khách / P.ngủ 2)"
+  },
+  {
+   "id": "dien-114",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "T2",
+   "pts": [
+    [
+     10.3,
+     -9.748,
+     4.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 57,
+   "uncertain": false,
+   "note": "tường lan can sân thượng trục A; H=600 từ sàn sân thượng (lấy = sàn T2 +3,60)",
+   "room": "Sân thượng ngoài trục 2 (trên P.khách / P.ngủ 2)"
+  },
+  {
+   "id": "dien-115",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "T2",
+   "pts": [
+    [
+     12.199,
+     -9.748,
+     4.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 57,
+   "uncertain": false,
+   "note": "tường lan can sân thượng trục A; H=600 từ sàn sân thượng (lấy = sàn T2 +3,60)",
+   "room": "Sân thượng ngoài trục 2 (trên P.khách / P.ngủ 2)"
+  },
+  {
+   "id": "dien-116",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "T2",
+   "pts": [
+    [
+     13.2,
+     -9.748,
+     4.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 57,
+   "uncertain": false,
+   "note": "tường lan can sân thượng trục A; H=600 từ sàn sân thượng (lấy = sàn T2 +3,60)",
+   "room": "Sân thượng ngoài trục 2 (trên P.khách / P.ngủ 2)"
+  },
+  {
+   "id": "dien-117",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "T2",
+   "pts": [
+    [
+     14.201,
+     -9.748,
+     4.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (H=600)",
+   "page": 57,
+   "uncertain": false,
+   "note": "tường lan can sân thượng trục A; H=600 từ sàn sân thượng (lấy = sàn T2 +3,60)",
+   "room": "Sân thượng ngoài trục 2 (trên P.khách / P.ngủ 2)"
+  },
+  {
+   "id": "dien-118",
+   "kind": "point",
+   "type": "den_tuong",
+   "fl": "T2",
+   "pts": [
+    [
+     4.42,
+     -9.744,
+     3.9
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "Đèn ốp tường trang trí (đèn cầu thang)",
+   "page": 57,
+   "uncertain": true,
+   "note": "trên tường trục A của giếng thang, ngang bậc 10 của vế dọc trục A (bậc rộng 250, đánh số 1…21 trên tờ 57; cổ bậc ≈ 3,60/21 = 0,171 → mặt bậc 10 ≈ +1,71); H không ghi – quy ước +2,20 trên mặt bậc ⇒ +3,90; nằm trên tuyến dây cầu thang giữa công tắc 2 chiều chân thang T1 (dien-50) và đầu thang T2 (dien-104). Nếu hiểu là đèn chiếu đầu thang T2 thì ≈ +5,80",
+   "room": "Cầu thang"
+  },
+  {
+   "id": "dien-119",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T2",
+   "pts": [
+    [
+     0.376,
+     -9.201,
+     7.0
+    ],
+    [
+     0.487,
+     -9.205,
+     7.0
+    ],
+    [
+     0.647,
+     -9.237,
+     7.0
+    ],
+    [
+     0.839,
+     -9.205,
+     7.0
+    ],
+    [
+     0.936,
+     -9.108,
+     7.0
+    ],
+    [
+     1.0,
+     -8.901,
+     7.0
+    ],
+    [
+     0.775,
+     -8.627,
+     7.0
+    ],
+    [
+     0.647,
+     -8.306,
+     7.0
+    ],
+    [
+     0.647,
+     -7.954,
+     7.0
+    ],
+    [
+     0.836,
+     -7.742,
+     7.0
+    ],
+    [
+     0.836,
+     -7.742,
+     4.8
+    ]
+   ],
+   "d_mm": 15,
+   "count": 1,
+   "label": "Tuyến dây đèn + quạt hút WC3",
+   "page": 57,
+   "uncertain": false,
+   "note": "nét chấm gạch đậm; trần +7,00 (giả định), xuống công tắc +4,80; ON-Ø15 (2x1,5)mm2 theo tờ 55",
+   "room": "WC3"
+  },
+  {
+   "id": "dien-120",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T2",
+   "pts": [
+    [
+     1.949,
+     -8.021,
+     4.8
+    ],
+    [
+     1.949,
+     -8.021,
+     7.0
+    ],
+    [
+     2.09,
+     -8.088,
+     7.0
+    ],
+    [
+     2.09,
+     -9.618,
+     7.0
+    ],
+    [
+     4.278,
+     -9.618,
+     7.0
+    ],
+    [
+     4.419,
+     -9.743,
+     7.0
+    ],
+    [
+     4.419,
+     -9.743,
+     3.9
+    ]
+   ],
+   "d_mm": 15,
+   "count": 1,
+   "label": "Tuyến dây đèn cầu thang T2 (công tắc 2 chiều → đèn tường)",
+   "page": 57,
+   "uncertain": false,
+   "note": "nét chấm gạch đậm dọc mép giếng thang (x≈2,1) rồi dọc tường trục A; trần +7,00 (giả định), xuống công tắc +4,80 và xuống đèn tường thang +3,90; cùng một sợi cáp với tuyến T1 dien-77 (2 mặt bằng vẽ chồng đoạn dọc trục A x 4,9–6,6)",
+   "room": "Sảnh/hành lang T2"
+  },
+  {
+   "id": "dien-121",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T2",
+   "pts": [
+    [
+     4.419,
+     -9.743,
+     3.9
+    ],
+    [
+     4.419,
+     -9.743,
+     7.0
+    ],
+    [
+     4.349,
+     -9.692,
+     7.0
+    ],
+    [
+     6.504,
+     -9.692,
+     7.0
+    ],
+    [
+     6.655,
+     -9.487,
+     7.0
+    ],
+    [
+     6.655,
+     -8.284,
+     7.0
+    ]
+   ],
+   "d_mm": 15,
+   "count": 1,
+   "label": "Tuyến dây đèn cầu thang T2 (đèn tường → chân thang)",
+   "page": 57,
+   "uncertain": true,
+   "note": "tiếp tục sau đèn tường dọc trục A rồi lên dọc mặt trong tường trục 2 tới bậc 1 (x 6,66 / y −8,28); đầu cuối không nối thiết bị trên tờ 57. Tờ 56 vẽ cáp từ công tắc chân thang T1 (dien-50) chạy về phía tây dọc trục A (dien-77) – trùng mặt bằng với đoạn này: là cùng một sợi cáp, nhưng đoạn rẽ lên bậc 1 không có trên tờ 56 → không chắc; cao độ giả định +7,00",
+   "room": "Cầu thang"
+  }
+ ],
+ "notes": [
+  "Tờ 55 – SƠ ĐỒ NGUYÊN LÝ CẤP ĐIỆN TĐ CHÍNH: nguồn lấy từ lưới điện thành phố, cáp vào (2X10)MM2; TĐT có MFD DỰ PHÒNG; MCB2P 50A tổng; ra TĐ TẦNG 1 qua 40A 1P+N cáp (2X6)MM2 PVC Ø20; ra TĐ TẦNG 2 qua 25A 1P+N cáp (2X6)MM2 PVC Ø20; có tiếp địa E.",
+  "Tờ 55 – SƠ ĐỒ NGUYÊN LÝ CẤP ĐIỆN TẦNG 1 (TĐT T1, cáp vào (2X6)MM2, MCB1P 40A tổng, tiếp địa E): (1) MCB1P 40A → (2X6+1X2.5)MM2-E PVC Ø25 → BĐ1.1 PHÒNG KHÁCH, P.ĂN - BẾP, WC1; nhánh 1P-16A (2X2.5)MM2 ON-D16-N → ĐIỀU HÒA P.KHÁCH 18000BTU/H. (2) MCB1P 20A → (2X6+1X2.5)MM2-E PVC Ø25 → BĐ1.2 P.NGỦ 1 - WC2; nhánh 1P-16A (2X2.5)MM2 ON-D16-N → điều hòa 12000BTU/H (sơ đồ ghi \"ĐIỀU HÒA P.KHÁCH\" – theo nhánh là P.ngủ 1). (3) MCB1P 20A → (2X6+1X2.5)MM2-E PVC Ø25 → BĐ1.3 P.NGỦ 2; nhánh 1P-16A (2X2.5)MM2 ON-D16-N → điều hòa 12000BTU/H (ghi \"ĐIỀU HÒA P.KHÁCH\" – theo nhánh là P.ngủ 2). (4) MCB1P 16A → (2X4) PVC Ø20 → CẤP CHỜ CHO CỔNG TỰ ĐỘNG.",
+  "Tờ 55 – SƠ ĐỒ NGUYÊN LÝ CẤP ĐIỆN TẦNG 2 (TĐT T2, cáp vào (2X6)MM2, MCB1P 25A tổng, tiếp địa E): (1) MCB1P 20A → (2X4+1X2.5)MM2-E PVC Ø25 → BĐ2.1 P.NGỦ 3; nhánh 1P-16A (2X2.5)MM2 ON-D16-N → điều hòa 12000BTU/H (ghi \"ĐIỀU HÒA P.KHÁCH\"). (2) MCB1P 20A → (2X4+1X2.5)MM2-E PVC Ø25 → BĐ2.2 P.THỜ, WC 3. (3) MCB1P 20A → (2X4+1X2.5)MM2-E PVC Ø25 → BĐ2.3 P.GYM (BAN CÔNG).",
+  "Tờ 55 – SƠ ĐỒ NGUYÊN LÝ BẢNG ĐIỆN CHO CÁC PHÒNG: cáp vào (2X4)MM2-E ON-Ø25-N; 1P-10A → (2X1.5)MM2 ON-Ø15-N → ĐÈN HQ CHOÁ THƯỜNG, ĐÈN ỐP TRẦN TRANG TRÍ, ĐÈN ỐP TƯỜNG TRANG TRÍ (mỗi đèn 1 công tắc); 1P-16A → (2X2.5+1X1.5)MM2 ON-Ø15-N → CÁC Ổ CẮM ÂM TƯỜNG; có thanh N và E.",
+  "Tờ 55 – VỊ TRÍ LẮP ĐẶT Ổ CẮM, CÔNG TẮC, APTOMAT TRÊN TƯỜNG: aptomat/công tắc cao 1200 từ sàn hoàn thiện; ổ cắm điện 400; ổ cắm điện vị trí đầu giường 700 (từ cos nền). Áp dụng trong file này: công tắc + CB = sàn + 1,20; ổ cắm không ghi H = sàn + 0,40.",
+  "Tờ 55 – GHI CHÚ CHUNG: Nguồn điện lấy từ nguồn điện lưới thành phố. Khi thi công không chỉ dựa vào kích thước bản vẽ mà phải thường xuyên kiểm tra và đối chiếu để điều chỉnh phù hợp với kích thước thực tế trên công trường. Các ghi chú trong bản vẽ nếu không phù hợp với kích thước thực tế của công trình thì phải thông báo cho đơn vị thiết kế biết để kịp thời điều chỉnh; ngoài các ghi chú trong bản vẽ các chỉ tiêu kỹ thuật khác phải tuân theo quy định hiện hành của Bộ Xây dựng. Quy cách, chủng loại, kích thước, thông số kỹ thuật của tất cả vật tư phải đúng theo thiết kế; nếu có thay đổi phải được trình duyệt của chủ đầu tư và đơn vị thiết kế. Tất cả dây điện đi trên trần, âm tường, âm sàn phải được luồn ống HDPE nhưng thay dây được khi cần thiết.",
+  "Tờ 56/57 – ghi chú khung tên: \"Thi công theo kích thước đã được xác định ở BV, khi không hợp lý phải thông báo để kịp thay đổi\".",
+  "Mặt bằng 56/57 KHÔNG ghi tên mạch cạnh thiết bị (chỉ có chữ \"TĐ TẦNG 2\" và \"HỘP ĐẤU NỐI CHỜ CẤP NGUỒN CHO CỔNG\"); mạch của CB/điều hòa được suy ra theo phòng và ghi trong \"note\". Các BĐ1.1/1.2/1.3 và BĐ2.1/2.2/2.3 không vẽ ký hiệu riêng trên mặt bằng.",
+  "Mặt bằng chỉ vẽ đèn ở WC, hiên, sân sau, ngoài nhà, ban công; P.khách, P.ngủ 1/2/3, bếp, P.thờ, P.Gym KHÔNG có ký hiệu đèn trần và không có tuyến dây – file này không thêm gì cho các phòng đó.",
+  "Cao độ: ổ cắm/đèn tường theo chữ H trên bản vẽ (tính từ sàn/sân hoàn thiện tại chỗ: sân vườn khoang trục 3–4 −0,600 và khoang trục 4–5 (phía cổng) −0,700 theo 2 cốt ghi trên tờ 5/56, T2 +3,600; đèn tường cầu thang tính từ mặt bậc); công tắc + CB +1,20 trên sàn (chi tiết tờ 55); đèn trần/quạt hút ở trần quy ước T1 +3,40 / T2 +7,00; bảng điện +1,50; tuyến dây chạy ngang ở trần (+3,40 / +7,00) rồi xuống thiết bị – cao độ tuyến là giả định.",
+  "Không phải thiết bị điện, có trên bản vẽ nhưng KHÔNG số hoá: vòi nước sân vườn (2 chỗ ở tường rào trục C và trục A), đèn bàn đầu giường (đồ nội thất), bình nước nóng (hình ô-van trên tường WC1/WC2/WC3), phễu thu sàn. Đã số hoá kèm (type ong_hut_khi) 4 đoạn ống thoát khí (máy hút mùi D90 + quạt hút 3 WC) vì vẽ cùng ký hiệu điện.",
+  "Chú thích tờ 56 có \"MÁY ĐIỀU HÒA\", \"CỤC NÓNG ĐIỀU HÒA\", \"INTERNET\" nhưng các ký hiệu này không xuất hiện trên mặt bằng 56/57 (điều hòa ở tờ 58–60).",
+  "ĐẾM KÝ HIỆU THEO PHÒNG (vị trí ký hiệu trên mặt bằng; cập nhật sau kiểm tra): T1 – WC1: 1 đèn trần (D250 / nhỏ), 1 quạt hút, 1 ổ cắm; T1 – WC2: 2 đèn trần (D250 / nhỏ), 1 quạt hút, 1 ổ cắm; T1 – Hiên: 4 đèn LED nổi; T1 – Sân vườn trục 3–4 (bồn cây phía bắc P.ngủ 2, dưới mép sàn T2): 2 đèn LED nổi; T1 – Sân vườn trục 4–5 (phía đông P.ngủ 2, dưới mép sàn T2): 3 đèn LED nổi; T1 – Sân sau: 1 đèn huỳnh quang 1,2 m; T1 – Bếp - P.ăn - đảo: 1 máy hút mùi, 5 ổ cắm, 1 công tắc; T1 – P.ngủ 1: 4 ổ cắm, 1 ổ anten TV, 1 công tắc, 1 công tắc 2 chiều, 1 CB điều hòa/bình NLMT; T1 – Phòng sấy-giặt: 1 ổ cắm; T1 – P.ngủ 2: 4 ổ cắm, 1 công tắc, 1 CB điều hòa/bình NLMT; T1 – P.khách (+ kệ thấp, tủ điện): 4 ổ cắm, 1 ổ anten TV, 1 công tắc, 1 công tắc 2 chiều, 1 CB điều hòa/bình NLMT, 1 bảng điện chính; T1 – P.ngủ 1 – lối vào WC2: 1 công tắc, 1 CB điều hòa/bình NLMT; T1 – Hành lang trước WC1: 1 công tắc, 1 CB điều hòa/bình NLMT; T1 – Cầu thang: 1 công tắc 2 chiều; T1 – Sân vườn (tường rào trục C): 1 bảng/hộp điện tầng, 6 đèn ốp tường; T1 – Sân vườn trục 3–4 (bồn cây phía bắc P.ngủ 2): 3 đèn ốp tường; T1 – Sân vườn trục 4–5 (tường đông P.ngủ 2): 3 đèn ốp tường; T1 – Sân vườn trục 4–5 (tường rào trục A): 3 đèn ốp tường; T2 – WC3: 1 đèn trần (D250 / nhỏ), 1 quạt hút, 1 ổ cắm; T2 – Sân thượng ngoài trục 2 (trên P.khách / P.ngủ 2): 3 đèn LED nổi, 6 đèn ốp tường; T2 – Ban công ngoài trục 2 (trụ lam): 3 đèn LED nổi, 1 ổ cắm, 4 đèn ốp tường; T2 – P.ngủ 3: 3 ổ cắm, 1 ổ anten TV, 1 công tắc, 1 công tắc 2 chiều, 1 CB điều hòa/bình NLMT; T2 – P.Gym (ban công kín): 2 ổ cắm, 1 công tắc 2 chiều; T2 – P.thờ: 3 ổ cắm, 1 công tắc; T2 – Kệ kho / lối vào WC3: 1 công tắc; T2 – Sảnh/hành lang T2: 1 công tắc, 1 công tắc 2 chiều, 1 bảng/hộp điện tầng; T2 – Cầu thang: 1 đèn ốp tường"
+ ],
+ "verification": {
+  "checked_by": "verify agent",
+  "date": "2026-11-24",
+  "method": [
+   "hiệu chỉnh độc lập từ vạch đánh dấu chuỗi kích thước (không dùng bóng trục như bản dựng) + đối chiếu cạnh ngoài cột góc với scene.json; kiểm tra lật/xoay: nhãn trục 1*…5 trái→phải, C trên → A dưới, WC1/WC2/WC3 rơi đúng khoang 1*–1 như phòng scene T1/T2",
+   "điều tra ký hiệu bằng vector (vòng đèn, chấm công tắc, bán nguyệt ổ cắm, cung đèn tường, khung CB, vòng quạt) khớp 1–1 với điểm JSON (sai lệch ≤ 0,02 pt)",
+   "xem trực quan 12 ô phóng to mỗi tờ + phóng to từng cụm công tắc/CB/TV; đối chiếu chữ H, chuỗi kích thước định vị đèn (1000/1700/1000; 800/1000/1000/800; 600/600/200/1000…)",
+   "đối chiếu tờ 5 (mặt bằng kiến trúc T1) cho tên khu vực và cốt sân; đối chiếu tờ 55 cho mạch/dây/cao độ lắp",
+   "kiểm tra từng nét chấm-gạch 1,08 pt: mọi đoạn đều nằm trên một tuyến JSON (≤ 3 pt)"
+  ],
+  "calibration_check": [
+   "tờ 56: affine riêng từ vạch kích thước (chuỗi đáy 1800/5000/4200/4000/5000 + chuỗi trái 5000/5000): tỉ lệ 31.173 pt/m, xoay 0.000°, dấu sx +1 / sy -1 (trục 1* trái → 5 phải = +x; C trên → A dưới = −y), sai số 0.5 mm, lệch so với affine đã lưu ≤ 1.1 mm",
+   "tờ 57: affine riêng từ vạch kích thước (chuỗi đáy 1800/5000/4200/4000/5000 + chuỗi trái 5000/5000): tỉ lệ 31.173 pt/m, xoay 0.000°, dấu sx +1 / sy -1 (trục 1* trái → 5 phải = +x; C trên → A dưới = −y), sai số 0.5 mm, lệch so với affine đã lưu ≤ 1.1 mm"
+  ],
+  "census": [
+   "tờ 56 (vector): cb 5, dot 10, fan 2, ring 10, ring_small 2, socket 20, walllight 15",
+   "tờ 57 (vector): cb 1, dot 7, fan 1, ring 7, socket 10, walllight 11"
+  ],
+  "fixes": [
+   {
+    "id": "dien-100",
+    "fix": "loại sai: ký hiệu chấm + 2 nhánh có móc (giống hệt dien-104/105/48/49/50) bị ghi là công tắc đơn → đổi sang công tắc 2 chiều",
+    "fields": [
+     "label",
+     "note",
+     "type",
+     "uncertain"
+    ]
+   },
+   {
+    "id": "dien-2",
+    "fix": "nhãn sai: 2 đèn WC2 là vòng đậm nhỏ Ø≈3,1 pt (~0,10 m) + chữ thập, KHÔNG có vòng mảnh ngoài như ký hiệu \"ĐÈN LED D250\" (vòng 6 pt + vòng mảnh) → ghi rõ biến thể, đánh dấu không chắc",
+    "fields": [
+     "label",
+     "note",
+     "uncertain"
+    ]
+   },
+   {
+    "id": "dien-3",
+    "fix": "nhãn sai: 2 đèn WC2 là vòng đậm nhỏ Ø≈3,1 pt (~0,10 m) + chữ thập, KHÔNG có vòng mảnh ngoài như ký hiệu \"ĐÈN LED D250\" (vòng 6 pt + vòng mảnh) → ghi rõ biến thể, đánh dấu không chắc",
+    "fields": [
+     "label",
+     "note",
+     "uncertain"
+    ]
+   },
+   {
+    "id": "dien-8",
+    "fix": "tên phòng sai: \"Hiên (dải trước P.ngủ 2)\" thực ra là bồn cây sân vườn dưới mép sàn T2 (tờ 5)",
+    "fields": [
+     "note",
+     "room"
+    ]
+   },
+   {
+    "id": "dien-9",
+    "fix": "tên phòng sai: \"Hiên (dải trước P.ngủ 2)\" thực ra là bồn cây sân vườn dưới mép sàn T2 (tờ 5)",
+    "fields": [
+     "note",
+     "room"
+    ]
+   },
+   {
+    "id": "dien-10",
+    "fix": "tên phòng: bản vẽ ghi \"SÂN VƯỜN\" (không có \"sân trước\"); đèn treo dưới mép sàn T2 phía đông P.ngủ 2, trên bồn cây",
+    "fields": [
+     "note",
+     "room"
+    ]
+   },
+   {
+    "id": "dien-11",
+    "fix": "tên phòng: bản vẽ ghi \"SÂN VƯỜN\" (không có \"sân trước\"); đèn treo dưới mép sàn T2 phía đông P.ngủ 2, trên bồn cây",
+    "fields": [
+     "note",
+     "room"
+    ]
+   },
+   {
+    "id": "dien-12",
+    "fix": "tên phòng: bản vẽ ghi \"SÂN VƯỜN\" (không có \"sân trước\"); đèn treo dưới mép sàn T2 phía đông P.ngủ 2, trên bồn cây",
+    "fields": [
+     "note",
+     "room"
+    ]
+   },
+   {
+    "id": "dien-64",
+    "fix": "cao độ + tầng + phòng sai: H=600 tính từ \"hiên −0,150\" (không tồn tại) → tính từ sân vườn trục 3–4 −0,600 (cốt ghi trên tờ 5/56) ⇒ z 0,45 → 0,00; fl T1 → SITE như các đèn tường sân vườn khác",
+    "fields": [
+     "fl",
+     "note",
+     "pts",
+     "room",
+     "uncertain"
+    ]
+   },
+   {
+    "id": "dien-65",
+    "fix": "cao độ + tầng + phòng sai: H=600 tính từ \"hiên −0,150\" (không tồn tại) → tính từ sân vườn trục 3–4 −0,600 (cốt ghi trên tờ 5/56) ⇒ z 0,45 → 0,00; fl T1 → SITE như các đèn tường sân vườn khác",
+    "fields": [
+     "fl",
+     "note",
+     "pts",
+     "room",
+     "uncertain"
+    ]
+   },
+   {
+    "id": "dien-66",
+    "fix": "cao độ + tầng + phòng sai: H=600 tính từ \"hiên −0,150\" (không tồn tại) → tính từ sân vườn trục 3–4 −0,600 (cốt ghi trên tờ 5/56) ⇒ z 0,45 → 0,00; fl T1 → SITE như các đèn tường sân vườn khác",
+    "fields": [
+     "fl",
+     "note",
+     "pts",
+     "room",
+     "uncertain"
+    ]
+   },
+   {
+    "id": "dien-67",
+    "fix": "tên phòng: \"Sân trước\" → \"Sân vườn trục 4–5\" (tên trên bản vẽ); cao độ giữ (−0,700 + 0,6)",
+    "fields": [
+     "note",
+     "room"
+    ]
+   },
+   {
+    "id": "dien-68",
+    "fix": "tên phòng: \"Sân trước\" → \"Sân vườn trục 4–5\" (tên trên bản vẽ); cao độ giữ (−0,700 + 0,6)",
+    "fields": [
+     "note",
+     "room"
+    ]
+   },
+   {
+    "id": "dien-69",
+    "fix": "tên phòng: \"Sân trước\" → \"Sân vườn trục 4–5\" (tên trên bản vẽ); cao độ giữ (−0,700 + 0,6)",
+    "fields": [
+     "note",
+     "room"
+    ]
+   },
+   {
+    "id": "dien-70",
+    "fix": "tên phòng: \"Sân trước\" → \"Sân vườn trục 4–5\" (tên trên bản vẽ)",
+    "fields": [
+     "room"
+    ]
+   },
+   {
+    "id": "dien-71",
+    "fix": "tên phòng: \"Sân trước\" → \"Sân vườn trục 4–5\" (tên trên bản vẽ)",
+    "fields": [
+     "room"
+    ]
+   },
+   {
+    "id": "dien-72",
+    "fix": "tên phòng: \"Sân trước\" → \"Sân vườn trục 4–5\" (tên trên bản vẽ)",
+    "fields": [
+     "room"
+    ]
+   },
+   {
+    "id": "dien-61",
+    "fix": "cao độ: đèn tường rào trục C nằm ở khoang trục 4–5 (x>15) – cốt sân ghi ở khoang này là −0,700 (như dien-67…72), không phải −0,600 ⇒ z 1,20 → 1,10",
+    "fields": [
+     "note",
+     "pts"
+    ]
+   },
+   {
+    "id": "dien-62",
+    "fix": "cao độ: đèn tường rào trục C nằm ở khoang trục 4–5 (x>15) – cốt sân ghi ở khoang này là −0,700 (như dien-67…72), không phải −0,600 ⇒ z 1,20 → 1,10",
+    "fields": [
+     "note",
+     "pts"
+    ]
+   },
+   {
+    "id": "dien-63",
+    "fix": "cao độ: đèn tường rào trục C nằm ở khoang trục 4–5 (x>15) – cốt sân ghi ở khoang này là −0,700 (như dien-67…72), không phải −0,600 ⇒ z 1,20 → 1,10",
+    "fields": [
+     "note",
+     "pts"
+    ]
+   },
+   {
+    "id": "dien-58",
+    "fix": "ghi chú: cốt sân −0,600 áp cho khoang trục 3–4 (kiểm lại, giữ z)",
+    "fields": [
+     "note"
+    ]
+   },
+   {
+    "id": "dien-59",
+    "fix": "ghi chú: cốt sân −0,600 áp cho khoang trục 3–4 (kiểm lại, giữ z)",
+    "fields": [
+     "note"
+    ]
+   },
+   {
+    "id": "dien-60",
+    "fix": "ghi chú: cốt sân −0,600 áp cho khoang trục 3–4 (kiểm lại, giữ z)",
+    "fields": [
+     "note"
+    ]
+   },
+   {
+    "id": "dien-118",
+    "fix": "cao độ: đèn nằm trên tường trục A giữa vế thang T1→T2 (ngang bậc 10/21, mặt bậc ≈ +1,71) – không có sàn T2 tại đó; quy ước đèn tường +2,20 trên mặt bậc ⇒ z 5,80 → 3,90",
+    "fields": [
+     "note",
+     "pts"
+    ]
+   },
+   {
+    "id": "dien-120",
+    "fix": "cao độ đầu cuối theo đèn dien-118 (5,80 → 3,90)",
+    "fields": [
+     "note",
+     "pts"
+    ]
+   },
+   {
+    "id": "dien-121",
+    "fix": "đầu cuối kéo tới hết nét vẽ (Y 505,6 → 499,3 pt, y −8,49 → −8,28) + cao độ đầu theo đèn dien-118; sửa ghi chú tọa độ sai (\"x 7,0\")",
+    "fields": [
+     "note",
+     "pts"
+    ]
+   },
+   {
+    "id": "dien-77",
+    "fix": "ghi chú: nêu rõ trùng mặt bằng với tuyến T2 dien-120/121 (cùng cáp đèn cầu thang)",
+    "fields": [
+     "note"
+    ]
+   }
+  ],
+  "residual_m": {
+   "56": {
+    "own_fit_on_dimension_ticks_max_m": 0.0005,
+    "max_shift_vs_stored_affine_m": 0.0011,
+    "stored_affine_residual_m": 0.001
+   },
+   "57": {
+    "own_fit_on_dimension_ticks_max_m": 0.0005,
+    "max_shift_vs_stored_affine_m": 0.0011,
+    "stored_affine_residual_m": 0.001
+   },
+   "55": null
+  },
+  "counts_sheet_vs_json": {
+   "T1 (tờ 56)": {
+    "aptomat": {
+     "sheet": 5,
+     "json": 5
+    },
+    "cong_tac": {
+     "sheet": 6,
+     "json": 6
+    },
+    "cong_tac_den_cau_thang": {
+     "sheet": 3,
+     "json": 3
+    },
+    "den_huynh_quang": {
+     "sheet": 1,
+     "json": 1
+    },
+    "den_tran": {
+     "sheet": 3,
+     "json": 3
+    },
+    "den_tran_noi": {
+     "sheet": 9,
+     "json": 9
+    },
+    "den_tuong": {
+     "sheet": 15,
+     "json": 15
+    },
+    "internet_tv": {
+     "sheet": 2,
+     "json": 2
+    },
+    "may_hut_mui": {
+     "sheet": 1,
+     "json": 1
+    },
+    "o_cam": {
+     "sheet": 20,
+     "json": 20
+    },
+    "ong_hut_khi": {
+     "sheet": 3,
+     "json": 3
+    },
+    "quat_hut": {
+     "sheet": 2,
+     "json": 2
+    },
+    "tu_dien_tang": {
+     "sheet": 1,
+     "json": 1
+    },
+    "tu_dien_tong": {
+     "sheet": 1,
+     "json": 1
+    },
+    "tuyen_day": {
+     "sheet": 6,
+     "json": 6
+    }
+   },
+   "T2 (tờ 57)": {
+    "aptomat": {
+     "sheet": 1,
+     "json": 1
+    },
+    "cong_tac": {
+     "sheet": 4,
+     "json": 4
+    },
+    "cong_tac_den_cau_thang": {
+     "sheet": 3,
+     "json": 3
+    },
+    "den_tran": {
+     "sheet": 1,
+     "json": 1
+    },
+    "den_tran_noi": {
+     "sheet": 6,
+     "json": 6
+    },
+    "den_tuong": {
+     "sheet": 11,
+     "json": 11
+    },
+    "internet_tv": {
+     "sheet": 1,
+     "json": 1
+    },
+    "o_cam": {
+     "sheet": 10,
+     "json": 10
+    },
+    "ong_hut_khi": {
+     "sheet": 1,
+     "json": 1
+    },
+    "quat_hut": {
+     "sheet": 1,
+     "json": 1
+    },
+    "tu_dien_tang": {
+     "sheet": 1,
+     "json": 1
+    },
+    "tuyen_day": {
+     "sheet": 3,
+     "json": 3
+    }
+   }
+  },
+  "count_mismatches": [],
+  "remaining_doubts": [
+   "Ký hiệu \"chấm + 2 nhánh\" (dien-48/49/50/100/104/105) không có trong chú thích – hiểu là công tắc 2 chiều; theo IEC hình chữ V cũng có thể là công tắc đôi (series). Cặp 50↔104 (chân/đầu thang) và 48↔49 (2 đầu hiên) hợp lý; cặp 100↔105 (2 bên cửa P.ngủ 3/P.Gym) không điều khiển đèn nào trên tờ 57.",
+   "Đèn WC2 (dien-2/3) là ký hiệu vòng nhỏ không có trong chú thích – xếp vào den_tran (D250) vì cùng chữ thập.",
+   "Cao độ đèn cầu thang dien-118: +3,90 (mặt bậc 10 + 2,20) – nếu thiết kế muốn đèn chiếu đầu thang T2 thì ≈ +5,80.",
+   "Tuyến đèn cầu thang: tờ 56 (dien-77, quy ước trần +3,40) và tờ 57 (dien-120/121, quy ước +7,00) vẽ cùng một cáp dọc tường trục A; không có đoạn đứng nối 2 cao độ quy ước và đoạn rẽ lên bậc 1 (cuối dien-121) không có trên tờ 56.",
+   "Cốt sân vườn: tờ ghi −0,600 (cạnh trục 3) và −0,700 (gần cổng); file áp −0,600 cho khoang trục 3–4 và −0,700 cho khoang 4–5 – ranh giới thật giữa 2 cốt không vẽ. H=600 của đèn sát bồn cây có thể tính từ mặt bồn.",
+   "Ổ cắm không ghi H (dien-32 trên đảo bếp, dien-91 cạnh cửa P.Gym) lấy 400; đèn tường dien-108 không ghi H lấy 250 như 3 đèn cùng hàng.",
+   "Mạch của từng CB/ổ cắm suy theo phòng từ sơ đồ tờ 55 (mặt bằng không ghi tên mạch); vị trí TĐ chính (MFD 50A) và các BĐ1.x/2.x không vẽ riêng trên mặt bằng; không có tuyến trục đứng TĐ tổng → TĐ tầng 2.",
+   "Cao độ thân máy hút mùi (+1,60…+1,90), ống D90 (+2,60), ống quạt hút (+3,30/+6,90) và mọi tuyến dây là giả định – tờ không ghi."
+  ]
+ }
+}

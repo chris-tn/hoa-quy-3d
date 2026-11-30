@@ -1,0 +1,345 @@
+{
+  "meta": {
+    "title": "Thông số thiết bị WC FOTARI + gạch nền 60415 – 5 WC căn hộ (A, B, D, E, G)",
+    "date": "2026-11-25",
+    "request": "chủ nhà 25/11 11:40Z 'bố trí 5 nhà vệ sinh mới' (photo_2437) + 11:50Z 'bố trí gạch nền nhà vệ sinh' (photo_2438)",
+    "photos": [
+      "inbox/photo_2437.jpg (combo FOTARI 5.690.000đ)",
+      "inbox/photo_2438.jpg (gạch 60415)"
+    ],
+    "units": "mm; cao độ tính từ mặt sàn hoàn thiện (AFF) của WC, trừ khi ghi khác",
+    "status_legend": {
+      "nguon": "số đo lấy từ catalogue/website hãng hoặc trang bán hàng (có URL)",
+      "nguon_tuong_duong": "số của mẫu FOTARI/TOTO cùng loại – chưa chắc đúng mã trong combo",
+      "gia_dinh": "giả định theo thực hành/tiêu chuẩn chung – cần chủ nhà hoặc người bán xác nhận"
+    },
+    "ref_images_dir": "3d/work/wc5/ref_spec/ (trang catalogue FOTARI 2026 cắt ra, ảnh combo đẹp 09, bản vẽ TOTO)",
+    "rooms": {
+      "A": {"ref": "T2-04", "area_m2": 2.75, "floor_ffl": "+3,600", "ceiling_approx": "+6,170 (trần thả, vách kính tới trần)"},
+      "B": {"ref": "T2-08", "area_m2": 2.99, "floor_ffl": "+3,600", "ceiling_approx": "+6,170"},
+      "D": {"ref": "T3-04", "area_m2": 3.14, "floor_ffl": "+7,200", "ceiling_approx": "+9,800 (trần thả WC T3)"},
+      "E": {"ref": "T3-08", "area_m2": 3.53, "floor_ffl": "+7,200", "ceiling_approx": "+9,800"},
+      "G": {"ref": "T3-11", "area_m2": 3.21, "floor_ffl": "+7,200", "ceiling_approx": "+9,800"}
+    }
+  },
+
+  "combo": {
+    "brand": "FOTARI (Công ty TNHH Fotari Việt Nam, Thủ Đức – TP.HCM)",
+    "price_photo_vnd": 5690000,
+    "qty": 5,
+    "total_vnd": 28450000,
+    "price_note": "Không tìm thấy combo 5.690.000đ trên fotarivn.com (đã quét 4 trang combo: 4.487.000 → 16.329.000đ; gần nhất Combo kết hợp 03 5.587.000đ, Combo lạnh 07 5.717.000đ, Combo nóng lạnh 03 5.827.000đ). Ảnh chủ nhà gửi giống 'Combo đẹp 09 – lavabo đặt bàn, gương tròn dây da' (giá 'Liên hệ'). Catalogue ghi 'Giá chưa bao gồm thuế VAT' → hỏi người bán giá 5,69 tr đã gồm VAT/ lắp đặt chưa. Tổng giá lẻ catalogue các món tương đương ≈ 12,8 tr/bộ (1330 4,5 + F-1026 2,8 + F-3001PRO 0,9 + H871 1,0 + BĐ-019T 1,6 + GS-12 0,88 + MK22 0,6 + VX-20 0,18 + Van T-01 0,165 + XLB-55 0,17).",
+    "official_match": {
+      "name": "Combo đẹp 09 — lavabo đặt bàn, gương tròn dây da",
+      "url": "https://fotarivn.com/combo-mo-phong-09-lavabo-dat-ban-guong-tron-day-da",
+      "codes_listed": ["F-3006 (vòi lavabo)", "XLB-55 (xả lavabo)", "Van T-01", "MK22 (máng khăn)", "Vòi xịt"],
+      "note": "Trang hãng ghi 'ảnh mô phỏng bố trí, không phải ảnh chụp hàng thật'; không ghi mã bồn cầu/sen cây/lavabo/bàn đá/gương."
+    },
+    "similar_priced_combos": [
+      {"name": "Combo nóng lạnh 02 (9 món, INOX 304) 5.527.000đ", "url": "https://fotarivn.com/combo-nong-lanh-02-thiet-bi-phong-tam-fotari", "contents": "F-2010, F-3001-PRO, H02, GS-01, bồn cầu 1330, XLB-55, VX-20, Van T-01, MK 04"},
+      {"name": "Combo nóng lạnh 03 (9 món, INOX 304) 5.827.000đ", "url": "https://fotarivn.com/combo-nong-lanh-03-thiet-bi-phong-tam-fotari", "contents": "sen cây F-1026, F-3001-PRO, H02, GS-11, bồn cầu 2526, XLB-55, VX-20, Van T-01, MK 04"}
+    ],
+    "warranty": {
+      "ad_text": "Bảo hành 20 năm",
+      "official": "Men sứ 20 năm (nứt lạnh đổi mới) · phụ kiện 12 tháng",
+      "source": "https://fotarivn.com/combo-mo-phong-09-lavabo-dat-ban-guong-tron-day-da",
+      "flag": "20 năm chỉ cho men sứ; vòi, sen, xả, van chỉ 12 tháng."
+    },
+    "origin": {
+      "ad_text": "Công nghệ Thái Lan",
+      "official": "Giấy chứng nhận hợp quy QCVN 16:2023/BXD in trong Catalogue FOTARI 2026: sản xuất bởi GUANGDONG JIOHOL CERAMIC SANITARY WARE CO., LTD (Chaozhou, Quảng Đông, Trung Quốc), xuất khẩu bởi DONGGUAN DINGTONG TECHNOLOGY, nhập khẩu bởi Công ty TNHH Fotari Việt Nam",
+      "source": "https://fotarivn.com/upload/upload/file/1790838058_Catalogue-Fotari-2026-T10.pdf (trang 7)",
+      "flag": "Không thấy căn cứ 'Thái Lan'; hàng nhập Trung Quốc, có hợp quy."
+    },
+    "not_in_combo": [
+      "phễu thu sàn (ảnh có nhưng không ghi trong danh sách 8 món)",
+      "bình nóng lạnh (giữ phương án MEP 20–30 L)",
+      "dây cấp mềm, gioăng chống hôi bồn cầu, ke/khung đỡ bàn đá, nở ALC – hỏi người bán có kèm không",
+      "vách kính tắm"
+    ],
+    "seller_questions": [
+      "Mã bồn cầu trong combo 5,69 tr (1330 650×360 hay 2526 740×400…)? tâm xả 300?",
+      "Mã sen cây (F-1026?) và vòi lavabo (F-3001-PRO inox hay F-3006 đồng mạ)?",
+      "Kích thước bàn đá + kiểu ke đỡ; có làm theo kích thước (500–600 mm) không?",
+      "Giá đã gồm VAT, vận chuyển Đà Nẵng, lắp đặt chưa?"
+    ]
+  },
+
+  "items": [
+    {
+      "id": "bon_cau",
+      "name": "Bồn cầu 1 khối (sứ, xả nhấn 2 chế độ)",
+      "in_photo": "Bồn cầu liền két màu trắng, nút nhấn trên nắp két, nắp đóng êm, tem FOTARI; đặt sàn, lưng sát tường",
+      "model_ref": "FOTARI 1330 (650 × 360 × 740, tâm xả 300, giá lẻ 4.500.000đ) – mẫu gọn nhất có trong combo cùng tầm giá; dự phòng 2526 (740 × 400 × 660, tâm xả 300)",
+      "dims_mm": {"L_depth": 650, "W": 360, "H": 740},
+      "layout_envelope_mm": {"L_depth_max": 740, "W_max": 410, "note": "bao các mẫu 1 khối FOTARI phổ thông (1111 690×390, 2526 740×400, 2527 720×410, 1662 690×370, 1368 730×380, 1330 650×360, 1327 735×380, 1666 710×380); 1668 rộng 440, 6879 rộng 470 – không dùng"},
+      "rough_in": {
+        "tam_xa_mm": 300,
+        "tam_xa_note": "TẤT CẢ bồn cầu 1 khối trong catalogue FOTARI 2026 đều tâm xả 300 – đo từ mặt tường HOÀN THIỆN (sau ốp gạch) tới tâm lỗ xả; không có mẫu 250/350/400",
+        "outlet": "xả đứng xuống sàn, ống uPVC Ø110 + gioăng chống hôi (FOTARI 'Chống hôi' 100.000đ)",
+        "supply": "1 đầu cấp lạnh G1/2 ở chân két; Van T-01 + dây cấp mềm 40–50 cm",
+        "supply_valve_pos": "giả định: Van T cao 150–250 (MEP đề xuất +0,20), lệch tâm bồn cầu 150–300 về phía đầu cấp của két; van phải nằm ngoài thân sứ (nửa bề rộng 180–205) để vặn được",
+        "seat_height_mm": "≈ 400–420 (giả định; TOTO MS885 mép bệ 395)"
+      },
+      "status": "nguon (kích thước, tâm xả) + gia_dinh (vị trí van, chiều cao bệ, mã cụ thể trong combo)",
+      "sources": [
+        "https://fotarivn.com/upload/upload/file/1790838058_Catalogue-Fotari-2026-T10.pdf (tr. 21–23)",
+        "https://trustcare.asia/bon-cau-khoi-fotari-1330/ (1330: 650×365×740, tâm xả 300)",
+        "https://noithatvinahouse.vn/san-pham/ban-cau-1-khoi-fotari-6789/ (6789: 660×360×730, tâm xả 300)",
+        "TOTO MS885D (tham chiếu vị trí cấp nước): https://vn.toto.com/wp-content/uploads/2024/tldk/TSKT_Ban_cau_mot_khoi_MS885D_Rv09.pdf – cấp G1/2 cách tâm 200 về bên TRÁI (nhìn từ trước), cao 150; tâm xả 305; ống Ø110"
+      ]
+    },
+    {
+      "id": "sen_cay",
+      "name": "Sen cây nóng lạnh inox 304 (bát sen tròn + tay sen + thanh trượt + củ sen gắn tường)",
+      "in_photo": "Sen cây inox, bát sen tròn trên cần cong, tay sen tròn trên thanh trượt, củ sen tay gạt gắn tường ở khoảng 1 m",
+      "model_ref": "FOTARI F-1026 (INOX, 2.800.000đ, có vòi xả bồn quay xuống; dùng trong Combo nóng lạnh 03) – hãng không ghi kích thước; lấy bản vẽ FOTARI A-SC11 (cùng kiểu cần cong + bát tròn) làm kích thước",
+      "dims_mm": {"thanh_dung_dieu_chinh": "830–1250 (tâm củ sen → cần trên)", "can_vuon_ra": 350, "bat_sen_D": 220, "cu_sen_nho_ra_khoi_tuong": 155, "cu_sen_rong": "≈ 250"},
+      "rough_in": {
+        "khoang_cach_2_dau_nong_lanh_mm": "150 ± 20 (chân sen lệch tâm), nóng TRÁI – lạnh PHẢI",
+        "cao_tam_cu_sen_mm": "1100 (MEP đề xuất +1,10; TOTO 1100–1200)",
+        "cao_bat_sen_mm": "≈ 1900–2250 (tùy chỉnh thanh); đỉnh cần ≤ 2350",
+        "tran_toi_thieu_mm": "≥ 2400 – WC T2 ≈ 2570, WC T3 2600 → lọt",
+        "ren": "G1/2",
+        "be_mat_tuong_can_trong": "rộng ≥ 300, từ 950 tới 2350 AFF; không có bình nóng lạnh/ máng khăn trong vùng này"
+      },
+      "status": "nguon_tuong_duong (A-SC11, TOTO) + gia_dinh (mã F-1026)",
+      "sources": [
+        "Catalogue FOTARI 2026 tr. 12 (A-SC11: 830–1250, 350, Ø220, 155), tr. 29 (F-1026, F-1181 SUS304)",
+        "TOTO TBW01001 – cao lắp củ sen (1100–1200), thanh 845, cần 298±100, bát Ø220: https://vn.toto.com/wp-content/uploads/2024/02/HDLD_0G4091Y-B_Sen_cay_Rev02.pdf",
+        "TOTO van sen nóng lạnh TBV01401 – tâm 2 chân sen 150±20: https://vn.toto.com/wp-content/uploads/2024/02/HDLD_Van_sen_tam_nong_lanh_0G4011Y-E_TBV01401_TBV01402_Rev04.pdf"
+      ]
+    },
+    {
+      "id": "voi_lavabo",
+      "name": "Vòi lavabo nóng lạnh inox 304 (1 lỗ, tay gạt)",
+      "in_photo": "Vòi thân thấp tay gạt màu inox, đứng trên gờ sau của chậu",
+      "model_ref": "FOTARI F-3001-PRO (INOX, 900.000đ, có trong combo nóng lạnh 02/03); combo đẹp 09 ghi F-3006 (đồng mạ crôm, 1.000.000đ – KHÔNG phải inox 304)",
+      "dims_mm": {"H": "≈ 160–200 (giả định; mẫu cùng dáng F-3096-1 cao 200)", "tam_voi_vuon": "≈ 100–120 (giả định)"},
+      "rough_in": {
+        "lap_tren": "lỗ vòi Ø35 trên gờ chậu (H871 có lỗ vòi) hoặc lỗ trên bàn đá BĐ-019T",
+        "cap": "2 dây cấp mềm 40–60 cm (DCINOXP40–60) → 2 van góc nóng/lạnh",
+        "cao_van_goc_mm": "550 (MEP +0,55) – nằm dưới đáy bàn đá (≈ 630), lộ ra ở gầm hở"
+      },
+      "status": "nguon (mã/giá) + gia_dinh (kích thước)",
+      "sources": ["Catalogue FOTARI 2026 tr. 30", "https://fotarivn.com/combo-nong-lanh-03-thiet-bi-phong-tam-fotari"]
+    },
+    {
+      "id": "lavabo",
+      "name": "Lavabo sứ đặt bàn (chậu nổi chữ nhật)",
+      "in_photo": "Chậu sứ trắng chữ nhật thành mỏng đặt nổi trên bàn đá",
+      "model_ref": "FOTARI H871 – 490 × 370 × 140, có lỗ vòi, 1.000.000đ",
+      "dims_mm": {"L": 490, "W": 370, "H": 140},
+      "alternatives_small_wc": [
+        {"code": "H872", "dims": "Ø410 × 155 (tròn, có lỗ vòi)", "price_vnd": 1000000},
+        {"code": "H893", "dims": "390 × 390 × 160 (tròn)", "price_vnd": 2200000}
+      ],
+      "rough_in": {
+        "xa": "lỗ xả Ø32 xuyên bàn đá; bộ xả nhấn + xi phông",
+        "cao_mieng_chau_mm": "≈ 920 (= mặt bàn 780 + 140); khuyến nghị 860–915",
+        "khoang_trong_truoc_mm": "≥ 533 (IPC), nên 600–700"
+      },
+      "status": "nguon (H871) + gia_dinh (mã trong combo, cao lắp)",
+      "sources": ["Catalogue FOTARI 2026 tr. 25"]
+    },
+    {
+      "id": "ban_da",
+      "name": "Bàn đá treo tường đặt lavabo + xi phông",
+      "in_photo": "Tấm đá trắng vân mây có diềm hộp phía trước, treo tường không chân, chậu đặt trên; gầm hở",
+      "model_ref": "FOTARI BĐ-019T (đá trắng chống trầy chống thấm) 700 × 440 × 150 hoặc 700 × 490 × 150, 1.600.000đ; hãng 'nhận làm theo yêu cầu' (kích thước riêng)",
+      "dims_mm": {"L": 700, "D": 440, "H_dien": 150, "D_alt": 490},
+      "mount": {
+        "mat_ban_AFF_mm": "780 (giả định → miệng chậu H871 ≈ 920)",
+        "day_dien_AFF_mm": "≈ 630",
+        "do": "giả định: 2 ke L thép ẩn hoặc khung sắt hộp 20×40 sơn tĩnh điện bắt bu lông nở; tải tĩnh ≈ 30–40 kg + người tì 100 kg",
+        "tuong_ALC_T3": "D, E, G (T3) tường ALC 100: dùng nở chuyên dụng ALC/ bu lông xuyên có bản đệm, hoặc khung đỡ chân xuống sàn – KHÔNG bắt nở nhựa thường",
+        "chieu_dai_tuong_can_mm": "700 (mẫu chuẩn) – nếu chỗ không đủ đặt làm 500–600 × 400–440"
+      },
+      "xi_phong": {
+        "fotari": "XLB-55 'xả lavabo đa năng' (ống ruột gà, thoát sàn hoặc tường), 170.000đ; hoặc X-04FA xi phông chữ P mạ crôm 400.000đ",
+        "mep_flag": "MEP (dx-thoat-80…85) yêu cầu xi phông chữ P có CỔ PHỤ Ø21/Ø27 nhận nước ngưng điều hòa ở +0,45 → XLB-55 không có cổ phụ: thay xi phông P có nhánh, hoặc thêm tê nhận nước ngưng trước bẫy"
+      },
+      "status": "nguon (kích thước BĐ-019T) + gia_dinh (cao lắp, ke)",
+      "sources": ["Catalogue FOTARI 2026 tr. 45 (BĐ-019T/019Đ), tr. 35 (XLB-55, X-04FA)"]
+    },
+    {
+      "id": "guong",
+      "name": "Gương tròn treo dây da",
+      "in_photo": "Gương tròn viền đen treo bằng 1 quai da đen lên 1 móc phía trên",
+      "model_ref": "FOTARI GS-12 – 60 × 60 cm (Ø600), dây da đen, 880.000đ",
+      "dims_mm": {"D": 600, "day_ngang": "≈ 30–40"},
+      "mount": {
+        "tam_guong_AFF_mm": "≈ 1550 (giả định)",
+        "mep_duoi_AFF_mm": "≈ 1250 (≥ 150 trên đỉnh vòi ≈ 1100)",
+        "mep_tren_AFF_mm": "≈ 1850",
+        "moc_treo_AFF_mm": "≈ 2000–2100 (quai dài chỉnh được)",
+        "vi_tri": "tâm gương trùng tâm chậu"
+      },
+      "status": "nguon (Ø600) + gia_dinh (cao lắp)",
+      "sources": ["Catalogue FOTARI 2026 tr. 47"]
+    },
+    {
+      "id": "mang_khan",
+      "name": "Máng treo khăn 2 tầng inox (kèm móc)",
+      "in_photo": "Giá khăn inox 2 tầng, dãy móc phía dưới",
+      "model_ref": "FOTARI MK22 – 600 × 200 (dài × sâu), 600.000đ (có trong combo đẹp 09)",
+      "dims_mm": {"L": 600, "D": 200, "H": "≈ 150–200 (giả định)"},
+      "mount": {
+        "mep_tren_AFF_mm": "1700–1800 (giả định)",
+        "vi_tri": "ngoài vùng xối của sen, gần lối ra khu tắm; thường trên bồn cầu; nhô 200 ở độ cao đầu người → không đặt trên lối đi hẹp hoặc trong cung quét cửa"
+      },
+      "status": "nguon (600×200) + gia_dinh",
+      "sources": ["Catalogue FOTARI 2026 tr. 55"]
+    },
+    {
+      "id": "voi_xit",
+      "name": "Vòi xịt vệ sinh + van T",
+      "in_photo": "Vòi xịt nhựa trắng, dây trắng, gác trên móc tường cạnh bồn cầu; van T chia nước",
+      "model_ref": "FOTARI VX-20 (nhựa ABS trắng, 180.000đ) + Van T-01 (165.000đ)",
+      "dims_mm": {"day": "≈ 1200 (giả định)"},
+      "mount": {
+        "van_T_AFF_mm": "150–250 (MEP +0,20), chung điểm cấp bồn cầu",
+        "moc_voi_xit_AFF_mm": "≈ 600–800 (giả định), bên tay phải người ngồi, trong tầm với ≤ 500 từ mép trước bồn cầu"
+      },
+      "status": "nguon (mã) + gia_dinh (cao lắp, dây)",
+      "sources": ["Catalogue FOTARI 2026 tr. 35, 37"]
+    },
+    {
+      "id": "pheu_thu",
+      "name": "Phễu thu sàn inox (KHÔNG có trong danh sách combo)",
+      "in_photo": "Phễu vuông mặt khe, cạnh bồn cầu",
+      "options": [
+        {"code": "CH 9", "dims": "120×120 (155.000đ) hoặc 150×150 (200.000đ)", "pipe": "Ø42/Ø60/Ø90", "note": "lõi chống mùi đồng – khớp MEP 'phễu Ø60 lõi chống mùi, bẫy ≥ 50'"},
+        {"code": "CH 5", "dims": "120×120 / 150×150", "pipe": "Ø60/Ø90", "note": "giống ảnh (khe song song)"},
+        {"code": "CH 8 thoát dài", "dims": "80×600 lỗ lệch (880.000đ)", "pipe": "Ø42/Ø60", "note": "KHỚP module gạch 600 – sàn tắm dốc 1 phương, không cắt chéo gạch"}
+      ],
+      "status": "nguon",
+      "sources": ["Catalogue FOTARI 2026 tr. 52–53"]
+    }
+  ],
+
+  "tile": {
+    "code": "60415 (KIS / Chang Yih – KS60415-Y)",
+    "in_photo": "Gạch vuông nền xám rất nhạt, hạt terrazzo xám/ghi nhỏ, mặt mờ",
+    "brand": "KIS (Chang Yih) – thương hiệu gốc Đài Loan, hàng sản xuất tại Việt Nam (theo các trang bán; chưa có catalogue hãng)",
+    "size_mm": "600 × 600 (xác nhận ở mọi trang bán; vẫn chờ chủ nhà xác nhận)",
+    "thickness_mm": "chưa công bố – giả định 9–10 (porcelain 60×60 phổ thông)",
+    "body": "porcelain/ granite (đá đồng chất) – độ hút nước < 0,5 % (noithathungloc)",
+    "surface": "Mờ (matt), 'men matt', 'nhám nhẹ' – KHÔNG phải bóng kiếng",
+    "slip_class": "KHÔNG công bố (không có R9/R10, DIN 51097, PTV) – chỉ có lời quảng cáo 'chống trơn trượt tốt'",
+    "pack": "4 viên/hộp = 1,44 m²/hộp",
+    "price": "≈ 310.000đ/m² (choda.vn); 325.000đ (baolocceramic, chưa rõ đơn vị); nơi khác 'liên hệ'",
+    "suitability_wet_wc": "ĐƯỢC cho sàn WC (mờ, xương porcelain hút nước < 0,5 %, một số trang ghi dùng cho nhà vệ sinh/ nhà tắm). Lưu ý: không có số chống trơn → xin phiếu thử; khuyến nghị khu tắm đạt R10 hoặc DIN 51097 lớp B (≥ 18°) / PTV ướt ≥ 36 – nếu không có, thử đổ nước + xà phòng tại cửa hàng; có thể dùng chính 60415 cắt 4 (300×300) cho khu tắm để có nhiều mạch hơn và theo được độ dốc.",
+    "laying_flags": [
+      "Viên 600 rất lớn so với WC 2,75–3,53 m² (≈ 8–10 viên nguyên/phòng): sàn dốc 1–2 % về phễu điểm buộc phải cắt 'phong bì' (4 đường chéo) → tốn gạch, mạch xấu.",
+      "Phương án gọn: khu tắm dùng phễu dài CH 8 80×600 sát tường (dốc 1 phương) hoặc cắt 60415 thành 300×300 trong khu tắm; phần còn lại lát viên 600 nguyên.",
+      "Chia lưới từ ngưỡng cửa + tim phễu, để viên cắt ≥ ½ viên dồn vào chân tường khuất (sau bồn cầu, dưới bàn đá).",
+      "Keo dán gạch C2 cho 60×60, ron 2–3 mm; ron epoxy khu tắm (giả định).",
+      "Thay ghi chú phòng 'gạch 300×300 chống trơn' bằng '60415 600×600 mờ' trong bản vẽ/ dữ liệu mới (không sửa scene/MEP)."
+    ],
+    "quantity": {
+      "floor_m2": {"A": 2.75, "B": 2.99, "D": 3.14, "E": 3.53, "G": 3.21, "total": 15.62},
+      "waste": "15–20 % (phòng nhỏ + cắt dốc)",
+      "boxes_recommended": 14,
+      "m2_ordered": 20.16,
+      "cost_vnd_approx": "≈ 6,2–6,6 tr (14 hộp × 1,44 m² × 310–325 nghìn) – chưa gồm keo, ron, công"
+    },
+    "sources": [
+      "https://choda.vn/p/gach-lat-nen-terrazzo-60x60-da-mo-13310-kis/ (KIS 60415, porcelain, mờ, 4 viên = 1,44 m², 310.000đ/m²)",
+      "https://gachantienphat.vn/products/gach-terrazzo-60x60-60415-be-mat-mo-nha-may-kis-changyih-hang-viet-nam (Changyih/KIS, porcelain, mờ, hàng VN)",
+      "https://tphvn.com/gach-terrazzo-60x60-ks60415-y/ (KS60415-Y, xương granite, mờ, dùng cả nhà vệ sinh)",
+      "https://www.baolocceramic.com/products/gach-nen-terrazzo-60x60-da-dong-chat-men-matt-dai-loan-blki-ks-60415 (men matt, nhám nhẹ, 325.000đ)",
+      "https://noithathungloc.com/san-pham/gach-terrazzo-60415/ (hút nước < 0,5 %, 4 viên/thùng = 1,44 m²)",
+      "https://gachmenhoaphat.com/san-pham/gach-op-lat-terrazzo-60x60-kis-ks60415-y/ (mờ – nhám)"
+    ]
+  },
+
+  "standards": {
+    "note": "Nhà riêng lẻ: không có quy chuẩn VN bắt buộc về khoảng hở thiết bị WC; TCVN 4513:1988 không có bản mở để trích chiều cao lắp. Dùng IPC (Mỹ) làm mức tối thiểu + hướng dẫn hãng (TOTO VN) + đề xuất MEP T2–T3.",
+    "clearances": [
+      {"rule": "Tâm bồn cầu / lavabo → tường bên, vách, tủ hoặc vật cản", "min_mm": 381, "recommended_mm": "400–450", "source": "IPC 2018 §405.3.1 (ICC: https://www.iccsafe.org/wp-content/uploads/2018SC-PMG_P405.3.1.pdf)", "status": "nguon"},
+      {"rule": "Tâm–tâm 2 thiết bị cạnh nhau không có vách", "min_mm": 762, "source": "IPC 2018 §405.3.1", "status": "nguon"},
+      {"rule": "Khoảng trống trước bồn cầu / lavabo tới tường, thiết bị hoặc cửa", "min_mm": 533, "recommended_mm": "600 (thực hành VN), 760 (NKBA – thoải mái)", "source": "IPC 2018 §405.3.1; NKBA qua https://dimensions.com/element/toilet-clearances", "status": "nguon"},
+      {"rule": "Khu tắm đứng: cạnh nhỏ nhất (thông thủy) và diện tích", "min_mm": "762 và ≥ 0,58 m² (900 in²)", "recommended_mm": "800 × 800; 900 × 900 thoải mái", "source": "IPC §417.4 / IRC P2708.1 (qua https://www.jaspector.com/codes/irc-2021/ch27-plumbing-fixtures/minimum-shower-size-code/)", "status": "nguon (trích thứ cấp)"},
+      {"rule": "Cánh cửa quét", "min_mm": "không chạm thiết bị; chừa ≥ 50 giữa đầu cánh/ tay nắm và mép thiết bị", "recommended_mm": "nếu chạm: đổi chiều mở ra ngoài, cửa trượt hoặc cửa xếp", "source": "thực hành (IPC tính 533 trước thiết bị tới cả cửa)", "status": "gia_dinh"},
+      {"rule": "Bồn cầu: thân sứ không chồng lên vùng tắm ướt; vòi xịt trong tầm tay", "status": "gia_dinh"}
+    ],
+    "heights_AFF_mm": {
+      "van_T_bon_cau": "150–250 (MEP 200; TOTO 150)",
+      "mat_ngoi_bon_cau": "≈ 400–420",
+      "moc_voi_xit": "600–800",
+      "tam_cu_sen": "1100 (MEP; TOTO 1100–1200)",
+      "bat_sen": "1900–2250",
+      "mat_ban_da": "780",
+      "mieng_chau_dat_ban": "860–915 (34–36 in), H871 ra ≈ 920",
+      "van_goc_lavabo": "550 (MEP)",
+      "xi_phong_lavabo": "450 (MEP)",
+      "tam_guong": "1500–1600",
+      "mep_tren_mang_khan": "1700–1800",
+      "binh_nong_lanh_day": "1800 (MEP) – không đặt trên cần sen",
+      "do_doc_san": "1 % toàn WC, 1–2 % khu tắm về phễu (MEP)"
+    },
+    "sources_extra": [
+      "Chiều cao miệng chậu đặt bàn 34–36 in: https://www.hometips.com/?p=16789 ; https://www.hunker.com/13412611/what-is-the-height-of-countertops-in-bathrooms",
+      "Đề xuất MEP T2–T3: 3d/work/web3d/mep/new_cap.json (bon_cau +0,20, sen_tam +1,10, lavabo +0,55, bình NL +1,80), new_thoat.json (xi phông +0,45, phễu Ø60 bẫy ≥ 50)"
+    ]
+  },
+
+  "coordination_flags": [
+    {
+      "id": "F1_tam_xa",
+      "severity": "cao",
+      "text": "Bồn cầu FOTARI chỉ có tâm xả 300. Lõi khoan Ø110 trong new_thoat.json cách mặt tường sau: A 300 (0,45 vs tường x 0,15) ✓; D 305 ✓; E 350 (6,31 vs tường x 6,66) ✗ +50; B 400 (−9,45 vs tường y −9,85) ✗ +100; G 425 (−9,45 vs tường y −9,875) ✗ +125.",
+      "options": "dời lõi khoan về 300 + dày lớp ốp (nếu dầm cho phép – E sát dầm D7/−8,15, G qua đáy sê nô, B cạnh phễu WC3 cũ); hoặc xây hộp ốp sau bồn cầu dày 50/100/125 (chứa luôn ống cấp); hoặc bộ chuyển tâm xả lệch – hỏi người bán. Cần kiểm tra lại: polygon phòng là mặt tường thô hay hoàn thiện."
+    },
+    {
+      "id": "F2_khu_tam_nho",
+      "severity": "trung bình",
+      "text": "Khu tắm trong mô hình: D 780 × 670 (0,52 m²), G 744 × 620 (0,46 m²) < tối thiểu IPC 762 / 0,58 m²; A 792 × 1060, B 850 × 850, E 1400 × 850 đạt.",
+      "options": "báo chủ nhà; không tự thiết kế lại – chỉ ghi chú trên mặt bằng"
+    },
+    {
+      "id": "F3_ban_da_700",
+      "severity": "trung bình",
+      "text": "Bàn đá chuẩn 700 dài; chỗ lavabo hiện tại theo mô hình: A 450, E 500, B 680, D 750, G 700 dọc tường → A, E (có thể B) cần bàn đá đặt làm 500–600 + chậu nhỏ (H872 Ø410 / H893 Ø390) hoặc chấp nhận chậu H871 490 trên bàn ≥ 550.",
+      "options": "kiểm tra cung cửa + khoảng 381 tâm chậu → tường bên khi vẽ mặt bằng"
+    },
+    {
+      "id": "F4_xi_phong_nuoc_ngung",
+      "severity": "trung bình",
+      "text": "XLB-55 của combo không có cổ phụ nhận nước ngưng mà MEP cần (A, B, D, E; G nước ngưng vào chậu bếp).",
+      "options": "xi phông P có nhánh Ø21/Ø27 hoặc tê trước bẫy; liệt kê vào danh mục thay đổi MEP"
+    },
+    {
+      "id": "F5_tuong_ALC",
+      "severity": "trung bình",
+      "text": "WC T3 (D, E, G) vách ALC 100: sen cây, bàn đá, gương, máng khăn, van cần nở ALC/ bu lông xuyên; bàn đá treo nên có khung đỡ.",
+      "options": "ghi chú trên bản vẽ chi tiết lắp"
+    },
+    {
+      "id": "F6_phia_cap_nuoc_bon_cau",
+      "severity": "thấp",
+      "text": "Điểm cấp bồn cầu MEP nằm bên trái (nhìn từ trước) ở A, D; bên phải ở B, E, G (lệch tâm 280–360, cao +0,20). Phía đầu cấp két FOTARI chưa công bố (TOTO: trái).",
+      "options": "hỏi người bán; dây mềm 50–60 cm vòng sau bồn nếu khác phía. Vòi xịt nên ở tay phải người ngồi (= bên trái khi nhìn vào bồn cầu) → A, D thuận; B, E, G phải đi dây vòi xịt qua trước hoặc dời van"
+    },
+    {
+      "id": "F7_gach_600_doc",
+      "severity": "trung bình",
+      "text": "Gạch 60415 600×600 trên sàn dốc về phễu điểm Ø60 (MEP) → cắt chéo nhiều; ghi chú cũ 300×300 phải đổi.",
+      "options": "phễu dài CH 8 80×600 hoặc cắt 300×300 trong khu tắm"
+    },
+    {
+      "id": "F8_xuat_xu_bao_hanh",
+      "severity": "thông tin",
+      "text": "'Công nghệ Thái Lan' không có căn cứ (hợp quy ghi nhà máy Chaozhou, Trung Quốc); '20 năm' chỉ cho men sứ, phụ kiện 12 tháng; giá catalogue chưa VAT.",
+      "options": "báo chủ nhà khi gửi mặt bằng"
+    }
+  ],
+
+  "assumptions": [
+    "Mã cụ thể trong combo 5,69 tr chưa biết → bồn cầu lấy 1330 (650×360×740), kiểm thêm bao 740×410; sen cây lấy kích thước A-SC11; vòi lavabo F-3001-PRO; lavabo H871; bàn đá BĐ-019T 700×440×150; gương GS-12 Ø600; máng MK22 600×200; vòi xịt VX-20 + Van T-01.",
+    "Cao lắp: Van T +0,20, củ sen +1,10, mặt bàn đá +0,78, gương tâm +1,55, máng khăn mép trên +1,75, móc vòi xịt +0,70 (theo MEP + thực hành; hãng FOTARI không công bố).",
+    "Gạch 60415 = KIS/Chang Yih KS60415-Y, 600×600, dày 9–10 (giả định), mờ, 4 viên/1,44 m²; chưa có số chống trơn.",
+    "Tâm xả 300 đo từ mặt tường hoàn thiện; lớp ốp tường WC ≈ 20 mm (keo + gạch) – giả định."
+  ]
+}

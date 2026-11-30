@@ -1,0 +1,1592 @@
+{
+ "system": "thoat",
+ "source": "HO SO THI CONG 20.5.2023.pdf",
+ "calibration": {
+  "64": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.03207723,
+     0.0,
+     -8.04591963
+    ],
+    [
+     0.0,
+     -0.03208831,
+     7.77627969
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0011,
+   "refs": [
+    "grid 1*/A",
+    "grid 1*/B",
+    "grid 1*/C",
+    "grid 2/A",
+    "grid 2/B",
+    "grid 2/C",
+    "grid 3/A",
+    "grid 3/B",
+    "grid 3/C",
+    "grid 4/A",
+    "grid 4/B",
+    "grid 4/C",
+    "grid 5/A",
+    "grid 5/B",
+    "grid 5/C",
+    "grid 1/A",
+    "grid 1/B",
+    "grid 1/C"
+   ],
+   "check": "grid-line fit rms 0.0011 m (max 0.0016); 16+10 dimension-chain ticks (1800/5000/4200/4000/5000, 5000/5000) land within 0.006 m of their nominal values; column 2/C outer face on grid C within 0.001 m; scale 31.176 pt/m"
+  },
+  "65": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.03207723,
+     0.0,
+     -8.04591963
+    ],
+    [
+     0.0,
+     -0.03208831,
+     7.77627969
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0011,
+   "refs": [
+    "grid 2/A",
+    "grid 2/B",
+    "grid 2/C",
+    "grid 3/A",
+    "grid 3/B",
+    "grid 3/C",
+    "grid 4/A",
+    "grid 4/B",
+    "grid 4/C",
+    "grid 5/A",
+    "grid 5/B",
+    "grid 5/C",
+    "grid 1*/A",
+    "grid 1*/B",
+    "grid 1*/C",
+    "grid 1/A",
+    "grid 1/B",
+    "grid 1/C"
+   ],
+   "check": "grid-line fit rms 0.0011 m (max 0.0016); 16+10 dimension-chain ticks (1800/5000/4200/4000/5000, 5000/5000) land within 0.006 m of their nominal values; column 2/C outer face on grid C within 0.001 m; scale 31.176 pt/m"
+  },
+  "66": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.03207723,
+     0.0,
+     -8.04591963
+    ],
+    [
+     0.0,
+     -0.03207596,
+     6.8424429
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0006,
+   "refs": [
+    "grid 1*/A",
+    "grid 1*/B",
+    "grid 1*/C",
+    "grid 2/A",
+    "grid 2/B",
+    "grid 2/C",
+    "grid 3/A",
+    "grid 3/B",
+    "grid 3/C",
+    "grid 4/A",
+    "grid 4/B",
+    "grid 4/C",
+    "grid 5/A",
+    "grid 5/B",
+    "grid 5/C",
+    "grid 1/A",
+    "grid 1/B",
+    "grid 1/C"
+   ],
+   "check": "grid-line fit rms 0.0006 m (max 0.0010); 16+10 dimension-chain ticks (1800/5000/4200/4000/5000, 5000/5000) land within 0.006 m of their nominal values; no columns drawn on the roof plan; scale 31.176 pt/m"
+  },
+  "67": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.03207723,
+     0.0,
+     -8.04591963
+    ],
+    [
+     0.0,
+     -0.03207596,
+     7.7315884
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0006,
+   "refs": [
+    "grid 1*/A",
+    "grid 1*/B",
+    "grid 1*/C",
+    "grid 2/A",
+    "grid 2/B",
+    "grid 2/C",
+    "grid 3/A",
+    "grid 3/B",
+    "grid 3/C",
+    "grid 4/A",
+    "grid 4/B",
+    "grid 4/C",
+    "grid 5/A",
+    "grid 5/B",
+    "grid 5/C",
+    "grid 1/A",
+    "grid 1/B",
+    "grid 1/C"
+   ],
+   "check": "grid-line fit rms 0.0006 m (max 0.0010); 26+18 dimension-chain ticks (1800/5000/4200/4000/5000, 5000/5000, hầm 200/1500/1250, 200/3200/1600) land within 0.007 m of their nominal values; column 2/C outer face on grid C within 0.001 m; scale 31.176 pt/m"
+  },
+  "68": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.01602564,
+     0.0,
+     -2.74230769
+    ],
+    [
+     0.0,
+     -0.01602564,
+     -1.95833333
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0,
+   "refs": [
+    "tank outline corners (outer 1500x3200 = inner 1100 + 2x200 walls) -> p67 position x0.20/1.70, y-5.20/-8.40"
+   ],
+   "check": "local transform valid only for the \"M.B HẦM TỰ HOẠI\" plan detail (62.4 pt/m = 1100 mm lòng); sections / hố ga / đan details are dimension-only (no plan position)."
+  }
+ },
+ "legend": [
+  {
+   "symbol": "TP1  ─ · ─ · ─ (nét gạch-chấm, dấu x)",
+   "meaning_vi": "ỐNG THOÁT PHÂN D90",
+   "type": "ong_thoat_xi"
+  },
+  {
+   "symbol": "TB  - - - - (nét đứt ngắn)",
+   "meaning_vi": "ỐNG THOÁT BẨN D60",
+   "type": "ong_thoat_rua"
+  },
+  {
+   "symbol": "CB  —  —  — (nét đứt dài)",
+   "meaning_vi": "ỐNG BƠM NƯỚC LÊN BỒN (hệ cấp – không số hoá ở đây)",
+   "type": "(cap)"
+  },
+  {
+   "symbol": "C  —•—•— (nét liền có chấm)",
+   "meaning_vi": "ỐNG CẤP NƯỚC LẠNH (hệ cấp – không số hoá ở đây)",
+   "type": "(cap)"
+  },
+  {
+   "symbol": "● chấm đặc nhỏ (Ø vẽ ≈0,06 m, đầu đường dẫn) + chú thích \"TM - D60PVC\"",
+   "meaning_vi": "ỐNG THOÁT MƯA D60 PVC (ống đứng)",
+   "type": "ong_thoat_mua"
+  },
+  {
+   "symbol": "ô chữ nhật có dấu X ở góc 1*/A + bảng C1/TH/TP1/TB1/CB/TM",
+   "meaning_vi": "HỘP GEN (trục ống đứng)",
+   "type": "hop_gen"
+  },
+  {
+   "symbol": "bảng \"TH-D42PVC\" ở hộp gen",
+   "meaning_vi": "ỐNG THÔNG HƠI D42 PVC",
+   "type": "ong_thong_hoi"
+  },
+  {
+   "symbol": "nét đứt \"D140\" từ hố ga / ống ra từ hầm",
+   "meaning_vi": "ỐNG THOÁT CHÍNH RA MƯƠNG THOÁT NƯỚC",
+   "type": "ong_thoat_chinh"
+  },
+  {
+   "symbol": "ô vuông lưới / ô vuông có chấm trong WC",
+   "meaning_vi": "PHỄU THU SÀN (ký hiệu kiến trúc, không có trong bảng ghi chú)",
+   "type": "phieu_thu_san"
+  },
+  {
+   "symbol": "⊠ ô vuông có X + vòng tròn trên sân thượng/ban công",
+   "meaning_vi": "CẦU CHẮN RÁC / PHỄU THU NƯỚC MƯA",
+   "type": "cau_thu_mai"
+  },
+  {
+   "symbol": "hình chữ nhật nét đứt đậm 3 ngăn",
+   "meaning_vi": "HẦM TỰ HOẠI",
+   "type": "ham_tu_hoai"
+  },
+  {
+   "symbol": "hình vuông nét đứt đậm kép 900×900",
+   "meaning_vi": "HỐ GA",
+   "type": "ho_ga"
+  },
+  {
+   "symbol": "2 nét đứt dài + chữ \"MƯƠNG THOÁT NƯỚC\"",
+   "meaning_vi": "MƯƠNG THOÁT NƯỚC (nơi xả)",
+   "type": "muong_thoat_nuoc"
+  },
+  {
+   "symbol": "đầu mũi tên cuối ống tại mương",
+   "meaning_vi": "ĐIỂM XẢ",
+   "type": "diem_xa"
+  }
+ ],
+ "items": [
+  {
+   "id": "thoat-1",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T1",
+   "pts": [
+    [
+     0.386,
+     -0.621,
+     0.0
+    ],
+    [
+     0.386,
+     -0.621,
+     -0.35
+    ],
+    [
+     2.716,
+     -0.952,
+     -0.35
+    ],
+    [
+     2.716,
+     -6.789,
+     -0.35
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "D60",
+   "page": 64,
+   "uncertain": false,
+   "note": "Bồn tắm WC2 → ống đứng nét đứt dọc x≈2,73 → vào hố ga. Đầu xả bồn tắm ở cao độ sàn ±0,000, chạy ngang dưới sàn T1 z −0,35 (bỏ qua độ dốc)."
+  },
+  {
+   "id": "thoat-2",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T1",
+   "pts": [
+    [
+     0.272,
+     -1.071,
+     0.0
+    ],
+    [
+     0.272,
+     -1.071,
+     -0.35
+    ],
+    [
+     2.716,
+     -1.456,
+     -0.35
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "D60",
+   "page": 64,
+   "uncertain": false,
+   "note": "Phễu thu (ô vuông có chấm) sát tường WC2 → nhập vào ống D60 thoát bồn tắm tại x≈2,73. Sàn ±0,000 → z −0,35."
+  },
+  {
+   "id": "thoat-3",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T1",
+   "pts": [
+    [
+     0.517,
+     -2.348,
+     0.45
+    ],
+    [
+     0.517,
+     -2.348,
+     -0.35
+    ],
+    [
+     2.716,
+     -2.633,
+     -0.35
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "D60",
+   "page": 64,
+   "uncertain": false,
+   "note": "Lavabo WC2 → nhập vào ống D60 tại x≈2,73. Đầu xả xi phông lavabo giả định +0,45, chạy ngang z −0,35."
+  },
+  {
+   "id": "thoat-4",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T1",
+   "pts": [
+    [
+     0.58,
+     -4.029,
+     0.0
+    ],
+    [
+     0.58,
+     -4.029,
+     -0.35
+    ],
+    [
+     0.58,
+     -4.125,
+     -0.35
+    ],
+    [
+     2.328,
+     -4.125,
+     -0.35
+    ],
+    [
+     2.485,
+     -4.305,
+     -0.35
+    ],
+    [
+     2.485,
+     -6.782,
+     -0.35
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "SẤY GIẶT D60",
+   "page": 64,
+   "uncertain": false,
+   "note": "Thoát sàn chỗ máy SẤY → chạy dọc trục B (y≈−4,0) → xuống hố ga. Đầu xả ở sàn, chạy ngang z −0,35."
+  },
+  {
+   "id": "thoat-5",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T1",
+   "pts": [
+    [
+     1.215,
+     -4.029,
+     0.0
+    ],
+    [
+     1.215,
+     -4.029,
+     -0.35
+    ],
+    [
+     1.215,
+     -4.125,
+     -0.35
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "SẤY GIẶT D60",
+   "page": 64,
+   "uncertain": false,
+   "note": "Nhánh ngắn từ máy GIẶT nối vào ống D60 máy sấy. Đầu xả ở sàn, z −0,35."
+  },
+  {
+   "id": "thoat-6",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T1",
+   "pts": [
+    [
+     3.165,
+     -4.283,
+     0.45
+    ],
+    [
+     3.165,
+     -4.283,
+     -0.35
+    ],
+    [
+     3.162,
+     -6.85,
+     -0.35
+    ],
+    [
+     2.758,
+     -6.85,
+     -0.35
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "D60",
+   "page": 64,
+   "uncertain": false,
+   "note": "Chậu rửa bếp (lỗ xả hộc phải) → xuống phía trục A → rẽ vào hố ga từ phía đông. Xi phông giả định +0,45, chạy ngang z −0,35."
+  },
+  {
+   "id": "thoat-7",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T1",
+   "pts": [
+    [
+     2.307,
+     -9.45,
+     0.45
+    ],
+    [
+     2.307,
+     -9.45,
+     -0.35
+    ],
+    [
+     2.309,
+     -7.215,
+     -0.35
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "D60",
+   "page": 64,
+   "uncertain": false,
+   "note": "Lavabo WC1 → thẳng lên phía trục B vào đáy hố ga. Xi phông giả định +0,45, chạy ngang z −0,35."
+  },
+  {
+   "id": "thoat-8",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T1",
+   "pts": [
+    [
+     0.284,
+     -9.492,
+     0.0
+    ],
+    [
+     0.284,
+     -9.492,
+     -0.35
+    ],
+    [
+     0.285,
+     -9.227,
+     -0.35
+    ],
+    [
+     0.342,
+     -9.134,
+     -0.35
+    ],
+    [
+     0.545,
+     -9.134,
+     -0.35
+    ],
+    [
+     2.254,
+     -9.134,
+     -0.35
+    ],
+    [
+     2.309,
+     -9.064,
+     -0.35
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "D60",
+   "page": 64,
+   "uncertain": false,
+   "note": "Phễu thu (ô vuông có chấm) WC1 → qua phễu thu sàn (ô lưới) WC1 → nhập vào ống lavabo WC1 tại x≈2,25. Sàn ±0,000 → z −0,35."
+  },
+  {
+   "id": "thoat-9",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T1",
+   "pts": [
+    [
+     0.257,
+     -9.798,
+     -0.35
+    ],
+    [
+     0.82,
+     -9.648,
+     -0.35
+    ],
+    [
+     2.575,
+     -9.648,
+     -0.35
+    ],
+    [
+     2.671,
+     -9.535,
+     -0.35
+    ],
+    [
+     2.671,
+     -7.222,
+     -0.35
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "D60",
+   "page": 64,
+   "uncertain": false,
+   "note": "Chân ống đứng TB1 (thoát bẩn từ WC3 tầng 2) trong hộp gen 1*/A → chạy dọc trục A (y≈−9,55) → lên đáy hố ga. Trên bản vẽ đường bắt đầu ở (0,33; −9,81); điểm đầu dời 7 cm về vòng tròn gán cho TB1 để nối liền. z −0,35."
+  },
+  {
+   "id": "thoat-10",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T1",
+   "pts": [
+    [
+     0.612,
+     -3.201,
+     0.0
+    ],
+    [
+     0.612,
+     -3.201,
+     -0.35
+    ],
+    [
+     1.34,
+     -7.186,
+     -0.35
+    ]
+   ],
+   "d_mm": 90,
+   "count": 1,
+   "label": "D90",
+   "page": 64,
+   "uncertain": false,
+   "note": "Bồn cầu WC2 → chéo qua sân sau → vào ngăn lớn (ngăn chứa) hầm tự hoại; mũi tên kết thúc trong ngăn 1300. Đầu xả sàn, z −0,35."
+  },
+  {
+   "id": "thoat-11",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T1",
+   "pts": [
+    [
+     1.362,
+     -9.343,
+     0.0
+    ],
+    [
+     1.362,
+     -9.343,
+     -0.35
+    ],
+    [
+     1.215,
+     -7.963,
+     -0.35
+    ]
+   ],
+   "d_mm": 90,
+   "count": 1,
+   "label": "D90",
+   "page": 64,
+   "uncertain": false,
+   "note": "Bồn cầu WC1 → lên phía trục B vào ngăn lớn hầm tự hoại. Đầu xả sàn, z −0,35."
+  },
+  {
+   "id": "thoat-12",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T1",
+   "pts": [
+    [
+     0.328,
+     -9.806,
+     -0.35
+    ],
+    [
+     0.75,
+     -8.014,
+     -0.35
+    ]
+   ],
+   "d_mm": 90,
+   "count": 1,
+   "label": "D90",
+   "page": 64,
+   "uncertain": false,
+   "note": "Chân ống đứng TP1 (thoát phân từ WC3 tầng 2) trong hộp gen 1*/A → vào ngăn lớn hầm tự hoại. z −0,35."
+  },
+  {
+   "id": "thoat-13",
+   "kind": "pipe",
+   "type": "ong_thoat_chinh",
+   "fl": "T1",
+   "pts": [
+    [
+     2.283,
+     -6.744,
+     -0.35
+    ],
+    [
+     2.283,
+     -4.953,
+     -0.35
+    ],
+    [
+     2.187,
+     -4.854,
+     -0.35
+    ],
+    [
+     -1.047,
+     -4.854,
+     -0.35
+    ]
+   ],
+   "d_mm": 140,
+   "count": 1,
+   "label": "D140",
+   "page": 64,
+   "uncertain": false,
+   "note": "Ống thoát chính D140 từ hố ga lên phía trục B rồi chạy ra phía sau (−x), qua trục 1* vào MƯƠNG THOÁT NƯỚC. Không phải ra cống phía đường: bản vẽ xả ra mương phía sau nhà. z −0,35 (bỏ qua độ dốc)."
+  },
+  {
+   "id": "thoat-14",
+   "kind": "pipe",
+   "type": "ong_thoat_chinh",
+   "fl": "T1",
+   "pts": [
+    [
+     0.669,
+     -5.579,
+     -0.35
+    ],
+    [
+     -0.989,
+     -5.579,
+     -0.35
+    ]
+   ],
+   "d_mm": 90,
+   "count": 1,
+   "label": "",
+   "page": 64,
+   "uncertain": true,
+   "note": "Ống từ ngăn lắng cuối (ngăn 650 phía trục B) của hầm tự hoại ra MƯƠNG THOÁT NƯỚC phía sau. Trên p64 không ghi cỡ ống; Ø90 lấy theo p68 \"CT ỐNG TỪ BỂ RA ø90 – 1%\". z −0,35."
+  },
+  {
+   "id": "thoat-15",
+   "kind": "point",
+   "type": "phieu_thu_san",
+   "fl": "T1",
+   "pts": [
+    [
+     0.272,
+     -1.071,
+     0.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "",
+   "page": 64,
+   "uncertain": false,
+   "note": "WC2: ô vuông nhỏ có chấm sát tường – điểm đầu ống D60 → đọc là phễu thu sàn. Không có chữ trên bản vẽ."
+  },
+  {
+   "id": "thoat-16",
+   "kind": "point",
+   "type": "phieu_thu_san",
+   "fl": "T1",
+   "pts": [
+    [
+     0.65,
+     -1.405,
+     0.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "",
+   "page": 64,
+   "uncertain": true,
+   "note": "WC2: ô vuông lưới (phễu thu sàn/ga thu) của mặt bằng kiến trúc; KHÔNG có ống nào vẽ nối vào trên p64."
+  },
+  {
+   "id": "thoat-17",
+   "kind": "point",
+   "type": "phieu_thu_san",
+   "fl": "T1",
+   "pts": [
+    [
+     0.284,
+     -9.492,
+     0.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "",
+   "page": 64,
+   "uncertain": false,
+   "note": "WC1: ô vuông nhỏ có chấm sát tường – điểm đầu ống D60 → đọc là phễu thu sàn."
+  },
+  {
+   "id": "thoat-18",
+   "kind": "point",
+   "type": "phieu_thu_san",
+   "fl": "T1",
+   "pts": [
+    [
+     0.545,
+     -9.154,
+     0.0
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "",
+   "page": 64,
+   "uncertain": false,
+   "note": "WC1: ô vuông lưới (phễu thu sàn) nằm trên tuyến ống D60."
+  },
+  {
+   "id": "thoat-19",
+   "kind": "box",
+   "type": "ham_tu_hoai",
+   "fl": "MONG",
+   "pts": [
+    [
+     0.2,
+     -8.4,
+     -1.8
+    ],
+    [
+     1.7,
+     -5.2,
+     -0.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "M.B HẦM TỰ HOẠI 1500×3200",
+   "page": 67,
+   "uncertain": false,
+   "note": "Vị trí theo p67 (dim 200|1500 từ trục 1*, 200|3200|1600 từ trục B; vẽ khớp p64 ±0,005 m). Kích thước p68: ngoài 1500×3200, tường gạch thẻ 200, lòng rộng 1100; 3 ngăn từ phía trục B: 650 (ngăn lắng cuối, ống ra ø90 1%) | vách 100 | 650 | vách 100 | 1300 (ngăn chứa, ống vào ø90 2%). Cao: đan BTCT 100 + giằng 100 + 1300 + đáy BT đá 10x20 dày 200 = 1700 (mặt cắt 2-2) + BT lót đá 40x60 dày 100 rộng hơn 100 mỗi phía (1700×3400) → đáy lót −1,90. Đỉnh đan giả định −0,10 (sân sau ghi −0.100). Lưu ý: mặt cắt 1-1 ghi tổng 1500 (1100 lòng) mâu thuẫn với 2-2 (1700) – dùng 2-2; p64/p67 vẽ ngăn 700|100|700|100|1200 khác p68 (650|650|1300). Nắp: 2 đan Đ1 1600×750, 2 đan Đ2 1600×750 (có lỗ), 2 đan Đ3 240×240."
+  },
+  {
+   "id": "thoat-20",
+   "kind": "box",
+   "type": "ho_ga",
+   "fl": "MONG",
+   "pts": [
+    [
+     2.101,
+     -7.452,
+     -0.9
+    ],
+    [
+     3.001,
+     -6.551,
+     -0.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "HỐ GA KT 900X900 – SL: 01CK",
+   "page": 64,
+   "uncertain": false,
+   "note": "Hố ga duy nhất (p68: SL 01CK). Vị trí theo nét đứt đậm trên p64 (không có kích thước định vị riêng). p68: ngoài 900×900, tường gạch 100, lòng 700×700, cao 700 (kể cả đan BT 100) + đáy BT đá 10x20 dày 100 → tổng 800. Nằm TRONG nhà (cuối bệ bếp, dưới sàn ±0,000; theo scene.json thuộc phòng T1-10 \"Hành lang + sảnh trong\"), không phải ở sân sau; đỉnh đan giả định −0,10 (dưới lớp lát). Nhận ống D60 từ WC2, máy sấy/giặt, bếp, WC1 và TB1; xả D140 ra mương."
+  },
+  {
+   "id": "thoat-21",
+   "kind": "box",
+   "type": "muong_thoat_nuoc",
+   "fl": "SITE",
+   "pts": [
+    [
+     -2.102,
+     -8.403,
+     -0.95
+    ],
+    [
+     -0.806,
+     -0.997,
+     -0.35
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "MƯƠNG THOÁT NƯỚC",
+   "page": 64,
+   "uncertain": true,
+   "note": "Mương thoát nước phía sau nhà (ngoài trục 1*), vẽ bằng 2 nét đứt dài x −2,10…−0,81, y −1,00…−8,40. Bản vẽ không ghi cao độ/chiều sâu: hộp giả định đỉnh −0,35 (cao độ ống xả), sâu 0,60."
+  },
+  {
+   "id": "thoat-22",
+   "kind": "point",
+   "type": "diem_xa",
+   "fl": "SITE",
+   "pts": [
+    [
+     -1.047,
+     -4.854,
+     -0.35
+    ]
+   ],
+   "d_mm": 140,
+   "count": 1,
+   "label": "D140",
+   "page": 64,
+   "uncertain": false,
+   "note": "Điểm xả ống D140 (từ hố ga) vào mương thoát nước phía sau."
+  },
+  {
+   "id": "thoat-23",
+   "kind": "point",
+   "type": "diem_xa",
+   "fl": "SITE",
+   "pts": [
+    [
+     -0.989,
+     -5.579,
+     -0.35
+    ]
+   ],
+   "d_mm": 90,
+   "count": 1,
+   "label": "",
+   "page": 64,
+   "uncertain": true,
+   "note": "Điểm xả ống từ hầm tự hoại ra mương thoát nước phía sau."
+  },
+  {
+   "id": "thoat-24",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "pts": [
+    [
+     0.478,
+     -8.351,
+     4.05
+    ],
+    [
+     0.478,
+     -8.351,
+     3.3
+    ],
+    [
+     0.32,
+     -8.473,
+     3.3
+    ],
+    [
+     0.32,
+     -9.827,
+     3.3
+    ],
+    [
+     0.257,
+     -9.798,
+     3.3
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "D60",
+   "page": 65,
+   "uncertain": false,
+   "note": "Lavabo WC3 → dọc tường trục 1* xuống hộp gen 1*/A → ống đứng TB1. Xi phông +4,05, chạy ngang trong trần T1 z +3,30."
+  },
+  {
+   "id": "thoat-25",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T2",
+   "pts": [
+    [
+     0.609,
+     -9.147,
+     3.6
+    ],
+    [
+     0.609,
+     -9.147,
+     3.3
+    ],
+    [
+     0.609,
+     -9.744,
+     3.3
+    ],
+    [
+     0.352,
+     -9.789,
+     3.3
+    ],
+    [
+     0.328,
+     -9.806,
+     3.3
+    ]
+   ],
+   "d_mm": 90,
+   "count": 1,
+   "label": "D90",
+   "page": 65,
+   "uncertain": false,
+   "note": "Bồn cầu WC3 → hộp gen 1*/A → ống đứng TP1. Đầu xả sàn +3,60, chạy ngang trong trần T1 z +3,30."
+  },
+  {
+   "id": "thoat-26",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "pts": [
+    [
+     0.59,
+     -9.833,
+     3.6
+    ],
+    [
+     0.59,
+     -9.833,
+     3.3
+    ],
+    [
+     0.288,
+     -9.802,
+     3.3
+    ],
+    [
+     0.257,
+     -9.798,
+     3.3
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "",
+   "page": 65,
+   "uncertain": true,
+   "note": "Phễu thu (ô vuông có chấm) WC3 → hộp gen → ống đứng TB1. Không ghi cỡ ống, nét đứt = TB → giả định D60. z +3,60 → +3,30."
+  },
+  {
+   "id": "thoat-27",
+   "kind": "point",
+   "type": "phieu_thu_san",
+   "fl": "T2",
+   "pts": [
+    [
+     0.59,
+     -9.833,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "",
+   "page": 65,
+   "uncertain": false,
+   "note": "WC3: ô vuông nhỏ có chấm cạnh bồn cầu – điểm đầu ống nối vào hộp gen → đọc là phễu thu sàn."
+  },
+  {
+   "id": "thoat-28",
+   "kind": "point",
+   "type": "phieu_thu_san",
+   "fl": "T2",
+   "pts": [
+    [
+     1.395,
+     -9.454,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "",
+   "page": 65,
+   "uncertain": true,
+   "note": "WC3: ô vuông lưới (phễu thu sàn) của mặt bằng kiến trúc; KHÔNG có ống vẽ nối vào trên p65."
+  },
+  {
+   "id": "thoat-29",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "T2",
+   "pts": [
+    [
+     7.823,
+     -0.365,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "",
+   "page": 65,
+   "uncertain": false,
+   "note": "Ký hiệu ô vuông có X và vòng tròn (cầu chắn rác/phễu thu nước mưa) – ban công trục 2–3 gần góc 2/C. Không có chữ, không vẽ ống nối; mũi tên dốc trên sân thượng hướng về các điểm này / ống TM trục 4. z = sàn sân thượng +3,60."
+  },
+  {
+   "id": "thoat-30",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "T2",
+   "pts": [
+    [
+     14.728,
+     -4.342,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "",
+   "page": 65,
+   "uncertain": false,
+   "note": "Ký hiệu ô vuông có X và vòng tròn (cầu chắn rác/phễu thu nước mưa) – dải ban công/sân thượng phía bắc trục B, cạnh trục 4. Không có chữ, không vẽ ống nối; mũi tên dốc trên sân thượng hướng về các điểm này / ống TM trục 4. z = sàn sân thượng +3,60."
+  },
+  {
+   "id": "thoat-31",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "T2",
+   "pts": [
+    [
+     14.728,
+     -5.297,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "",
+   "page": 65,
+   "uncertain": false,
+   "note": "Ký hiệu ô vuông có X và vòng tròn (cầu chắn rác/phễu thu nước mưa) – sân thượng sát cột 4/B (phía tây trục 4). Không có chữ, không vẽ ống nối; mũi tên dốc trên sân thượng hướng về các điểm này / ống TM trục 4. z = sàn sân thượng +3,60."
+  },
+  {
+   "id": "thoat-32",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "T2",
+   "pts": [
+    [
+     15.693,
+     -5.299,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "",
+   "page": 65,
+   "uncertain": false,
+   "note": "Ký hiệu ô vuông có X và vòng tròn (cầu chắn rác/phễu thu nước mưa) – sân thượng sát cột 4/B (phía đông trục 4). Không có chữ, không vẽ ống nối; mũi tên dốc trên sân thượng hướng về các điểm này / ống TM trục 4. z = sàn sân thượng +3,60."
+  },
+  {
+   "id": "thoat-33",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "T2",
+   "pts": [
+    [
+     14.728,
+     -9.627,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "",
+   "page": 65,
+   "uncertain": false,
+   "note": "Ký hiệu ô vuông có X và vòng tròn (cầu chắn rác/phễu thu nước mưa) – sân thượng gần góc 4/A. Không có chữ, không vẽ ống nối; mũi tên dốc trên sân thượng hướng về các điểm này / ống TM trục 4. z = sàn sân thượng +3,60."
+  },
+  {
+   "id": "thoat-34",
+   "kind": "riser",
+   "type": "ong_thoat_mua",
+   "fl": "MAI",
+   "pts": [
+    [
+     6.993,
+     -0.152,
+     -0.35
+    ],
+    [
+     6.993,
+     -0.152,
+     7.25
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "TM - D60PVC",
+   "page": 66,
+   "uncertain": false,
+   "note": "Ống thoát mưa tại cột 2/C, thu nước mái BTCT (sê nô dọc trục 2 dốc về 2 đầu C và A); vẽ trên p64/p65/p66 (lệch giữa các tờ ≤0.002 m, lấy trung bình). Đỉnh +7.25, chân −0,35 giả định: điểm xả cuối ở tầng 1 KHÔNG thể hiện trên bản vẽ."
+  },
+  {
+   "id": "thoat-35",
+   "kind": "riser",
+   "type": "ong_thoat_mua",
+   "fl": "MAI",
+   "pts": [
+    [
+     6.993,
+     -9.862,
+     -0.35
+    ],
+    [
+     6.993,
+     -9.862,
+     7.25
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "TM - D60PVC",
+   "page": 66,
+   "uncertain": false,
+   "note": "Ống thoát mưa tại cột 2/A, thu nước mái BTCT (sê nô dọc trục 2 dốc về 2 đầu C và A); vẽ trên p64/p65/p66 (lệch giữa các tờ ≤0.025 m, lấy trung bình). Đỉnh +7.25, chân −0,35 giả định: điểm xả cuối ở tầng 1 KHÔNG thể hiện trên bản vẽ."
+  },
+  {
+   "id": "thoat-36",
+   "kind": "riser",
+   "type": "ong_thoat_mua",
+   "fl": "T2",
+   "pts": [
+    [
+     14.927,
+     -5.314,
+     -0.35
+    ],
+    [
+     14.927,
+     -5.314,
+     3.6
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "TM - D60PVC",
+   "page": 65,
+   "uncertain": false,
+   "note": "Ống thoát mưa tại cột 4/B, thu nước sân thượng tầng 2; vẽ trên p64/p65 (lệch giữa các tờ ≤0.000 m, lấy trung bình). Đỉnh +3.60, chân −0,35 giả định: điểm xả cuối ở tầng 1 KHÔNG thể hiện trên bản vẽ."
+  },
+  {
+   "id": "thoat-37",
+   "kind": "riser",
+   "type": "ong_thoat_mua",
+   "fl": "T2",
+   "pts": [
+    [
+     15.161,
+     -9.904,
+     -0.35
+    ],
+    [
+     15.161,
+     -9.904,
+     3.6
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "TM - D60PVC",
+   "page": 65,
+   "uncertain": false,
+   "note": "Ống thoát mưa tại cột 4/A, thu nước sân thượng tầng 2; vẽ trên p64/p65 (lệch giữa các tờ ≤0.000 m, lấy trung bình). Đỉnh +3.60, chân −0,35 giả định: điểm xả cuối ở tầng 1 KHÔNG thể hiện trên bản vẽ."
+  },
+  {
+   "id": "thoat-38",
+   "kind": "riser",
+   "type": "ong_thoat_xi",
+   "fl": "T2",
+   "pts": [
+    [
+     0.328,
+     -9.806,
+     -0.35
+    ],
+    [
+     0.328,
+     -9.806,
+     3.3
+    ]
+   ],
+   "d_mm": 90,
+   "count": 1,
+   "label": "TP1-D90PVC",
+   "page": 64,
+   "uncertain": true,
+   "note": "Ống đứng thoát phân D90: nhận bồn cầu WC3 (trong trần T1 +3,30) → xuống −0,35 → hầm tự hoại. Hộp gen góc trục 1*/A (p64, p65): 4 vòng tròn ống + bảng ký hiệu C1-D34PVC, TH-D42PVC, TP1-D90PVC, TB1-D60PVC, CB-D27PVC, TM-D60PVC. Gán vòng tròn↔ống là ước đoán: TP1 = vòng nơi 2 đường D90 nối vào, TB1 = vòng nơi ống phễu thu WC3 nối vào, TH = vòng nhỏ nhất (Ø vẽ 1,32 pt), TM = vòng còn lại; các vòng cách nhau ≤0,12 m."
+  },
+  {
+   "id": "thoat-39",
+   "kind": "riser",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "pts": [
+    [
+     0.257,
+     -9.798,
+     -0.35
+    ],
+    [
+     0.257,
+     -9.798,
+     3.3
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "TB1-D60PVC",
+   "page": 64,
+   "uncertain": true,
+   "note": "Ống đứng thoát bẩn D60: nhận lavabo + phễu thu WC3 (+3,30) → xuống −0,35 → hố ga. Hộp gen góc trục 1*/A (p64, p65): 4 vòng tròn ống + bảng ký hiệu C1-D34PVC, TH-D42PVC, TP1-D90PVC, TB1-D60PVC, CB-D27PVC, TM-D60PVC. Gán vòng tròn↔ống là ước đoán: TP1 = vòng nơi 2 đường D90 nối vào, TB1 = vòng nơi ống phễu thu WC3 nối vào, TH = vòng nhỏ nhất (Ø vẽ 1,32 pt), TM = vòng còn lại; các vòng cách nhau ≤0,12 m."
+  },
+  {
+   "id": "thoat-40",
+   "kind": "riser",
+   "type": "ong_thong_hoi",
+   "fl": "T2",
+   "pts": [
+    [
+     0.309,
+     -9.852,
+     -0.35
+    ],
+    [
+     0.309,
+     -9.852,
+     7.25
+    ]
+   ],
+   "d_mm": 42,
+   "count": 1,
+   "label": "TH-D42PVC",
+   "page": 64,
+   "uncertain": true,
+   "note": "Ống thông hơi D42: chỉ có trong bảng ký hiệu hộp gen T1 và T2; điểm đầu/cuối (nối ống đứng, thoát lên mái) KHÔNG vẽ – vẽ suốt từ −0,35 tới mặt mái +7,25 (p66 không thể hiện đầu thông hơi). Hộp gen góc trục 1*/A (p64, p65): 4 vòng tròn ống + bảng ký hiệu C1-D34PVC, TH-D42PVC, TP1-D90PVC, TB1-D60PVC, CB-D27PVC, TM-D60PVC. Gán vòng tròn↔ống là ước đoán: TP1 = vòng nơi 2 đường D90 nối vào, TB1 = vòng nơi ống phễu thu WC3 nối vào, TH = vòng nhỏ nhất (Ø vẽ 1,32 pt), TM = vòng còn lại; các vòng cách nhau ≤0,12 m."
+  },
+  {
+   "id": "thoat-41",
+   "kind": "riser",
+   "type": "ong_thoat_mua",
+   "fl": "MAI",
+   "pts": [
+    [
+     0.372,
+     -9.858,
+     -0.35
+    ],
+    [
+     0.372,
+     -9.858,
+     7.25
+    ]
+   ],
+   "d_mm": 60,
+   "count": 1,
+   "label": "TM-D60PVC",
+   "page": 64,
+   "uncertain": true,
+   "note": "Ống thoát mưa D60 trong hộp gen: chỉ có trong bảng ký hiệu; p66 KHÔNG có điểm thu mái ở góc 1*/A và p64 không vẽ điểm xả – vẽ giả định −0,35 → +7,25. Hộp gen góc trục 1*/A (p64, p65): 4 vòng tròn ống + bảng ký hiệu C1-D34PVC, TH-D42PVC, TP1-D90PVC, TB1-D60PVC, CB-D27PVC, TM-D60PVC. Gán vòng tròn↔ống là ước đoán: TP1 = vòng nơi 2 đường D90 nối vào, TB1 = vòng nơi ống phễu thu WC3 nối vào, TH = vòng nhỏ nhất (Ø vẽ 1,32 pt), TM = vòng còn lại; các vòng cách nhau ≤0,12 m."
+  },
+  {
+   "id": "thoat-42",
+   "kind": "box",
+   "type": "hop_gen",
+   "fl": "T1",
+   "pts": [
+    [
+     0.199,
+     -9.901,
+     0.0
+    ],
+    [
+     0.9,
+     -9.7,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "HỘP GEN T1 (C1, TH, TP1, TB1, CB, TM)",
+   "page": 64,
+   "uncertain": false,
+   "note": "Hộp gen góc 1*/A trên p64: hình chữ nhật có dấu X (lòng 0,70×0,20), đầu đường dẫn tới bảng C1-D34PVC, TH-D42PVC, TP1-D90PVC, TB1-D60PVC, CB-D27PVC, TM-D60PVC; 4 chấm đặc trong hộp. Dùng chung với hệ cấp (C1, CB). Khớp tường T1-E19 trong scene.json (x 0,15–0,90, y −9,80…−9,70). Cao độ: sàn T1 ±0,00 → sàn T2 +3,60."
+  },
+  {
+   "id": "thoat-43",
+   "kind": "box",
+   "type": "hop_gen",
+   "fl": "T2",
+   "pts": [
+    [
+     0.2,
+     -9.901,
+     3.6
+    ],
+    [
+     0.4,
+     -9.7,
+     7.2
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "HỘP GEN T2 (C1, TH, TP1, TB1, CB, TM)",
+   "page": 65,
+   "uncertain": false,
+   "note": "Hộp gen góc 1*/A trên p65 (WC3): ô vuông có dấu X lòng 0,20×0,20, tường gen 100 vẽ tới x 0,50 / y −9,60; cùng bảng ký hiệu và 4 chấm như p64. Cao độ: sàn T2 +3,60 → sàn mái/T3 +7,20."
+  }
+ ],
+ "notes": [
+  "Tờ: p64 \"MẶT BẰNG TẦNG 1 BỐ TRÍ THOÁT NƯỚC\", p65 \"MẶT BẰNG TẦNG 2 BỐ TRÍ THOÁT NƯỚC\", p66 \"MẶT BẰNG TẦNG MÁI BỐ TRÍ THOÁT NƯỚC\", p67 \"MẶT BẰNG TẦNG 1 ĐỊNH VỊ HẦM - BỂ NƯỚC\", p68 chi tiết hầm tự hoại + hố ga.",
+  "GHI CHÚ (p64–p68): Thi công theo kích thước đã được xác định ở BV, khi không hợp lý phải thông báo để kịp thay đổi.",
+  "Bảng ký hiệu hộp gen góc 1*/A (p64, p65): C1-D34PVC, TH-D42PVC, TP1-D90PVC, TB1-D60PVC, CB-D27PVC, TM-D60PVC.",
+  "Cỡ ống ghi trên bản vẽ: thoát bẩn (rửa, tắm, phễu, bếp, máy giặt) D60; thoát phân (bồn cầu) D90; ống ra mương từ hố ga D140; ống thoát mưa TM D60 PVC; thông hơi D42; ống vào/ra hầm tự hoại ø90 (vào dốc 2%, ra dốc 1%, đầu ra thấp hơn đầu vào 30 mm – p68).",
+  "Sơ đồ: phân (WC1, WC2, WC3 qua TP1) → hầm tự hoại 3 ngăn → ống ø90 → mương thoát nước phía sau; nước bẩn (WC1, WC2, bếp, sấy/giặt, WC3 qua TB1) → hố ga 900×900 → ống D140 → mương thoát nước phía sau (x≈−1,0; y −4,85 và −5,58). Bản vẽ KHÔNG thể hiện đấu nối ra cống phía đường.",
+  "Nước mưa: mái BTCT (x 0…~7,3) dốc về sê nô dọc trục 2 → 2 ống TM D60 tại 2/C và 2/A; sân thượng tầng 2 dốc về phía trục 4 → phễu ⊠ + ống TM D60 tại 4/B, 4/A; ban công trục 2–3 dốc về phễu gần 2/C. Bản vẽ không thể hiện điểm xả chân ống TM ở tầng 1.",
+  "Cao độ trên p64: sân sau −0.100, phòng khách ±0.000, hiên −0.150, sân vườn −0.600/−0.700/−0.750.",
+  "p68 – HẦM TỰ HOẠI: xây gạch thẻ vữa XM M75; mạch no vữa dày không quá 12, trát trong vữa XM M150 dày 15 đánh màu XMNC, trát ngoài vữa XM M75 dày 15; đáy lót BT đá 4x6 vữa XM M150; đan BTCT M200, sỏi 10x20, thép CT3. Đan Đ1 1600×750 (14ø8 a150 + 6ø8 a150, 2 CK), Đ2 1600×750 có lỗ (2 CK), Đ3 240×240 dày 100 (ø8, 2 CK); giằng BTCT 200×100 2ø14, đai ø6 a150.",
+  "p68 – HỐ GA KT 900X900, SL 01CK: xây gạch thẻ vữa XM M75 tường 100, lòng 700×700, cao 700; đáy BT đá 10x20 vữa XM M150 dày 100; đan BT hố ga 900×900 dày 100, 6ø8.",
+  "Cao độ dùng khi bản vẽ không ghi: ống ngang T1 dưới sàn z −0,35 (bỏ qua độ dốc); ống ngang WC3 tầng 2 trong trần T1 z +3,30; mặt mái +7,25; sàn T1 ±0,00 / T2 +3,60; xi phông lavabo/chậu rửa +0,45 trên sàn; bồn cầu, phễu thu, bồn tắm, máy giặt xả tại mặt sàn; đỉnh hầm tự hoại & hố ga −0,10.",
+  "Trường \"fl\" của ống đứng = tầng nguồn nước (MAI cho TM mái, T2 cho TM sân thượng và các ống đứng trong hộp gen phục vụ WC3).",
+  "Không số hoá (thuộc hệ cấp nước): đường CB nét đứt dài chạy dưới cầu thang trên p64; bồn inox 1500L trên mái (p66, góc 1*/A); bể nước ngầm định vị trên p67: ngoài x 3,20…5,30, y −8,00…−9,80 (2100×1800, dim 400|2100|1500 tới trục 2, 1800; lòng x 3,40…5,10, y −8,20…−9,60).",
+  "Tờ p65 ghi nhầm bóng trục bên trái là \"1\": đó là trục 1* (dim 1800 tới đường trục kế tiếp, chuỗi 8100|11900 = 20000, tường sau trùng đường này như p64) – hiệu chỉnh p65 dùng 1*.",
+  "Ô vuông lưới 0,3 m (WC1, WC2, WC3) nằm ở khu tắm sen cạnh vòi trộn; cùng ký hiệu có trên mọi tờ nền T1/T2 (p56, p58, p61…) – đọc là phễu thu sàn của mặt bằng kiến trúc; chỉ ô ở WC1 nằm trên tuyến ống vẽ."
+ ],
+ "verification": {
+  "checked_by": "verify agent",
+  "date": "2026-11-24",
+  "method": "Hiệu chỉnh độc lập (bóng trục → nét trục dài, affine trên mọi giao điểm, kiểm bằng vạch kích thước 45°); thử lệch/lật/xoay: nhãn trục 1*…5 trái→phải = +x, C trên/A dưới = y giảm; phòng T1 của scene.json (WC2, PN1, giặt-sấy, sân sau, WC1) trùng tường 2023 trên p64; tường hộp gen T1-E19 của scene (x 0,15–0,90, y −9,80…−9,70) trùng ô hộp gen p64. Rà vector nét 1,08 pt (ống) p64/p65, ký hiệu ô vuông/chấm/⊠, nhãn D60/D90/D140/TM đọc trên ảnh phóng to.",
+  "result": "Hiệu chỉnh và hình học ống/ký hiệu ĐÚNG (không lệch/lật/xoay); sửa ghi chú + bổ sung 2 hộp gen; không xoá item nào.",
+  "fixes": [
+   "Thêm thoat-42 (hộp gen T1, p64: lòng x 0,199–0,900, y −9,901…−9,700, z 0→3,60) và thoat-43 (hộp gen T2, p65: lòng 0,20×0,20, z 3,60→7,20) – ô có dấu X + bảng C1/TH/TP1/TB1/CB/TM bị bỏ sót; thêm mục legend \"hop_gen\".",
+   "Ghi chú bể nước ngầm (p67): y −7,96…−9,76 → −8,00…−9,80 (bản cũ đọc toạ độ p67 bằng affine p64, lệch 1,2 pt = 0,038 m); thêm kích thước lòng.",
+   "Ghi chú hố ga (thoat-20): nói rõ hố ga nằm TRONG nhà (cuối bệ bếp, dưới sàn ±0,000; phòng scene T1-10), không phải sân sau.",
+   "Legend TM: ký hiệu là chấm đặc ở đầu đường dẫn, không phải \"○ nhỏ\".",
+   "Thêm ghi chú: p65 in nhầm bóng trục \"1\" ở vị trí 1*; ô vuông lưới 0,3 m = phễu thu sàn khu tắm (ký hiệu nền kiến trúc).",
+   "Nguồn sửa: tools/thoat_build.py (đã vá, dựng lại y hệt JSON cũ + 2 item mới, id cũ giữ nguyên) rồi tools/thoat_verify.py (kiểm + overlay)."
+  ],
+  "residual_m": {
+   "p64": {
+    "grid_fit_rms": 0.0011,
+    "grid_fit_max": 0.0016,
+    "grid_points": 18,
+    "dim_ticks": 22,
+    "dim_tick_max_dev": 0.0048,
+    "max_diff_vs_json_affine": 0.0,
+    "scale_pt_per_m": 31.176
+   },
+   "p65": {
+    "grid_fit_rms": 0.0011,
+    "grid_fit_max": 0.0016,
+    "grid_points": 18,
+    "dim_ticks": 32,
+    "dim_tick_max_dev": 0.0056,
+    "max_diff_vs_json_affine": 0.0,
+    "scale_pt_per_m": 31.176,
+    "label_fix": "left bubble printed \"1\" read as 1* (dims 1800 / 8100|11900)"
+   },
+   "p66": {
+    "grid_fit_rms": 0.0006,
+    "grid_fit_max": 0.001,
+    "grid_points": 18,
+    "dim_ticks": 18,
+    "dim_tick_max_dev": 0.0048,
+    "max_diff_vs_json_affine": 0.0,
+    "scale_pt_per_m": 31.176
+   },
+   "p67": {
+    "grid_fit_rms": 0.0006,
+    "grid_fit_max": 0.001,
+    "grid_points": 18,
+    "dim_ticks": 40,
+    "dim_tick_max_dev": 0.0055,
+    "max_diff_vs_json_affine": 0.0,
+    "scale_pt_per_m": 31.176
+   },
+   "p68": "bản chi tiết: phép biến đổi cục bộ (62,4 pt/m) đặt bể theo p67; đo lại p64: bể ngoài 1,501×3,204 m, hố ga 0,900×0,901 m (lòng 0,700×0,700)"
+  },
+  "checks": {
+   "pipe_stroke_coverage": {
+    "p64": "346/346 nét 1,08 pt nằm ≤0,06 m từ item JSON; đỉnh JSON xa nét vẽ nhất: [('thoat-9', 0.07), ('thoat-1', 0.004), ('thoat-1', 0.004)]",
+    "p65": "17/17 nét 1,08 pt nằm ≤0,06 m từ item JSON; đỉnh JSON xa nét vẽ nhất: [('thoat-26', 0.031), ('thoat-24', 0.031), ('thoat-26', 0.006)]"
+   },
+   "counts_sheet_vs_json": {
+    "p64": {
+     "phễu thu sàn (ô vuông + chấm)": [
+      2,
+      2
+     ],
+     "phễu thu sàn (ô lưới 0,3)": [
+      2,
+      2
+     ],
+     "cầu chắn rác ⊠": [
+      0,
+      0
+     ],
+     "TM - D60PVC (chấm đầu đường dẫn ở cột)": [
+      4,
+      4
+     ],
+     "chấm trong hộp gen": [
+      4,
+      4
+     ],
+     "tuyến ống ong_thoat_rua": [
+      9,
+      9
+     ],
+     "tuyến ống ong_thoat_xi": [
+      3,
+      3
+     ],
+     "tuyến ống ong_thoat_chinh": [
+      2,
+      2
+     ],
+     "hầm tự hoại / hố ga / mương / điểm xả": [
+      [
+       1,
+       1,
+       1,
+       2
+      ],
+      [
+       1,
+       1,
+       1,
+       2
+      ]
+     ],
+     "hộp gen (ô có X)": [
+      1,
+      1
+     ]
+    },
+    "p65": {
+     "phễu thu sàn (ô vuông + chấm)": [
+      1,
+      1
+     ],
+     "phễu thu sàn (ô lưới 0,3)": [
+      1,
+      1
+     ],
+     "cầu chắn rác ⊠": [
+      5,
+      5
+     ],
+     "TM - D60PVC (chấm đầu đường dẫn ở cột)": [
+      4,
+      4
+     ],
+     "chấm trong hộp gen": [
+      4,
+      4
+     ],
+     "tuyến ống ong_thoat_rua": [
+      2,
+      2
+     ],
+     "tuyến ống ong_thoat_xi": [
+      1,
+      1
+     ],
+     "hộp gen (ô có X)": [
+      1,
+      1
+     ]
+    },
+    "p66": {
+     "TM - D60PVC (chấm đầu đường dẫn ở cột)": [
+      2,
+      2
+     ]
+    }
+   },
+   "symbol_position_max_dev_m": {
+    "p64 phễu thu": 0.008,
+    "p65 phễu thu": 0.008,
+    "p65 ⊠": 0.006,
+    "p64 TM": 0.025,
+    "p65 TM": 0.012,
+    "p66 TM": 0.014
+   },
+   "stack_continuity": [
+    "thoat-34 TM - D60PVC (6.993,-0.152) -0.35→+7.25: không nối ống ngang (chỉ có trên bảng / chân-đỉnh không vẽ)",
+    "thoat-35 TM - D60PVC (6.993,-9.862) -0.35→+7.25: không nối ống ngang (chỉ có trên bảng / chân-đỉnh không vẽ)",
+    "thoat-36 TM - D60PVC (14.927,-5.314) -0.35→+3.60: không nối ống ngang (chỉ có trên bảng / chân-đỉnh không vẽ)",
+    "thoat-37 TM - D60PVC (15.161,-9.904) -0.35→+3.60: không nối ống ngang (chỉ có trên bảng / chân-đỉnh không vẽ)",
+    "thoat-38 TP1-D90PVC (0.328,-9.806) -0.35→+3.30: thoat-12@-0.35, thoat-25@+3.30",
+    "thoat-39 TB1-D60PVC (0.257,-9.798) -0.35→+3.30: thoat-9@-0.35, thoat-24@+3.30, thoat-26@+3.30",
+    "thoat-40 TH-D42PVC (0.309,-9.852) -0.35→+7.25: không nối ống ngang (chỉ có trên bảng / chân-đỉnh không vẽ)",
+    "thoat-41 TM-D60PVC (0.372,-9.858) -0.35→+7.25: không nối ống ngang (chỉ có trên bảng / chân-đỉnh không vẽ)"
+   ],
+   "fixtures_in_scene_T1_rooms": {
+    "thoat-1": "WC2 (phòng tắm PN1)",
+    "thoat-2": "WC2 (phòng tắm PN1)",
+    "thoat-3": "WC2 (phòng tắm PN1)",
+    "thoat-10": "WC2 (phòng tắm PN1)",
+    "thoat-15": "WC2 (phòng tắm PN1)",
+    "thoat-16": "WC2 (phòng tắm PN1)",
+    "thoat-4": "Giặt – sấy",
+    "thoat-5": "Giặt – sấy",
+    "thoat-7": "WC1",
+    "thoat-8": "WC1",
+    "thoat-11": "WC1",
+    "thoat-17": "WC1",
+    "thoat-18": "WC1",
+    "all_ok": true,
+    "thoat-20 hố ga": "Hành lang + sảnh trong"
+   },
+   "labels_read": "p64: D60 ×6 (dọc WC2, SẤY GIẶT, dọc x 2,72, bếp x 3,16, WC1 x 2,31, x 2,67), D90 ×3 (WC2, WC1, TP1), D140 ×2, TM - D60PVC ×4, bảng hộp gen 6 dòng; p65: D60 ×1 (lavabo WC3), D90 ×1 (bồn cầu WC3), TM ×4, bảng hộp gen; p66: TM ×2, BỒN INOX 1500L (cấp nước); không có nhãn cỡ cho ống phễu WC3 và ống ra từ hầm – JSON đã ghi uncertain."
+  },
+  "remaining_doubts": [
+   "Gán 4 chấm trong hộp gen ↔ TP1/TB1/TH/TM là suy đoán (các chấm cách nhau ≤0,12 m; p61/p62 vẽ chấm thứ 4 ở chỗ khác – chấm là đầu đường dẫn của bảng, không phải vị trí ống thật). Trên p64 cả ống TB (thoat-9) lẫn TP (thoat-12) đều xuất phát từ cùng chấm (0,326; −9,808); trên p65 ống lavabo WC3 kết thúc ở (0,319; −9,827) – JSON dời các đầu này ≤0,07 m về chấm TB1 cho liền mạch.",
+   "TH-D42 và TM-D60 trong hộp gen chỉ có trong bảng ký hiệu: không vẽ đầu/cuối; p66 không có cầu chắn rác ở góc 1*/A (góc đó đặt bồn inox) – giữ uncertain.",
+   "Chân các ống TM (2/C, 2/A, 4/B, 4/A) không vẽ điểm xả ở T1: đặt −0,35 là giả định (có thể xả ra sân / hố ga – kiểm hiện trường).",
+   "Ống phễu thu WC3 (thoat-26) không ghi cỡ (giả định D60); ống từ hầm ra mương (thoat-14) không ghi cỡ trên p64 (ø90 lấy từ p68).",
+   "Chậu rửa bếp đôi: tuyến D60 dọc x 2,72 (thoat-1) chạy sát hộc trái (lệch 0,046 m) nhưng không xuất phát từ lỗ xả – không thêm nhánh cho hộc trái.",
+   "Hầm tự hoại: p68 mặt cắt 1-1 (1500, lòng 1100) mâu thuẫn mặt cắt 2-2 (1700, lòng 1300); p64/p67 chia ngăn 700|700|1200, p68 650|650|1300.",
+   "Mương thoát nước: bản vẽ không có cao độ/chiều sâu (hộp −0,95…−0,35 là giả định). Sê nô mái dọc trục 2 (x 6,90…~7,7) chỉ là đường kiến trúc + mũi tên – không số hoá (scene đã có SE-NO).",
+   "Ô vuông lưới 0,3 m ở WC2 và WC3 không có ống vẽ nối vào (thoat-16, thoat-28 uncertain) – có thể là phễu thu sàn thoát chung qua sàn, hoặc bị bỏ sót trên bản vẽ.",
+   "Cao độ ống (−0,35 / +3,30 / +7,25), xi phông +0,45, đỉnh hầm/hố ga −0,10 là quy ước – bản vẽ không ghi cao độ ống."
+  ]
+ }
+}

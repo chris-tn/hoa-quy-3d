@@ -1,0 +1,328 @@
+{
+ "meta": {
+  "source": "Telegram 26/11/2026 01:45Z chủ nhà: \"thêm máy hút mùi vào các vị trí bếp kt: 70x40\" + ảnh inbox/photo_2475.jpg (combo máng hút mùi inox sơn tĩnh điện đen Nefa PLUS + quạt nối ống + ống bạc mềm); 01:46Z \"cho luôn máy hút mùi ở tầng 1 nhé\"",
+  "product": "Combo máng hút mùi Nefa PLUS 700×400 inox sơn tĩnh điện đen + quạt hút nối ống Ø150 + ống bạc mềm Ø150",
+  "rules": "máng tâm theo bếp từ, mép dưới = mặt bếp + 0,65; có tủ bếp trên → cắt đoạn 700 trên bếp, phía trên máng làm tủ che quạt + ống; T3 ống thẳng lên xuyên mái + chụp mưa; T1 ống ngang ra lỗ Ø150 đã chừa trên tường ranh T1-E04; T2 chưa có đường ra ngoài trời (tường ranh 3 phía) → ống chờ ở trần, chờ KS M&E chốt",
+  "assumed": "thân máng cao ≈ 180 (mặt trước đứng 100 + mặt vát), cổ ống Ø150 cao 60, quạt Ø250 dài 300 – ước theo ảnh"
+ },
+ "hood": {
+  "w": 0.7,
+  "d": 0.4,
+  "h": 0.18,
+  "above_hob": 0.65,
+  "collar_v": 0.1,
+  "collar_h": 0.06,
+  "fan_h": 0.3
+ },
+ "kitchens": [
+  {
+   "key": "T1",
+   "label": "Nhà chủ (T1)",
+   "fl": "T1",
+   "room": "T1-02",
+   "hob": 565,
+   "remove": [
+    609
+   ],
+   "back": "x0",
+   "wall": 2.87,
+   "route": {
+    "kind": "path",
+    "pts": [
+     [
+      2.97,
+      -8.82,
+      2.95
+     ],
+     [
+      -0.06,
+      -8.82,
+      2.95
+     ]
+    ],
+    "cowl": [
+     0.0,
+     -8.82,
+     2.95,
+     -1,
+     0
+    ]
+   },
+   "route_txt": "29/11 12:58Z chủ nhà \"tất cả ống thoát nhà bếp phải đưa ra sau nhà\": máng trên vách WC1 → ống Ø150 lên +2,95 (trên trần WC1), đi thẳng ≈ 3,0 m qua trần WC1 ra tường sau T1-E01 (trục 1*), chụp chắn mưa phía ngoài; 1 co, không còn đi tường ranh tây (T1-E04 cấm) – KS M&E kiểm cao độ trần WC1",
+   "before_2911": {
+    "cabinet": 608,
+    "back": "y0",
+    "wall": -9.8,
+    "route": {
+     "kind": "wall",
+     "out": -10.0,
+     "n": [
+      0,
+      -1
+     ]
+    },
+    "route_txt": "ống Ø150 ngang ra sau qua lỗ khoan Ø150 trên tường ranh T1-E04 (lỗ duy nhất được phép), chụp chắn mưa phía ngoài"
+   }
+  },
+  {
+   "key": "A",
+   "label": "Căn A",
+   "fl": "T2",
+   "room": "T2-02",
+   "hob": 625,
+   "cabinet": 623,
+   "back": "x1",
+   "wall": 6.65,
+   "route": {
+    "kind": "path",
+    "pts": [
+     [
+      6.55,
+      -3.053,
+      6.74
+     ],
+     [
+      6.55,
+      -3.7,
+      6.74
+     ],
+     [
+      -0.06,
+      -3.7,
+      6.74
+     ]
+    ],
+    "cowl": [
+     0.0,
+     -3.7,
+     6.74,
+     -1,
+     0
+    ]
+   },
+   "route_txt": "29/11 13:08Z chủ nhà \"tất cả ống thoát nhà bếp phải đưa ra sau nhà … đổi các phòng abdeg\": quạt trong tủ che → ống Ø150 lên +6,74 (tim ống, cách sàn T2 3,14), dịch 0,65 m về phía tường PN (y −3,70), luồn sát dưới dầm D7/−3,7: ≈ 0,5 m trong bếp + 2,1 m trần khách/ăn A, xuyên tường T2-W06, ≈ 3,7 m dọc mép tường T2-W07 phía trên tủ áo PN A, qua dưới dầm D3/1, xuyên tường sau T2-W01 (trục 1*) ngay dưới dầm D5 tại y −3,70, chụp chắn mưa phía ngoài có lá chặn gió ngược, miệng hướng xuống (giữa ô thoáng WC A và cửa sổ PN A: lệch ngang 0,20 m, cao hơn đầu cửa sổ PN A 0,64 m); 2 co, dài ≈ 8,3 m, toàn bộ trong căn A; ống tôn/nhôm cứng Ø150 trong hộp thạch cao ≈ 250×480 dọc dầm D7 / tường PN; ống đồng điều hòa A (dx-dh-24, đề xuất) phải luồn dưới ống tại x 4,03; lỗ Ø160 khoan rút lõi dưới dầm (cách đáy dầm 3 cm) – KS M&E kiểm áp quạt (≈ 8,3 m)",
+   "before_2911": {
+    "route": {
+     "kind": "ceiling",
+     "z": 6.8
+    },
+    "route_txt": "CHƯA có đường ra ngoài trời: bếp A cách mặt tiền ≈ 13 m, 3 phía còn lại là tường ranh → ống chờ ở trần T2; cần KS M&E chốt (đi trần ra mặt tiền / lên mái qua hộp gen) hoặc đổi máng loại tuần hoàn"
+   }
+  },
+  {
+   "key": "B",
+   "label": "Căn B",
+   "fl": "T2",
+   "room": "T2-06",
+   "hob": 650,
+   "cabinet": 648,
+   "back": "y0",
+   "wall": -9.85,
+   "route": {
+    "kind": "path",
+    "pts": [
+     [
+      3.5,
+      -9.75,
+      6.735
+     ],
+     [
+      3.5,
+      -9.38,
+      6.735
+     ],
+     [
+      -0.06,
+      -9.38,
+      6.735
+     ]
+    ],
+    "cowl": [
+     0.0,
+     -9.38,
+     6.735,
+     -1,
+     0
+    ]
+   },
+   "route_txt": "29/11 13:08Z chủ nhà \"tất cả ống thoát nhà bếp phải đưa ra sau nhà … đổi các phòng abdeg\": quạt trên máng bếp B → ống Ø150 lên tim +6,735 (trên trần thả +6,50, cách đáy dầm DM1/D3/D5 +6,85 3,5 cm) → lệch 0,37 m ra y −9,38 → đi thẳng theo trục x: ≈ 1,6 m trong dải trần bếp B + 1,65 m trần thả WC B → khoan Ø160 tường gạch T2-W15 và tường sau T2-W01 (trục 1*) ngay dưới dầm → chụp chắn mưa (≤ 200 sâu × 300 rộng, né ống thoát mưa DP-SAU-2) ngoài mặt hậu tại y −9,38; cách ô thoáng WC B 0,73 m; 2 co, dài ≈ 5,0 m, chỉ trong căn B; KS M&E: dời ống lạnh chính dx-cap-70 (đề xuất) vòng quanh ống đứng, ổ cắm dx-dien-216 đã dời 0,20 m, giữ ống nước trần WC B ≤ +6,61, nối dài tủ che quạt lên tới trần",
+   "before_2911": {
+    "route": {
+     "kind": "ceiling",
+     "z": 6.8
+    },
+    "route_txt": "CHƯA có đường ra ngoài trời: bếp B sát tường ranh (không được đục) → ống chờ ở trần T2; cần KS M&E chốt (đi trần ra ngoài / lên mái qua hộp gen) hoặc đổi máng loại tuần hoàn"
+   }
+  },
+  {
+   "key": "D",
+   "label": "Căn D",
+   "fl": "T3",
+   "room": "T3-02",
+   "hob": 701,
+   "cabinet": 749,
+   "back": "y0",
+   "wall": -4.95,
+   "route": {
+    "kind": "path",
+    "pts": [
+     [
+      2.92,
+      -4.85,
+      10.3
+     ],
+     [
+      2.92,
+      -3.8,
+      10.3
+     ],
+     [
+      -0.06,
+      -3.8,
+      10.3
+     ]
+    ],
+    "cowl": [
+     0.025,
+     -3.8,
+     10.3,
+     -1,
+     0
+    ]
+   },
+   "route_txt": "29/11 13:08Z chủ nhà \"tất cả ống thoát nhà bếp phải đưa ra sau nhà … đổi các phòng abdeg\": bỏ ống xuyên mái + chụp trên mái → ống Ø150 từ quạt lên +10,30 (dưới dầm mái DN-1*a / DN-1a), chạy ngang 1,05 m trên bếp (x 2,92) tới y −3,80, rẽ vuông xuyên vách T3-W28 phần tường trên cửa WC (cao hơn đầu cửa 0,82 m), ≈ 3,0 m về phía sau (2,25 m trên trần thả WC D, né hộp gen S-AD + van tổng ở góc sau) ra tường sau T3-W03 (trục 1*) tại y −3,80 giữa ô thoáng WC D và cửa sổ PN D, chụp chắn mưa sâu ≤ 150 phía ngoài (cách ô thoáng WC D 0,63 m, dưới máng xối sau); 2 co, dài ≈ 5,0 m, chỉ trong căn D; đoạn ống lộ trong bếp (≈ 0,9 m đứng trên tủ + 1,05 m ngang) làm hộp che; ổ cắm dx-dien-280 đã dời 0,22 m – KS M&E kiểm",
+   "before_2911": {
+    "route": {
+     "kind": "roof"
+    },
+    "route_txt": "ống Ø150 thẳng lên xuyên tấm mái ALC (khoan Ø160, né xà gồ/đan, chống thấm quanh ống) + chụp chống mưa"
+   }
+  },
+  {
+   "key": "E",
+   "label": "Căn E",
+   "fl": "T3",
+   "room": "T3-06",
+   "hob": 730,
+   "shelf": 733,
+   "back": "x1",
+   "wall": 5.16,
+   "route": {
+    "kind": "path",
+    "pts": [
+     [
+      5.06,
+      -8.95,
+      10.35
+     ],
+     [
+      5.06,
+      -7.46,
+      10.35
+     ],
+     [
+      -0.06,
+      -7.46,
+      10.35
+     ]
+    ],
+    "cowl": [
+     0.025,
+     -7.46,
+     10.35,
+     -1,
+     0
+    ]
+   },
+   "route_txt": "29/11 13:50Z chủ nhà \"1/ qua căn E\" → ống bếp E nhường tuyến dọc tường tây cho ống bếp G: quạt bếp E → ống Ø150 lên +10,35 (mái lộ, dưới DN-1*b / DN-1b, xà gồ), co 1 đi sát vách WC E (x 5,06) ≈ 1,5 m về phía phòng khách tới y −7,46, co 2 đi thẳng ≈ 5,1 m theo trục x qua vách T3-W25 và PN E sát tường T3-W23 (PN | khách E) ra tường sau T3-W03 trục 1* ở trụ tường đặc giữa 2 cửa sổ WE-PN và WE-PK, chụp chắn mưa SÂU ≤ 150 (ngay dưới máng xối sau) miệng hướng xuống + lá chặn gió ngược (lệch ngang 0,315 m mỗi cửa sổ, cao hơn đầu cửa 0,65 m); tổng ≈ 7,7 m, 2 co, chỉ trong căn E; nhận thêm nhánh Ø100 quạt hút WC E + WC G (chủ nhà 13:39Z \"ko lên mái\") qua chạc Y + van một chiều tại +10,15 trên ống đứng; ống đồng điều hòa dx-dh-59 + ống lồng dx-dh-158 (đề xuất) chỗ xuyên T3-W23 đã hạ xuống +10,15; hộp thạch cao trong PN E dọc tường; ổ cắm dx-dien-312 đã dời 0,20 m khỏi quạt – KS M&E kiểm · ống đứng cách mặt vách W30 chỉ 2 cm (theo vị trí máng) – lắp kẹp sát tường",
+   "before_2911": {
+    "route": {
+     "kind": "roof"
+    },
+    "route_txt": "ống Ø150 thẳng lên xuyên tấm mái ALC (khoan Ø160, né xà gồ/đan, chống thấm quanh ống) + chụp chống mưa; kệ nổi cắt chừa chỗ máng"
+   }
+  },
+  {
+   "key": "G",
+   "label": "Căn G",
+   "fl": "T3",
+   "room": "T3-09",
+   "hob": 763,
+   "cabinet": 762,
+   "back": "y0",
+   "wall": -9.85,
+   "route": {
+    "kind": "path",
+    "pts": [
+     [
+      11.55,
+      -9.75,
+      10.35
+     ],
+     [
+      11.55,
+      -9.35,
+      10.35
+     ],
+     [
+      -0.06,
+      -9.35,
+      10.35
+     ]
+    ],
+    "cowl": [
+     0.025,
+     -9.35,
+     10.35,
+     -1,
+     0
+    ]
+   },
+   "route_txt": "29/11 13:50Z chủ nhà \"1/ qua căn E\" (bếp G ra sau nhà, không lên mái, đi qua căn E): máng trên tường ranh trục A → ống Ø150 lên +10,35 (3,15 trên sàn T3, dưới thép mái DN-1*b / DN-1b / DN-3), dịch 0,40 m vào y −9,35 (né cột C12, hộp gen K1, ống cấp đứng P3), đi thẳng ≈ 11,6 m dọc tường ranh tây: trần bếp G → xuyên T3-W31 (trên cửa WC G 0,87 m) → trần thả WC G → xuyên T3-W14 (VÒNG/VAN CHẶN LỬA – vách ngăn 2 căn) → trần thả WC E → xuyên T3-W30 → bếp E → xuyên T3-W25 → PN E (CĂN E) → lỗ Ø160 tường sau T3-W03 (trục 1*) – tổng 5 lỗ khoan Ø160, chụp chắn mưa SÂU ≤ 150 (ngay dưới máng xối sau, cách ống thoát mưa DP-SAU-2 ≈ 0,12 m) miệng hướng xuống + lá chặn gió ngược tại y −9,35, +10,35 (lệch ngang 0,375 m mép cửa sổ PN E WE-PN, cao hơn đầu cửa 0,65 m); tổng ≈ 13,1 m, 2 co; đoạn trong căn E dùng ống tôn tráng kẽm / nhôm cứng Ø150 (không ống bạc mềm), hộp che trong bếp G, bếp E, PN E; căn E phải đồng ý; KS M&E kiểm áp quạt nối ống (≈ 13 m – có thể cần quạt mạnh hơn) + PCCC; ống bếp E dời sang y −7,46 để không chồng ống / chụp · kiểm hình học 29/11: không chạm ống/cửa nào (gần nhất ống cấp dx-cap-52 5,8 cm), dưới thép mái ≥ 0,17 m, cách ống bếp E ≥ 0,24 m, 2 chụp cách 1,89 m",
+   "before_2911": {
+    "route": {
+     "kind": "roof"
+    },
+    "route_txt": "ống Ø150 thẳng lên xuyên tấm mái ALC (khoan Ø160, né xà gồ/đan, chống thấm quanh ống) + chụp chống mưa"
+   }
+  }
+ ],
+ "corridor": {
+  "material": "gach_terrazzo_ad65077",
+  "rooms": [
+   "T2-13",
+   "T2-14",
+   "T3-14",
+   "T2-12",
+   "T3-13",
+   "T3-12"
+  ],
+  "not": {
+   "T1-10": "hành lang + sảnh trong nhà chủ (T1), không phải sảnh chung – giữ SPC"
+  },
+  "source": "Telegram 26/11/2026 01:50Z chủ nhà: \"gạch ốp hành lan t2,t3\" + ảnh inbox/photo_2479.jpg (Terrazzo AD65077 600×600 matt, Ánh Dương); 04:04Z \"sảnh chờ chung của các tầng cũng gạch AD65077 luôn\" → thêm sảnh chung T2-12, T3-13 (thay SPC) · 29/11/2026 06:27Z \"Hành lang trước căn G sao khác vật liệu với hành lang bên?? hãy cập nhật cho cùng loại, tầng 2 cũng thế nhé\" → thêm T3-12 (ban công + lối từ thang trước căn G, trước là gạch ngoài trời chống trơn); T2-14 (lối trước văn phòng) đã là AD65077 từ 26/11",
+  "old_txt": [
+   "gạch ngoài trời 600×600 chống trơn",
+   "Sàn SPC vân gỗ sồi 5 mm + IXPE",
+   "SPC vân gỗ sồi"
+  ],
+  "new_txt": "gạch terrazzo AD65077 600×600 mờ (Ánh Dương, chủ nhà chọn 26/11)"
+ },
+ "office_wc": {
+  "room": "T2-11",
+  "remove_walls": [
+   59
+  ],
+  "rename_furn": {
+   "668": "vùng tắm (không vách kính – bỏ kính 26/11)"
+  },
+  "floor": "gach_terrazzo_tuong_3060",
+  "walls": "gach_terrazzo_tuong_3060",
+  "wall_tile_height_m": 2.7,
+  "old_txt": [
+   "gạch 300×300 chống trơn"
+  ],
+  "new_txt": "gạch terrazzo trắng 30×60 mờ sàn + tường ốp cao 2,7 m (như 4 WC căn hộ A, D, E, G; phía trên sơn chống ẩm tới trần), bỏ vách kính tắm T2-G11 (chủ nhà 26/11)",
+  "source": "Telegram 26/11/2026 04:50Z chủ nhà: \"thiếu nvs của văn phòng kìa\" → WC văn phòng T2-11 làm như các WC căn hộ (terrazzo 30×60 sàn + tường, bỏ kính); 26/11 trưa: gói WC căn hộ còn 4 (A, D, E, G – WC B giữ nguyên), ốp tường cao 2,7 m"
+ }
+}

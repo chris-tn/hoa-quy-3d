@@ -1,0 +1,5290 @@
+{
+ "version": 1,
+ "date": "2026-11-09",
+ "project": "Cải tạo nhà Hòa Quý, Đà Nẵng – thư viện vật liệu cho chế độ xem \"Vật liệu\" (vật liệu đã chọn trong các bản dựng đã duyệt)",
+ "sources": {
+  "T3": "3d/work/t3/noi-that-T3_v8_DE.blend",
+  "T2": "3d/work/t2/noi-that-T2_v3.blend",
+  "T1": "3d/work/t1/noi-that-T1_v2.blend",
+  "EXT": "3d/work/ngoai-that_v5.blend"
+ },
+ "conventions": {
+  "color": "hex sRGB (three.js: material.color.set(hex) – ColorManagement chuyển sang linear). Với vật liệu có texture: color = màu trung bình (chế độ phẳng); khi gắn map đặt color = texture_color (#ffffff) và map.colorSpace = SRGBColorSpace.",
+  "pbr": "roughness / metalness theo MeshStandardMaterial; opacity < 1 → transparent: true, depthWrite: false.",
+  "texture": "JPG 512×512, lặp liền (RepeatWrapping). texture_scale_m = [kích thước thật theo u, theo v] của 1 ô ảnh → repeat = kích thước mặt / texture_scale_m.",
+  "uv_axes": "Sàn/trần: u = Blender +X (dọc nhà, ra mặt tiền), v = Blender +Y (ranh tây → đông). Tường: u = ngang theo tường, v = lên (+Z). Ván SPC chạy theo u (trục X) như mô hình.",
+  "facade_text": "facade_text_rules áp cho chuỗi kien_truc_2d (material_zones[].mat, fence.parts[].material, elevations[].items[].material); kết quả null = lõi kết cấu / khoảng hở → dùng mapping.facade theo hướng + cao độ. facade_zone_text = kết quả sẵn cho mọi vùng + phần rào.",
+  "lookup_order": "furniture_item[id] → furniture_override[flat hoặc tầng][type] → furniture_type[type]; phòng: rooms[code] → room_finish_rules (regex trên rooms[].finish); cửa: doors[id] → door_rules (regex); cửa sổ: windows[id] → window_rules (regex trên type_vi); mặt ngoài: facade (theo hướng + cao độ) → facade_zone_text / facade_text_rules (chuỗi kien_truc_2d). Regex: new RegExp(match) không cờ, chuỗi NFC; lấy luật ĐẦU TIÊN khớp.",
+  "furniture": "Mỗi mục furniture_type / furniture_override / furniture_item là mục ĐẦY ĐỦ (override THAY THẾ mục theo loại, không trộn). scene.json vẽ mỗi đồ 1 khối (b/c/p) → mặt trên (+Z) = box_top, các mặt còn lại = box_sides; các khoá khác (frame, legs, doors…) là chi tiết theo bộ phận.",
+  "pbr_env": "metalness > 0 (inox, crôm, gương, nhôm, tôn) cần scene.environment (vd. PMREMGenerator + RoomEnvironment); không có env map thì kim loại hiện gần đen.",
+  "render_match": "Ảnh render Blender dùng AgX \"Medium High Contrast\", phơi sáng ≈ +0,5…+0,6 EV → tông trung tính trông sáng hơn màu gốc 2–3 lần (vd. sofa xanh xám #67777f hiện xanh nhạt). Muốn web giống ảnh: renderer.toneMapping = THREE.AgXToneMapping, toneMappingExposure ≈ 1,4–1,6, outputColorSpace = SRGBColorSpace + ánh sáng đủ mạnh; KHÔNG sửa màu trong thư viện (màu = albedo thật của mô hình)."
+ },
+ "counts": {
+  "materials": 88,
+  "textures": 24,
+  "texture_bytes": 1048919,
+  "rooms": 43,
+  "doors": 33,
+  "windows": 27,
+  "furniture_types": 56
+ },
+ "materials": [
+  {
+   "id": "spc_soi",
+   "name_vi": "Sàn SPC vân gỗ sồi tự nhiên 5 mm + IXPE (tấm 180×1220)",
+   "cat": "floor",
+   "color": "#a2876d",
+   "roughness": 0.43,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/spc_soi.jpg",
+   "texture_scale_m": [
+    2.44,
+    2.16
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "spc_soi_tu_nhien",
+     "area_m2": 94.27,
+     "objects": [
+      "SPC_T3-01",
+      "SPC_T3-02",
+      "SPC_T3-03",
+      "SPC_T3-05"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "spc_soi_tu_nhien",
+     "area_m2": 96.78,
+     "objects": [
+      "SPC_T2-01",
+      "SPC_T2-01_1",
+      "SPC_T2-02",
+      "SPC_T2-02_1"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "spc_soi_tu_nhien",
+     "area_m2": 167.63,
+     "objects": [
+      "SPC_T1_0",
+      "SPC_T1_1",
+      "SPC_T1_2",
+      "SPC_T1_3"
+     ]
+    }
+   ],
+   "note": "Ván chạy dọc trục +X (hướng mặt tiền); 1 ô texture = 2 chiều dài ván × 12 hàng ván. Giống nhau ở T1/T2/T3."
+  },
+  {
+   "id": "gach_wc_san_300",
+   "name_vi": "Gạch 300×300 xám chống trơn (sàn WC, giặt–sấy, sân sau)",
+   "cat": "floor",
+   "color": "#959492",
+   "roughness": 0.58,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/gach_wc_san_300.jpg",
+   "texture_scale_m": [
+    1.2,
+    1.2
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "gach_wc_san_300",
+     "area_m2": 9.84,
+     "objects": [
+      "San_WC_T3-04",
+      "San_WC_T3-08",
+      "San_WC_T3-11"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "gach_wc_san_300",
+     "area_m2": 8.81,
+     "objects": [
+      "San_WC_T2-04",
+      "San_WC_T2-08",
+      "San_WC_T2-11"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "gach_wc_san_300",
+     "area_m2": 16.85,
+     "objects": [
+      "San_giat_san_sau_T1-09_T1-12",
+      "San_WC_T1-07",
+      "San_WC_T1-08"
+     ]
+    }
+   ],
+   "note": "4×4 viên/ô texture, ron thẳng hàng từ gốc toạ độ."
+  },
+  {
+   "id": "gach_terrazzo_san_3060",
+   "name_vi": "Gạch terrazzo trắng 30×60 porcelain mờ – lát nền WC (ảnh chủ nhà 26/11)",
+   "cat": "floor",
+   "color": "#E9E7E2",
+   "roughness": 0.6,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/gach_terrazzo_san_3060.jpg",
+   "texture_scale_m": [
+    0.6,
+    0.6
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "owner": "Telegram 26/11/2026 09:40 \"ốp tường + nền nhà vệ sinh + bỏ kính\" (ảnh gạch 30×60 Matt Porcelain, inbox/photo_2473.jpg)",
+     "texture": "tạo bằng wc5/tools/make_tile_terrazzo.py (mô phỏng theo ảnh, có seed cố định)"
+    }
+   ],
+   "product": {
+    "size_mm": [
+     600,
+     300
+    ],
+    "finish": "porcelain mờ (matt)",
+    "pattern": "terrazzo trắng: hạt đen, xám, cam gỉ + chấm đen nhỏ",
+    "pcs_per_box": 8,
+    "m2_per_box": 1.44,
+    "box_note": "giả định 8 viên/hộp = 1,44 m²/hộp – chờ cửa hàng xác nhận",
+    "price_vnd_per_m2": null,
+    "price_note": "chờ báo giá",
+    "slip_rating": null,
+    "slip_note": "chưa rõ cấp chống trơn (mặt mờ) – chủ nhà nên thử nước tại cửa hàng cho khu tắm"
+   },
+   "lay": "lát viên 300×600, ron 2 mm; phễu thu điểm CH 9 + dốc 4 mặt phong bì (wc5/wc_layout.json R3)",
+   "note": "Texture 1 ô 0,6 × 0,6 m không vẽ ron (ron 2 mm = cạnh viên lát trong scene.wc_tiles, khoá vl); ảnh texture tối hơn ×0,86 để sàn (nhận nắng + đèn trực tiếp) trong chế độ Vật liệu không bị cháy trắng, lên màu như tường."
+  },
+  {
+   "id": "gach_ngoai_600",
+   "name_vi": "Gạch ngoài trời 600×600 chống trơn (hành lang, ban công, chiếu tới T2/T3)",
+   "cat": "floor",
+   "color": "#8a8682",
+   "roughness": 0.82,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/gach_ngoai_600.jpg",
+   "texture_scale_m": [
+    3.0,
+    3.0
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "gach_ngoai_600",
+     "area_m2": 24.73,
+     "objects": [
+      "Gach_T3-12",
+      "Gach_T3-14",
+      "Tuong_skirting"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "gach_ngoai_600",
+     "area_m2": 11.73,
+     "objects": [
+      "Gach_T2-13",
+      "Gach_T2-14",
+      "Gach_T2-14_1",
+      "Gach_T2-14_2"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "gach_vien_loi_di",
+     "area_m2": 1.48,
+     "objects": [
+      "Vien_loi_di_T3-14"
+     ]
+    }
+   ],
+   "note": "5×5 viên/ô texture (ảnh granite_tile_04, chu kỳ 3 m như mô hình)."
+  },
+  {
+   "id": "gach_terrazzo_ad65077",
+   "name_vi": "Gạch terrazzo AD65077 600×600 porcelain mờ, nền trắng xám hạt đen/xám/nâu đỏ (Ánh Dương) – hành lang T2, T3 (chủ nhà chọn 26/11)",
+   "cat": "floor",
+   "color": "#E1E1DE",
+   "roughness": 0.62,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/gach_terrazzo_ad65077.jpg",
+   "texture_scale_m": [
+    1.2,
+    1.2
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "owner": "Telegram 26/11/2026 01:50Z chủ nhà: \"gạch ốp hành lan t2,t3\" + ảnh inbox/photo_2479.jpg (Terrazzo AD65077 600×600 matt, Ánh Dương)",
+     "texture": "tạo bằng p2611_mat_patch.py (2 × 2 viên 600, ron 2 mm)",
+     "note": "mờ – chưa có hệ số chống trơn; đoạn hành lang bị mưa tạt nên thử nước tại cửa hàng"
+    }
+   ]
+  },
+  {
+   "id": "gach_san_vuon",
+   "name_vi": "Gạch lát ngoài trời nhám (hiên, bậc tam cấp, lối vườn)",
+   "cat": "floor",
+   "color": "#b1927b",
+   "roughness": 0.64,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/gach_san_vuon.jpg",
+   "texture_scale_m": [
+    2.15,
+    2.15
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "gach_san",
+     "area_m2": 121.27,
+     "objects": [
+      "Nha_cu_T1_T2_paving",
+      "San_vuon_duong_paving"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "gach_san",
+     "area_m2": 121.27,
+     "objects": [
+      "Nha_cu_T1_T2_paving",
+      "San_vuon_duong_paving"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "co",
+   "name_vi": "Cỏ sân vườn",
+   "cat": "site",
+   "color": "#5a7a2e",
+   "roughness": 0.8,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/co.jpg",
+   "texture_scale_m": [
+    3.0,
+    3.0
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "co",
+     "area_m2": 180.76,
+     "objects": [
+      "San_vuon_duong_grass"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "co",
+     "area_m2": 180.76,
+     "objects": [
+      "San_vuon_duong_grass"
+     ]
+    },
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "co_xanh",
+     "area_m2": 180.76,
+     "objects": [
+      "San_vuon_duong_grass"
+     ]
+    }
+   ],
+   "note": "Màu theo bản nội thất (vật liệu \"co\"); ngoại thất v5 \"co_xanh\" tối hơn (#3b3c24)."
+  },
+  {
+   "id": "dat_trong",
+   "name_vi": "Đất trồng (bồn cây, luống cây)",
+   "cat": "site",
+   "color": "#42392e",
+   "roughness": 0.95,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "dat_ho_cay",
+     "area_m2": 465.4,
+     "objects": [
+      "BC_ho_trong_cay",
+      "San_vuon_duong_soil"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "dat_bon_cay_T1",
+     "area_m2": 16.69,
+     "objects": [
+      "Chau_gom_T1-01_b_dat",
+      "Chau_gom_T1-01_d_dat",
+      "Dat_bon_bien_dong_T1-11",
+      "Dat_bon_cay_T1-01"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "be_tong",
+   "name_vi": "Bê tông thô (sàn/mép sàn cũ, bồn cây BT)",
+   "cat": "floor",
+   "color": "#bcb7ae",
+   "roughness": 0.52,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "be_tong",
+     "area_m2": 267.18,
+     "objects": [
+      "Cay_rui_concrete",
+      "Nha_cu_T1_T2_concrete",
+      "San_G_ban_cong_moi_concrete",
+      "T3_moi_concrete"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "be_tong",
+     "area_m2": 108.33,
+     "objects": [
+      "San_G_ban_cong_moi_concrete"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "san_ky_thuat",
+   "name_vi": "Sàn kỹ thuật phòng server (giả định – chưa dựng trong 3D)",
+   "cat": "floor",
+   "color": "#b4b6b5",
+   "roughness": 0.7,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": null,
+     "material": null,
+     "note": "không có trong mô hình – giá trị giả định"
+    }
+   ],
+   "note": "Không có vật liệu riêng trong mô hình; màu xám nhạt giả định."
+  },
+  {
+   "id": "son_trong",
+   "name_vi": "Sơn nước nội thất trắng ấm (tường, vách – mọi căn T1/T2/T3)",
+   "cat": "wall",
+   "color": "#e6e5e0",
+   "roughness": 0.92,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "son_trang",
+     "area_m2": 549.68,
+     "objects": [
+      "Be_mat_trong_D",
+      "Hop_ong_E",
+      "Lanh_to_WE-PN",
+      "Op_cot_bep_G_tran"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "son_trang_T2",
+     "area_m2": 418.16,
+     "objects": [
+      "Bau_cua_so_T2-03",
+      "Bau_cua_so_T2-04",
+      "Bau_cua_so_T2-07",
+      "Bau_cua_so_T2-08"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "son_trang",
+     "area_m2": 556.71,
+     "objects": [
+      "Bau_cua_so_T1-05_a",
+      "Bau_cua_so_T1-05_b",
+      "Bau_cua_so_T1-05_c",
+      "Bau_cua_so_T1-06_S7"
+     ]
+    }
+   ],
+   "note": "T1, T2, T3 cùng màu (#e6e5e0 ±1). Texture trát rất nhẹ → dùng màu phẳng."
+  },
+  {
+   "id": "than_tre_xam",
+   "name_vi": "Tấm ốp than tre màu trơn xám ghi, mờ – mặt tường PN3 phía hành lang nhìn sang bếp, theo màu kính ốp lưng bếp thật (ảnh chủ nhà 29/11, đo ≈ #4a4e52; mã màu chốt theo mẫu thật)",
+   "cat": "wall",
+   "color": "#4A4E52",
+   "roughness": 0.55,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/than_tre_xam.jpg",
+   "texture_scale_m": [
+    1.22,
+    1.22
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "owner": "chủ nhà 28/11/2026 05:31Z (Telegram): \"ốp pn3 tầng 1 nhé! mặt hướng bếp thì ốp màu bếp! mặt trước sơn trắng, mặt trong màu xanh đậm – hãy tìm vật liệu tấm ốp tường than tre\"",
+     "texture": "tạo bằng p2811/pn3t1_mat_patch.py (màu trơn, khe nối tấm 5 mm mỗi 1,22 m, tấm đứng kịch trần)",
+     "note": "màu hiển thị là ước – chốt theo mẫu tấm thật của nhà cung cấp"
+    }
+   ],
+   "tag": "p2811"
+  },
+  {
+   "id": "than_tre_sage",
+   "name_vi": "Tấm ốp than tre màu trơn xanh sage (#8f9888), mờ – mặt trong PN3 tầng 1 (chủ nhà 29/11: \"đổi màu xanh ngoài vào trong\"; mã màu chốt theo mẫu thật)",
+   "cat": "wall",
+   "color": "#8F9888",
+   "roughness": 0.55,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/than_tre_sage.jpg",
+   "texture_scale_m": [
+    1.22,
+    1.22
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "owner": "chủ nhà 28/11/2026 05:31Z (Telegram): \"ốp pn3 tầng 1 nhé! mặt hướng bếp thì ốp màu bếp! mặt trước sơn trắng, mặt trong màu xanh đậm – hãy tìm vật liệu tấm ốp tường than tre\"",
+     "texture": "tạo bằng p2811/pn3t1_mat_patch.py (màu trơn, khe nối tấm 5 mm mỗi 1,22 m, tấm đứng kịch trần)",
+     "note": "màu hiển thị là ước – chốt theo mẫu tấm thật của nhà cung cấp"
+    }
+   ],
+   "tag": "p2811"
+  },
+  {
+   "id": "than_tre_xanh_dam",
+   "name_vi": "Tấm ốp than tre màu trơn xanh đậm (navy), mờ – phương án 28/11 cho mặt trong PN3, 29/11 chủ nhà đổi sang sage (giữ trong thư viện, không dùng)",
+   "cat": "wall",
+   "color": "#24324A",
+   "roughness": 0.55,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/than_tre_xanh_dam.jpg",
+   "texture_scale_m": [
+    1.22,
+    1.22
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "owner": "chủ nhà 28/11/2026 05:31Z (Telegram): \"ốp pn3 tầng 1 nhé! mặt hướng bếp thì ốp màu bếp! mặt trước sơn trắng, mặt trong màu xanh đậm – hãy tìm vật liệu tấm ốp tường than tre\"",
+     "texture": "tạo bằng p2811/pn3t1_mat_patch.py (màu trơn, khe nối tấm 5 mm mỗi 1,22 m, tấm đứng kịch trần)",
+     "note": "màu hiển thị là ước – chốt theo mẫu tấm thật của nhà cung cấp"
+    }
+   ],
+   "tag": "p2811"
+  },
+  {
+   "id": "gach_the_kem",
+   "name_vi": "Ốp gạch thẻ kem 220×60 (tường điểm nhấn phòng khách T1)",
+   "cat": "wall",
+   "color": "#dbcfc0",
+   "roughness": 0.86,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/gach_the_kem.jpg",
+   "texture_scale_m": [
+    1.1,
+    1.04
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "gach_the_T1",
+     "area_m2": 40.75,
+     "objects": [
+      "Op_gach_the_T1-01_dong",
+      "Op_gach_the_T1-01_nam_a",
+      "Op_gach_the_T1-01_nam_b",
+      "Op_gach_the_T1-01_nam_c"
+     ]
+    }
+   ],
+   "note": "Xây so le 1/2; 5 viên × 16 hàng/ô texture."
+  },
+  {
+   "id": "gach_wc_tuong_300x600",
+   "name_vi": "Gạch ốp tường WC 300×600 trắng (ốp ngang, ron thẳng)",
+   "cat": "wall",
+   "color": "#ebebe7",
+   "roughness": 0.1,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/gach_wc_tuong_300x600.jpg",
+   "texture_scale_m": [
+    1.2,
+    1.2
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "gach_wc_tuong_300x600",
+     "area_m2": 107.1,
+     "objects": [
+      "San_tile_wc"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "gach_wc_tuong_300x600",
+     "area_m2": 103.9,
+     "objects": [
+      "Gach_tuong_WC_T2-04",
+      "Gach_tuong_WC_T2-08",
+      "Gach_tuong_WC_T2-11"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "gach_wc_tuong_300x600",
+     "area_m2": 101.09,
+     "objects": [
+      "Gach_tuong_WC_T1-07",
+      "Gach_tuong_WC_T1-08",
+      "Gach_tuong_WC_T1-09"
+     ]
+    }
+   ],
+   "note": "u = ngang tường, v = đứng; 2 × 4 viên/ô."
+  },
+  {
+   "id": "gach_terrazzo_tuong_3060",
+   "name_vi": "Gạch terrazzo trắng 30×60 porcelain mờ (ốp tường WC; ảnh chủ nhà 26/11)",
+   "cat": "wall",
+   "color": "#E9E7E2",
+   "roughness": 0.6,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/gach_terrazzo_tuong_3060.jpg",
+   "texture_scale_m": [
+    1.2,
+    1.2
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "owner": "Telegram 26/11/2026 09:40 \"ốp tường + nền nhà vệ sinh + bỏ kính\" (ảnh gạch 30×60 Matt Porcelain, inbox/photo_2473.jpg)",
+     "texture": "tạo bằng wc5/tools/make_tile_terrazzo.py (mô phỏng theo ảnh, có seed cố định)"
+    }
+   ],
+   "product": {
+    "size_mm": [
+     600,
+     300
+    ],
+    "finish": "porcelain mờ (matt)",
+    "pattern": "terrazzo trắng: hạt đen, xám, cam gỉ + chấm đen nhỏ",
+    "pcs_per_box": 8,
+    "m2_per_box": 1.44,
+    "box_note": "giả định 8 viên/hộp = 1,44 m²/hộp – chờ cửa hàng xác nhận",
+    "price_vnd_per_m2": null,
+    "price_note": "chờ báo giá",
+    "slip_rating": null,
+    "slip_note": "chưa rõ cấp chống trơn (mặt mờ) – chủ nhà nên thử nước tại cửa hàng cho khu tắm"
+   },
+   "lay": "ốp ngang 600 rộng × 300 cao, ron thẳng (xếp chồng), ron 2 mm xám nhạt; cao 2,7 m từ sàn WC (trần thả thấp hơn → tới trần)",
+   "note": "u = ngang tường, v = đứng; 2 × 4 viên/ô 1,2 × 1,2 m, mạch ngang ở cao độ chẵn 0,30 m (+3,60 / +7,20)."
+  },
+  {
+   "id": "gach_op_bep_75x300",
+   "name_vi": "Gạch ốp lưng bếp 75×300 trắng (xếp đứng)",
+   "cat": "wall",
+   "color": "#e7e5e1",
+   "roughness": 0.1,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/gach_op_bep_75x300.jpg",
+   "texture_scale_m": [
+    0.6,
+    0.6
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "gach_op_bep_75x300",
+     "area_m2": 7.68,
+     "objects": [
+      "Op_cot_bep_G_gach",
+      "op_tuong",
+      "op_tuong.002"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "gach_op_bep_75x300",
+     "area_m2": 4.6,
+     "objects": [
+      "Bep_op_tuong_T2-02",
+      "Bep_op_tuong_T2-06"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "gach_op_bep_75x300",
+     "area_m2": 4.59,
+     "objects": [
+      "Bep_v2_gach_vach_lung",
+      "op_tuong"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kinh_op_bep_xam",
+   "name_vi": "Kính ốp lưng bếp xám ghi (kính sơn màu) – bếp T1 hiện trạng theo ảnh chủ nhà 29/11 (đo ≈ #4a4e52)",
+   "cat": "wall",
+   "color": "#4A4E52",
+   "roughness": 0.06,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "owner": "chủ nhà 29/11/2026 06:24Z (Telegram, kèm ảnh bếp thật photo_2614): \"mặt ngoài bếp đang màu xám này mà sao thành xanh – 1/ đổi màu xanh ngoài vào trong, 2/ sửa màu xám cho bếp\"",
+     "note": "bếp T1 theo ảnh thật photo_2614 (29/11): cánh tủ trên + dưới trắng kem bóng, mặt đá granite đen, kính ốp lưng bếp xám; 3D trước đó vẽ cánh tủ dưới xanh sage + gạch ốp trắng 75×300"
+    }
+   ],
+   "tag": "p2811"
+  },
+  {
+   "id": "terrazzo_E",
+   "name_vi": "Ốp terrazzo trắng hạt màu (lưng bếp căn E)",
+   "cat": "wall",
+   "color": "#bcb0a9",
+   "roughness": 0.3,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/terrazzo_E.jpg",
+   "texture_scale_m": [
+    0.6,
+    0.6
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "terrazzo_trang_hat_mau_E",
+     "area_m2": 2.95,
+     "objects": [
+      "Bep_E_op_terrazzo",
+      "Bep_E_op_terrazzo_dau"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "len_trang",
+   "name_vi": "Len chân tường 80 mm trắng mờ",
+   "cat": "wall",
+   "color": "#ecece7",
+   "roughness": 0.5,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "len_tuong",
+     "area_m2": 19.08,
+     "objects": [
+      "Len_T3-15_vach",
+      "Len_vach_E_PN9",
+      "Tuong_skirting"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "len_tuong",
+     "area_m2": 16.79,
+     "objects": [
+      "T1_Len_tuong",
+      "Tuong_skirting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tran_son_trang",
+   "name_vi": "Trần sơn trắng mờ (đáy sàn BTCT – T1, T2)",
+   "cat": "ceiling",
+   "color": "#e7e6e3",
+   "roughness": 0.88,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "tran_T1",
+     "area_m2": 162.14,
+     "objects": [
+      "Nha_cu_T1_T2_concrete",
+      "Nha_cu_T1_T2_paint_ext",
+      "T1_San_T2_trai",
+      "Tran_T1-01_dai_nam"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "tran_T2",
+     "area_m2": 81.0,
+     "objects": [
+      "T2_San_tren"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tran_alc_son",
+   "name_vi": "Trần = mặt dưới tấm ALC mái lộ, sơn trắng (T3, theo dốc +10,80…+11,20)",
+   "cat": "ceiling",
+   "color": "#e6e5e1",
+   "roughness": 0.85,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "tran_alc",
+     "area_m2": 305.06,
+     "objects": [
+      "Mai_vuon_D",
+      "Tran_ceiling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tran_tha_600",
+   "name_vi": "Trần thả 600×600 + đèn panel (văn phòng T2)",
+   "cat": "ceiling",
+   "color": "#efeeea",
+   "roughness": 0.9,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/tran_tha_600.jpg",
+   "texture_scale_m": [
+    1.2,
+    1.2
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "tran_tha",
+     "area_m2": 73.25,
+     "objects": [
+      "Tran_drop_ceiling"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "tran_tha",
+     "area_m2": 73.25,
+     "objects": [
+      "Tran_drop_ceiling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tran_wc",
+   "name_vi": "Trần thả chống ẩm WC (T3 +9,80; T1/T2 dưới sàn)",
+   "cat": "ceiling",
+   "color": "#ececea",
+   "roughness": 0.55,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "tran_wc_chong_am",
+     "area_m2": 19.5,
+     "objects": [
+      "Tran_tha_WC_T3-04",
+      "Tran_tha_WC_T3-08",
+      "Tran_tha_WC_T3-11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go_oc_cho",
+   "name_vi": "Gỗ óc chó tấm phẳng (cửa óc chó T1, cửa vào căn T3 tận dụng, cửa WC VP)",
+   "cat": "door_window",
+   "color": "#775c48",
+   "roughness": 0.43,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/go_oc_cho.jpg",
+   "texture_scale_m": [
+    1.8,
+    1.8
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "go_oc_cho_doc",
+     "area_m2": 17.22,
+     "objects": [
+      "Cua_walnut"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "go_oc_cho_cua_T1",
+     "area_m2": 15.11,
+     "objects": [
+      "Canh_cua_T1-04",
+      "Canh_cua_T1-06",
+      "Canh_cua_T1-07",
+      "Nep_khuon_T1-04"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "go_oc_cho_T2",
+     "area_m2": 2.64,
+     "objects": [
+      "Canh_cua_T2-11"
+     ]
+    }
+   ],
+   "note": "Vân dọc (v = chiều cao cánh)."
+  },
+  {
+   "id": "cua_laminate_trang",
+   "name_vi": "Cánh cửa phẳng laminate trắng, tay gạt đen (cửa mới T1/T2/T3)",
+   "cat": "door_window",
+   "color": "#e7e6e3",
+   "roughness": 0.42,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "cua_go_trang",
+     "area_m2": 21.16,
+     "objects": [
+      "Canh_cua_T3-03",
+      "Canh_cua_T3-06",
+      "Canh_cua_T3-07",
+      "Canh_cua_T3-08"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "cua_go_trang",
+     "area_m2": 16.07,
+     "objects": [
+      "Canh_cua_T2-01",
+      "Canh_cua_T2-03",
+      "Canh_cua_T2-04",
+      "Canh_cua_T2-07"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go_cua_cu",
+   "name_vi": "Cửa gỗ tự nhiên cũ tận dụng (cửa sảnh T2-12)",
+   "cat": "door_window",
+   "color": "#9a7a58",
+   "roughness": 0.43,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "go_cua_T2",
+     "area_m2": 3.32,
+     "objects": [
+      "Canh_cua_T2-12"
+     ]
+    },
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "go_cua",
+     "area_m2": 9.93,
+     "objects": [
+      "Nha_cu_T1_T2_door_wood",
+      "T3_moi_door_wood"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nhom_den",
+   "name_vi": "Nhôm sơn tĩnh điện đen (khung cửa, cửa sổ, đố vách kính)",
+   "cat": "door_window",
+   "color": "#232629",
+   "roughness": 0.32,
+   "metalness": 0.5,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "nhom_den",
+     "area_m2": 46.65,
+     "objects": [
+      "Bep_E_ranh_J",
+      "Bep_E_tu_lanh_tay",
+      "Cua_alu_dark",
+      "Cua_so_PN_D_canh_mo"
+     ]
+    },
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "nhom_den",
+     "area_m2": 75.17,
+     "objects": [
+      "Do_dung_0",
+      "Do_dung_1",
+      "Do_dung_2",
+      "Do_dung_3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kinh_trong",
+   "name_vi": "Kính trong cường lực (cửa sổ, vách kính, cửa kính)",
+   "cat": "glass",
+   "color": "#cfe0dc",
+   "roughness": 0.05,
+   "metalness": 0.0,
+   "opacity": 0.25,
+   "transparent": true,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "kinh",
+     "area_m2": 73.71,
+     "objects": [
+      "Cua_glass",
+      "Cua_so_PN_D_kinh_canh",
+      "Cua_so_PN_D_kinh_co_dinh",
+      "Cua_so_PN_E_kinh_canh"
+     ]
+    },
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "kinh_ngoai",
+     "area_m2": 178.57,
+     "objects": [
+      "Kinh_hop_kinh_D",
+      "Nha_cu_T1_T2_glass",
+      "T3_moi_glass"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kinh_tam_8",
+   "name_vi": "Kính cường lực 8 mm vách tắm (nẹp U inox)",
+   "cat": "glass",
+   "color": "#e6f0ec",
+   "roughness": 0.03,
+   "metalness": 0.0,
+   "opacity": 0.18,
+   "transparent": true,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "kinh_vach_tam_8mm",
+     "area_m2": 7.11,
+     "objects": [
+      "Kinh_tam_T3-04",
+      "Kinh_tam_T3-08",
+      "Kinh_tam_T3-11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kinh_mo",
+   "name_vi": "Kính mờ (cửa căn B, ô thoáng WC, chao đèn)",
+   "cat": "glass",
+   "color": "#fbf8f2",
+   "roughness": 0.45,
+   "metalness": 0.0,
+   "opacity": 0.7,
+   "transparent": true,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "kinh_mo",
+     "area_m2": 2.82,
+     "objects": [
+      "Canh_cua_T2-05",
+      "cau",
+      "cau.001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kinh_toi",
+   "name_vi": "Kính tối (vách văn phòng T2 HT10/2025, ô kính ốp tường)",
+   "cat": "glass",
+   "color": "#353c3f",
+   "roughness": 0.05,
+   "metalness": 0.0,
+   "opacity": 0.85,
+   "transparent": true,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "kinh_ngoai_op_tuong",
+     "area_m2": 35.36,
+     "objects": [
+      "Nha_cu_T1_T2_glass",
+      "T3_moi_glass"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phu_kien_den",
+   "name_vi": "Tay gạt / phụ kiện đen mờ",
+   "cat": "door_window",
+   "color": "#242427",
+   "roughness": 0.38,
+   "metalness": 0.7,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "tay_nam_den",
+     "area_m2": 0.43,
+     "objects": [
+      "Cua_so_PN_D_tay_nam",
+      "Cua_so_PN_E_tay_nam",
+      "Tay_nam_cu_0_a",
+      "Tay_nam_cu_0_b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tu_bep_trang",
+   "name_vi": "Tủ bếp trắng ấm (thân tủ, tủ trên, bịt trần, thân tủ giày)",
+   "cat": "kitchen",
+   "color": "#ece9e3",
+   "roughness": 0.42,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "tu_trang",
+     "area_m2": 88.83,
+     "objects": [
+      "Bep_E_than_tu",
+      "Bit_tu_bep_D",
+      "Bit_tu_bep_G",
+      "canh_tren"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "tu_trang",
+     "area_m2": 37.63,
+     "objects": [
+      "canh_tren",
+      "canh_tren.001",
+      "canh_tren.002",
+      "canh_tren.003"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "tu_trang",
+     "area_m2": 67.98,
+     "objects": [
+      "Bep_v2_canh_tren",
+      "Bep_v2_than_duoi",
+      "Bep_v2_than_tren",
+      "than.003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tu_bep_duoi_xanh",
+   "name_vi": "Cánh tủ bếp dưới xanh sage",
+   "cat": "kitchen",
+   "color": "#8f9888",
+   "roughness": 0.45,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "tu_bep_duoi",
+     "area_m2": 8.39,
+     "objects": [
+      "canh.005",
+      "canh.006",
+      "canh.007",
+      "canh.008"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "tu_bep_duoi",
+     "area_m2": 4.79,
+     "objects": [
+      "canh.005",
+      "canh.006",
+      "canh.007",
+      "canh.008"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "tu_bep_duoi",
+     "area_m2": 6.73,
+     "objects": [
+      "Bep_v2_canh_duoi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "da_thach_anh_trang",
+   "name_vi": "Mặt đá thạch anh trắng (quầy bếp T2, T3 D/G)",
+   "cat": "kitchen",
+   "color": "#e4e3e0",
+   "roughness": 0.16,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "da_thach_anh_trang",
+     "area_m2": 7.1,
+     "objects": [
+      "mat_da",
+      "mat_da.002"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "da_thach_anh_trang",
+     "area_m2": 3.83,
+     "objects": [
+      "Bep_mat_da_T2-02",
+      "Bep_mat_da_T2-06"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "da_marble_be",
+   "name_vi": "Mặt đá marble be (quầy bếp T1)",
+   "cat": "kitchen",
+   "color": "#b9ad9a",
+   "roughness": 0.15,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "da_marble",
+     "area_m2": 5.6,
+     "objects": [
+      "Bep_v2_mat_da"
+     ]
+    }
+   ],
+   "note": "Texture gốc là ảnh lát đá dạng ô → dùng màu phẳng cho mặt quầy."
+  },
+  {
+   "id": "da_den_kim_sa",
+   "name_vi": "Mặt đá granite đen kim sa (quầy bếp T1 – chủ nhà chốt 25/11)",
+   "cat": "kitchen",
+   "color": "#1c1a17",
+   "roughness": 0.14,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/da_den_kim_sa.jpg",
+   "texture_scale_m": [
+    0.6,
+    0.6
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "owner": "Telegram 25/11/2026 16:00Z \"t1 đá bếp là đen kim sa\"",
+     "texture": "tạo bằng mat_kimsa_patch.py (hạt ánh kim đồng trên nền đen)"
+    }
+   ]
+  },
+  {
+   "id": "da_den_bep_E",
+   "name_vi": "Mặt đá đen (quầy bếp căn E)",
+   "cat": "kitchen",
+   "color": "#202021",
+   "roughness": 0.14,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "da_den_mat_bep_E",
+     "area_m2": 2.01,
+     "objects": [
+      "Bep_E_mat_da_den"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inox_xuoc",
+   "name_vi": "Inox xước (chậu rửa, hút mùi, ấm, nẹp)",
+   "cat": "kitchen",
+   "color": "#c3c6c8",
+   "roughness": 0.28,
+   "metalness": 1.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "inox_xuoc",
+     "area_m2": 2.36,
+     "objects": [
+      "Am_dun_T3-02",
+      "Am_dun_T3-09",
+      "Bep_E_am_dun",
+      "chau"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "inox_chau_rua",
+     "area_m2": 1.53,
+     "objects": [
+      "Bep_E_chau_rua",
+      "Chau_rua_T3-02",
+      "Chau_rua_T3-09"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kinh_den",
+   "name_vi": "Kính đen (mặt bếp từ, màn hình TV)",
+   "cat": "kitchen",
+   "color": "#121214",
+   "roughness": 0.12,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "man_hinh",
+     "area_m2": 3.73,
+     "objects": [
+      "bep_tu",
+      "bep_tu.002",
+      "man",
+      "TV_E_man"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "kinh_den_bep_tu_E",
+     "area_m2": 0.41,
+     "objects": [
+      "Bep_E_bep_tu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tu_lanh_inox",
+   "name_vi": "Tủ lạnh inox",
+   "cat": "kitchen",
+   "color": "#c8cbcd",
+   "roughness": 0.3,
+   "metalness": 0.9,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "tu_lanh",
+     "area_m2": 5.39,
+     "objects": [
+      "than.010"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "den_bong",
+   "name_vi": "Đen bóng (tủ lạnh, máy giặt căn E)",
+   "cat": "kitchen",
+   "color": "#121214",
+   "roughness": 0.08,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "den_bong_tu_lanh_E",
+     "area_m2": 7.26,
+     "objects": [
+      "Bep_E_tu_lanh_canh_duoi",
+      "Bep_E_tu_lanh_canh_tren",
+      "Bep_E_tu_lanh_than"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "vo_may_giat_den_E",
+     "area_m2": 2.52,
+     "objects": [
+      "Bep_E_may_giat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thiet_bi_trang",
+   "name_vi": "Vỏ máy giặt / bình nóng lạnh trắng",
+   "cat": "kitchen",
+   "color": "#f1f1f0",
+   "roughness": 0.22,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "vo_may_giat",
+     "area_m2": 5.19,
+     "objects": [
+      "May_giat_T3-02",
+      "May_giat_T3-02_khay",
+      "May_giat_T3-09",
+      "May_giat_T3-09_khay"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "vo_binh_nong_lanh",
+     "area_m2": 3.41,
+     "objects": [
+      "Binh_nong_lanh_T3-04",
+      "Binh_nong_lanh_T3-08",
+      "Binh_nong_lanh_T3-11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go_soi",
+   "name_vi": "Gỗ sồi tự nhiên (bàn ăn, ghế ăn, kệ, tủ giày, bục gỗ, bệ ngắm mưa, cánh tủ áo, giường G)",
+   "cat": "furniture",
+   "color": "#a18262",
+   "roughness": 0.42,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/go_soi.jpg",
+   "texture_scale_m": [
+    1.83,
+    1.83
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "go_soi",
+     "area_m2": 79.08,
+     "objects": [
+      "Bac_go_be",
+      "Ban_an_E_chan",
+      "Ban_an_E_yem",
+      "Be_lot_go_dung"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "go_soi_dung",
+     "area_m2": 13.22,
+     "objects": [
+      "canh.025",
+      "canh.026",
+      "canh.027",
+      "canh.028"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "go_soi",
+     "area_m2": 28.97,
+     "objects": [
+      "chan.012",
+      "chan.013",
+      "chan.014",
+      "chan.025"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "go_soi",
+     "area_m2": 77.03,
+     "objects": [
+      "Anh_T1-01_tuong_khung",
+      "Anh_T1-03_a_chong",
+      "Anh_T1-03_a_khung",
+      "Anh_T1-03_tuong_tay_khung"
+     ]
+    },
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "san_go_noi_that",
+     "area_m2": 343.68,
+     "objects": [
+      "Be_go_ngam_mua",
+      "NT_san_go"
+     ]
+    }
+   ],
+   "note": "Vân dọc (v); xoay 90° cho mặt bàn/bục nếu cần."
+  },
+  {
+   "id": "go_soi_dam",
+   "name_vi": "Gỗ sồi tông đậm (mặt bàn trà, mặt bàn làm việc VP, bàn họp)",
+   "cat": "furniture",
+   "color": "#7f5b3a",
+   "roughness": 0.45,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "go_ban_tra_x",
+     "area_m2": 1.84,
+     "objects": [
+      "Ban_tra_E_mat",
+      "mat.001"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "go_mat_ban_lv_x",
+     "area_m2": 4.64,
+     "objects": [
+      "mat.002",
+      "mat.003",
+      "mat.004",
+      "mat.005"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "go_ban_hop",
+     "area_m2": 6.72,
+     "objects": [
+      "mat.008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go_oc_cho_noi_that",
+   "name_vi": "Gỗ óc chó nội thất (kệ thấp, bàn cạnh, chân sofa)",
+   "cat": "furniture",
+   "color": "#867c70",
+   "roughness": 0.46,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "go_oc_cho",
+     "area_m2": 21.02,
+     "objects": [
+      "chan",
+      "chan.001",
+      "chan.002",
+      "chan.003"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "go_oc_cho",
+     "area_m2": 8.73,
+     "objects": [
+      "Ban_canh_T1-01_chan_10.12_-2.98",
+      "Ban_canh_T1-01_chan_10.12_-3.34",
+      "Ban_canh_T1-01_chan_10.48_-2.98",
+      "Ban_canh_T1-01_chan_10.48_-3.34"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go_toi_tu_tv",
+   "name_vi": "Tủ gỗ tối màu (tủ TV / tủ thấp căn G, T2)",
+   "cat": "furniture",
+   "color": "#402c1a",
+   "roughness": 0.54,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "modern_wooden_cabinet",
+     "area_m2": 26.02,
+     "objects": [
+      "modern_wooden_cabinet_body.001",
+      "modern_wooden_cabinet_body.002",
+      "modern_wooden_cabinet_door_l.001",
+      "modern_wooden_cabinet_door_l.002"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trang_mo",
+   "name_vi": "Tủ áo / bàn treo / kệ trắng mờ (căn D, E – PN-9/D-PN3)",
+   "cat": "furniture",
+   "color": "#e7e6e4",
+   "roughness": 0.58,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "trang_mo_tu_ao_E",
+     "area_m2": 74.95,
+     "objects": [
+      "Tranh_PN_D_khung",
+      "Tranh_PN_E_khung",
+      "Tu_ao_PN_D_canh_1",
+      "Tu_ao_PN_D_canh_2"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "trang_mo_ban_treo_E",
+     "area_m2": 3.47,
+     "objects": [
+      "Ban_treo_PN_D",
+      "Ban_treo_PN_D_hop",
+      "Ban_treo_PN_D_ngan",
+      "Ban_treo_PN_E"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "mat_ban_trang",
+     "area_m2": 13.37,
+     "objects": [
+      "mat.002",
+      "mat.003",
+      "mat.004",
+      "mat.005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boc_dau_giuong_xam",
+   "name_vi": "Vải bouclé xám be bọc giường (căn D, E)",
+   "cat": "fabric",
+   "color": "#b0aca7",
+   "roughness": 0.88,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "vai_khung_giuong_xam_E",
+     "area_m2": 28.11,
+     "objects": [
+      "Giuong_PN_D_dau",
+      "Giuong_PN_D_khung",
+      "Giuong_PN_E_dau",
+      "Giuong_PN_E_khung"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dau_giuong_vai",
+   "name_vi": "Vải bọc đầu giường nâu xám (giường G, T1, T2)",
+   "cat": "fabric",
+   "color": "#9a8f81",
+   "roughness": 0.74,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "dau_giuong",
+     "area_m2": 3.63,
+     "objects": [
+      "dau_giuong.010",
+      "dau_giuong.011",
+      "dau_giuong.012",
+      "dau_giuong.013"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "dau_giuong",
+     "area_m2": 11.92,
+     "objects": [
+      "dau_giuong",
+      "dau_giuong.001",
+      "dau_giuong.002",
+      "dau_giuong.003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chan_ga",
+   "name_vi": "Nệm, ga, gối, chăn trắng",
+   "cat": "fabric",
+   "color": "#f0efeb",
+   "roughness": 0.87,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "nem_ga",
+     "area_m2": 23.05,
+     "objects": [
+      "Giuong_PN_D_nem",
+      "Giuong_PN_E_nem",
+      "nem.002"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "chan_phu",
+     "area_m2": 9.11,
+     "objects": [
+      "chan.055",
+      "Chan_v2_T3-10",
+      "gap_chan.002"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "goi_trang",
+     "area_m2": 4.89,
+     "objects": [
+      "goi.004",
+      "goi.005",
+      "goi2.004",
+      "goi2.005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vai_sofa_be",
+   "name_vi": "Vải sofa be xám (căn D, E; T1; T2 căn A)",
+   "cat": "fabric",
+   "color": "#bbb3a8",
+   "roughness": 0.88,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "vai_sofa",
+     "area_m2": 13.65,
+     "objects": [
+      "de",
+      "dem.004",
+      "dem.005",
+      "dem_lung"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "vai_sofa_be_xam_E",
+     "area_m2": 10.62,
+     "objects": [
+      "Sofa_E_de",
+      "Sofa_E_dem_0",
+      "Sofa_E_dem_1",
+      "Sofa_E_dem_lung_0"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "vai_sofa",
+     "area_m2": 22.43,
+     "objects": [
+      "de",
+      "de.002",
+      "dem",
+      "dem.001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vai_sofa_reu",
+   "name_vi": "Vải sofa xanh rêu (căn G)",
+   "cat": "fabric",
+   "color": "#787558",
+   "roughness": 0.86,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "vai_sofa_reu",
+     "area_m2": 12.94,
+     "objects": [
+      "de.002",
+      "dem.013",
+      "dem.014",
+      "dem_lung.005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vai_sofa_xanh_xam",
+   "name_vi": "Vải sofa xanh xám (T2 căn B)",
+   "cat": "fabric",
+   "color": "#67777f",
+   "roughness": 0.86,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "vai_sofa_xanh",
+     "area_m2": 14.43,
+     "objects": [
+      "de.005",
+      "dem.029",
+      "dem.030",
+      "dem.031"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vai_dem_ghe",
+   "name_vi": "Đệm ghế ăn vải be",
+   "cat": "fabric",
+   "color": "#a9a091",
+   "roughness": 0.86,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "vai_dem_ghe",
+     "area_m2": 3.01,
+     "objects": [
+      "dem",
+      "dem.001",
+      "dem.002",
+      "dem.003"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "vai_dem_ghe_be_E",
+     "area_m2": 1.35,
+     "objects": [
+      "Ghe_an_E_1_dem",
+      "Ghe_an_E_2_dem",
+      "Ghe_an_E_3_dem",
+      "Ghe_an_E_4_dem"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vai_sage",
+   "name_vi": "Vải xanh sage (gối ôm, đệm bệ ngắm mưa)",
+   "cat": "fabric",
+   "color": "#7d8b74",
+   "roughness": 0.67,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "vai_xanh_sage",
+     "area_m2": 3.67,
+     "objects": [
+      "Goi_om_1",
+      "Goi_sofa_E_1",
+      "Goi_tua_dau_hl",
+      "Goi_tua_dau_ranh"
+     ]
+    },
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "nem_be_ngam_mua",
+     "area_m2": 10.63,
+     "objects": [
+      "Goi_tua_a",
+      "Goi_tua_b",
+      "Nem_be_ngam_mua"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "da_cam_dat",
+   "name_vi": "Ốp da cam đất đầu giường + đôn da caramel (căn D, E)",
+   "cat": "furniture",
+   "color": "#8e523c",
+   "roughness": 0.45,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "da_cam_dat_bang_dau_giuong_E",
+     "area_m2": 6.02,
+     "objects": [
+      "Bang_da_dau_giuong_PN_D",
+      "Bang_da_dau_giuong_PN_E"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "da_caramel_don_E",
+     "area_m2": 1.34,
+     "objects": [
+      "Don_PN_D",
+      "Don_PN_E"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tham_xam",
+   "name_vi": "Thảm xám / be (phòng ngủ, phòng khách)",
+   "cat": "fabric",
+   "color": "#91908d",
+   "roughness": 0.91,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "tham_xam_PN_E",
+     "area_m2": 15.42,
+     "objects": [
+      "Tham_PN_D",
+      "Tham_PN_E"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "tham",
+     "area_m2": 14.45,
+     "objects": [
+      "tham.001",
+      "tham.005",
+      "Tham_E_khach"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tham_hoa_van",
+   "name_vi": "Thảm hoa văn cam đất (phòng khách T1, T2)",
+   "cat": "fabric",
+   "color": "#b56438",
+   "roughness": 0.9,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "tham_berber_T1",
+     "area_m2": 7.49,
+     "objects": [
+      "Tham_berber_T1-01"
+     ]
+    },
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "tham_boho",
+     "area_m2": 13.04,
+     "objects": [
+      "tham.001"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rem_voan",
+   "name_vi": "Rèm voan kem",
+   "cat": "fabric",
+   "color": "#f6f3ee",
+   "roughness": 0.6,
+   "metalness": 0.0,
+   "opacity": 0.6,
+   "transparent": true,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "rem_voan",
+     "area_m2": 57.13,
+     "objects": [
+      "rem.001",
+      "rem.002",
+      "rem.004",
+      "rem.005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rem_vai",
+   "name_vi": "Rèm vải linen / cản sáng xám",
+   "cat": "fabric",
+   "color": "#cac5bc",
+   "roughness": 0.92,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "rem_vai_linen",
+     "area_m2": 7.18,
+     "objects": [
+      "Rem_T3-10_vai_a",
+      "Rem_T3-10_vai_a_bang",
+      "Rem_T3-10_vai_b",
+      "Rem_T3-10_vai_b_bang"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "rem_xam_can_sang_E",
+     "area_m2": 7.24,
+     "objects": [
+      "Rem_PN_D_can_sang_a",
+      "Rem_PN_D_can_sang_a_bang",
+      "Rem_PN_D_can_sang_b",
+      "Rem_PN_D_can_sang_b_bang"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "may_dan",
+   "name_vi": "Mây / cói đan (ghế thư giãn, giỏ – T1)",
+   "cat": "furniture",
+   "color": "#957c59",
+   "roughness": 0.75,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "may_dan_T1",
+     "area_m2": 4.22,
+     "objects": [
+      "de.001",
+      "lung.001",
+      "tay.002",
+      "tay.003"
+     ]
+    },
+    {
+     "model": "3d/work/t1/noi-that-T1_v2.blend",
+     "material": "coi_T1",
+     "area_m2": 0.73,
+     "objects": [
+      "Tham_chui_chan_T1-13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "den_mo",
+   "name_vi": "Đen mờ (đế giường, chân tủ, thân TV, ray)",
+   "cat": "furniture",
+   "color": "#161718",
+   "roughness": 0.5,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "den_mo",
+     "area_m2": 41.13,
+     "objects": [
+      "Bep_E_than_tu_nen",
+      "Bep_E_tu_lanh_chan",
+      "Buc_go_PN_D_chan",
+      "Buc_go_PN_E_chan"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "nhua_den_mo",
+     "area_m2": 2.06,
+     "objects": [
+      "Am_dun_T3-02_de",
+      "Am_dun_T3-09_de",
+      "Bep_E_am_dun_de",
+      "Binh_nong_lanh_den_T3-04"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thep_den_noi_that",
+   "name_vi": "Thép sơn tĩnh điện đen (chân bàn, khung kệ, khung gương)",
+   "cat": "furniture",
+   "color": "#1b1c1e",
+   "roughness": 0.35,
+   "metalness": 0.4,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "thep_den",
+     "area_m2": 2.38,
+     "objects": [
+      "Ban_tra_E_khung",
+      "chan.018",
+      "chan.019",
+      "chan.020"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "da_van_may_trang",
+   "name_vi": "Mặt đá vân mây trắng (bàn ăn căn E)",
+   "cat": "furniture",
+   "color": "#e4e4e4",
+   "roughness": 0.12,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/da_van_may_trang.jpg",
+   "texture_scale_m": [
+    1.2,
+    1.2
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "da_van_may_trang_ban_an_E",
+     "area_m2": 1.75,
+     "objects": [
+      "Ban_an_E_mat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ghe_vp_den",
+   "name_vi": "Ghế văn phòng lưới đen (T2 VP)",
+   "cat": "furniture",
+   "color": "#303133",
+   "roughness": 0.36,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "nhua_ghe_vp_T2",
+     "area_m2": 7.88,
+     "objects": [
+      "ghe_vp.001_co_cau",
+      "ghe_vp.001_khung_lung_v2",
+      "ghe_vp.001_tay_dem_v2_-1",
+      "ghe_vp.001_tay_dem_v2_1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nhua_trang",
+   "name_vi": "Nhựa trắng (máy lạnh, ống, quạt hút, ray rèm)",
+   "cat": "misc",
+   "color": "#ececea",
+   "roughness": 0.35,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "nhua_trang",
+     "area_m2": 9.09,
+     "objects": [
+      "May_lanh_PN_D",
+      "May_lanh_T3-01",
+      "May_lanh_T3-05",
+      "May_lanh_T3-07"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cay_xanh",
+   "name_vi": "Cây xanh (lá)",
+   "cat": "misc",
+   "color": "#4f7a3a",
+   "roughness": 0.7,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": null,
+     "material": null,
+     "note": "không có trong mô hình – giá trị giả định"
+    }
+   ],
+   "note": "Cây trong mô hình dùng ảnh lá có alpha – dùng màu phẳng."
+  },
+  {
+   "id": "chau_cay",
+   "name_vi": "Chậu cây gốm",
+   "cat": "misc",
+   "color": "#9c6e4d",
+   "roughness": 0.57,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "potted_plant_01_pot",
+     "area_m2": 13.19,
+     "objects": [
+      "potted_plant_01_pebbles.001",
+      "potted_plant_01_pebbles.002",
+      "potted_plant_01_pebbles.003",
+      "potted_plant_01_pebbles.004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "su_trang",
+   "name_vi": "Sứ vệ sinh trắng (bồn cầu, lavabo, bồn tắm)",
+   "cat": "sanitary",
+   "color": "#f5f5f2",
+   "roughness": 0.05,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "su_trang",
+     "area_m2": 10.67,
+     "objects": [
+      "Am_tra",
+      "Bon_cau_T3-04_be_ngoi",
+      "Bon_cau_T3-04_ket",
+      "Bon_cau_T3-04_nap"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crom",
+   "name_vi": "Crôm / inox bóng (vòi, sen, thanh vắt khăn, nẹp kính)",
+   "cat": "sanitary",
+   "color": "#e7e7e7",
+   "roughness": 0.06,
+   "metalness": 1.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "crom_bong",
+     "area_m2": 1.15,
+     "objects": [
+      "Bep_E_voi_cong",
+      "Bep_E_voi_de",
+      "Bep_E_voi_tay",
+      "Bep_E_xi_phong"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "crom_mo",
+     "area_m2": 1.84,
+     "objects": [
+      "Bep_E_may_giat_cua",
+      "Bep_E_may_giat_nut",
+      "Bon_cau_T3-04_ban_le",
+      "Bon_cau_T3-11_ban_le"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guong",
+   "name_vi": "Gương",
+   "cat": "sanitary",
+   "color": "#e9eef0",
+   "roughness": 0.03,
+   "metalness": 1.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "guong",
+     "area_m2": 3.19,
+     "objects": [
+      "guong",
+      "guong.002",
+      "Guong_T3-08",
+      "Guong_tron_PN_D"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "son_ngoai_trang",
+   "name_vi": "Sơn ngoại thất trắng (mặt tiền, trụ trang trí, mép sàn BT, tường rào hoa gió)",
+   "cat": "exterior",
+   "color": "#dbd6cd",
+   "roughness": 0.85,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "son_ngoai_2",
+     "area_m2": 1354.52,
+     "objects": [
+      "Console_hop_kinh_D",
+      "Hang_rao_cong_paint_ext",
+      "Mai_moi_paint_ext",
+      "Nha_cu_T1_T2_paint_ext"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "son_ngoai_v2",
+     "area_m2": 203.85,
+     "objects": [
+      "Be_tuong_am_D",
+      "Console_hop_kinh_D",
+      "Diem_mai_vuon_D",
+      "Lanh_to_WE-PN"
+     ]
+    }
+   ],
+   "note": "Ngoại thất v5 \"son_ngoai_2\"; hoa gió là hình học, không có texture."
+  },
+  {
+   "id": "son_ngoai_ghi",
+   "name_vi": "Sơn ngoại thất chống thấm màu ghi theo tôn (tường ALC T3 mặt sau / 2 hông – chờ chốt)",
+   "cat": "exterior",
+   "color": "#8a959c",
+   "roughness": 0.8,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "ton_vach",
+     "area_m2": 804.57,
+     "objects": [
+      "T3_moi_ton"
+     ]
+    }
+   ],
+   "note": "Bản vẽ MD-SAU: \"ALC 100 bả + sơn ngoài chống thấm (màu ghi theo tôn)\" – màu lấy từ tôn vách v5."
+  },
+  {
+   "id": "ton_song",
+   "name_vi": "Tôn sóng xám xanh ốp tường gạch cũ (mặt sau + 2 hông T1/T2 – tạm tính)",
+   "cat": "exterior",
+   "color": "#8a959d",
+   "roughness": 0.45,
+   "metalness": 0.3,
+   "opacity": 1.0,
+   "texture": "tex/ton_song.jpg",
+   "texture_scale_m": [
+    1.6,
+    1.6
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "ton_vach",
+     "area_m2": 804.57,
+     "objects": [
+      "T3_moi_ton"
+     ]
+    }
+   ],
+   "note": "Sóng đứng bước 0,20 m (mô hình: bump sin 31,4·x). Texture thêm sọc sáng/tối nhẹ để đọc được sóng khi không có normal map."
+  },
+  {
+   "id": "mai_alc_chong_tham",
+   "name_vi": "Mái tấm ALC 100 + lớp chống thấm xám (mặt trên mái)",
+   "cat": "exterior",
+   "color": "#9c9e9c",
+   "roughness": 0.85,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": null,
+     "material": null,
+     "note": "không có trong mô hình – giá trị giả định"
+    }
+   ],
+   "note": "Theo kien_truc_2d (05/11): mái ALC 100 + chống thấm \"xám\". Ngoại thất v5 còn vẽ tôn (ton_mai) – lỗi thời. Màu xám = giả định."
+  },
+  {
+   "id": "ton_mai_v5",
+   "name_vi": "Tôn mái xanh xám (ngoại thất v5 – phương án cũ, tham khảo)",
+   "cat": "exterior",
+   "color": "#5a636b",
+   "roughness": 0.5,
+   "metalness": 0.3,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "ton_mai",
+     "area_m2": 288.87,
+     "objects": [
+      "Mai_moi_roof"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diem_mai_xam",
+   "name_vi": "Diềm mái + máng xối thép sơn xám",
+   "cat": "exterior",
+   "color": "#8a959c",
+   "roughness": 0.5,
+   "metalness": 0.2,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "ton_vach",
+     "area_m2": 804.57,
+     "objects": [
+      "T3_moi_ton"
+     ]
+    }
+   ],
+   "note": "Bản vẽ: \"mái ALC + diềm thép sơn xám\" – dùng màu tôn vách."
+  },
+  {
+   "id": "thep_son_den",
+   "name_vi": "Thép sơn đen (lan can, thang sắt, cột/dầm thép, sàn thép gân) – sơn chống gỉ epoxy giàu kẽm + phủ PU",
+   "cat": "steel",
+   "color": "#2a2e32",
+   "roughness": 0.38,
+   "metalness": 0.2,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "thep_son",
+     "area_m2": 142.2,
+     "objects": [
+      "Mai_moi_metal_dark",
+      "Nha_cu_T1_T2_metal_dark",
+      "San_G_ban_cong_moi_metal_dark",
+      "T3_moi_metal_dark"
+     ]
+    },
+    {
+     "model": "3d/work/t3/noi-that-T3_v8_DE.blend",
+     "material": "thep_son",
+     "area_m2": 165.33,
+     "objects": [
+      "Ket_cau_metal_dark",
+      "Lan_can_T3-12_dau_nam",
+      "Lan_can_T3-12_mat_ngoai_a",
+      "Lan_can_T3-12_mat_ngoai_b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thep_ma_kem",
+   "name_vi": "Thép mạ kẽm (xà gồ C200×65×2,5 mái, bản mã neo)",
+   "cat": "steel",
+   "color": "#aeb0b0",
+   "roughness": 0.45,
+   "metalness": 0.9,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "thep_ma_kem",
+     "area_m2": 6.59,
+     "objects": [
+      "BC_cot_dien"
+     ]
+    }
+   ],
+   "note": "Mô hình không dựng xà gồ; màu lấy từ vật liệu thép mạ kẽm trong ngoại thất v5."
+  },
+  {
+   "id": "da_che_xam",
+   "name_vi": "Đá chẻ xám (trụ + dầm đỉnh tường rào)",
+   "cat": "exterior",
+   "color": "#4f4b47",
+   "roughness": 0.84,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/da_che_xam.jpg",
+   "texture_scale_m": [
+    1.8,
+    1.8
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "da_che",
+     "area_m2": 21.43,
+     "objects": [
+      "Hang_rao_cong_stone_wall"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "granite_xam",
+   "name_vi": "Ốp granite xám (trụ cổng)",
+   "cat": "exterior",
+   "color": "#4e4e4f",
+   "roughness": 0.27,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/granite_xam.jpg",
+   "texture_scale_m": [
+    2.3,
+    2.3
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "granite",
+     "area_m2": 15.51,
+     "objects": [
+      "Hang_rao_cong_granite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go_cong_nau",
+   "name_vi": "Cổng chính / cửa ngõ gỗ nâu (khung nhôm đen)",
+   "cat": "exterior",
+   "color": "#3c2c20",
+   "roughness": 0.44,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "texture": "tex/go_cong_nau.jpg",
+   "texture_scale_m": [
+    1.0,
+    1.0
+   ],
+   "texture_color": "#ffffff",
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "go_cong_toi",
+     "area_m2": 23.14,
+     "objects": [
+      "Hang_rao_cong_gatewood"
+     ]
+    }
+   ],
+   "note": "Vân ngang."
+  },
+  {
+   "id": "pin_mat_troi",
+   "name_vi": "Pin mặt trời (15 tấm trên mái G – chưa chốt)",
+   "cat": "exterior",
+   "color": "#15213a",
+   "roughness": 0.12,
+   "metalness": 0.3,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "pin_mat_troi",
+     "area_m2": 60.17,
+     "objects": [
+      "Mai_moi_pv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bon_inox",
+   "name_vi": "Bồn nước inox 1 500 L",
+   "cat": "exterior",
+   "color": "#cfd3d6",
+   "roughness": 0.25,
+   "metalness": 1.0,
+   "opacity": 1.0,
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/ngoai-that_v5.blend",
+     "material": "bon_inox",
+     "area_m2": 8.25,
+     "objects": [
+      "Hang_rao_cong_tank",
+      "Mai_moi_tank"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "den_led",
+   "name_vi": "Mặt đèn LED (phát sáng)",
+   "cat": "misc",
+   "color": "#fbf6ec",
+   "roughness": 0.5,
+   "metalness": 0.0,
+   "opacity": 1.0,
+   "emissive": "#fff4e0",
+   "texture": null,
+   "texture_scale_m": null,
+   "source": [
+    {
+     "model": "3d/work/t2/noi-that-T2_v3.blend",
+     "material": "led_panel_T2",
+     "area_m2": 5.49,
+     "objects": [
+      "Tran_led"
+     ]
+    }
+   ]
+  }
+ ],
+ "mapping": {
+  "room_finish_rules": [
+   {
+    "match": "kỹ thuật|server",
+    "floor": "san_ky_thuat"
+   },
+   {
+    "match": "600\\s*[×x]\\s*600",
+    "floor": "gach_ngoai_600"
+   },
+   {
+    "match": "300\\s*[×x]\\s*300",
+    "floor": "gach_wc_san_300"
+   },
+   {
+    "match": "cỏ",
+    "floor": "co",
+    "paths": "gach_san_vuon"
+   },
+   {
+    "match": "ngoài trời|gach_san",
+    "floor": "gach_san_vuon"
+   },
+   {
+    "match": "gỗ lót|bệ gỗ",
+    "floor": "go_soi"
+   },
+   {
+    "match": "SPC",
+    "floor": "spc_soi"
+   }
+  ],
+  "rooms": {
+   "T1-01": {
+    "storey": "T1",
+    "flat": "SH",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "kinh_trong",
+    "feature_walls": [
+     {
+      "material": "gach_the_kem",
+      "where": "tường đông y −0,20 (x 6,85–10,98, cao 3,30) + 3 mảng tường nam y −4,85 quanh ô cửa (Op_gach_the_T1-01_*)"
+     }
+    ],
+    "ceiling_note": "mái kính sunroom (kính + đố nhôm đen) – giữ nguyên"
+   },
+   "T1-02": {
+    "storey": "T1",
+    "flat": "SH",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang",
+    "backsplash": "kinh_op_bep_xam",
+    "before_2911": {
+     "backsplash": "gach_op_bep_75x300",
+     "furniture_override": {
+      "T1": {
+       "kitchen_counter": {
+        "doors": "tu_bep_duoi_xanh",
+        "box_sides": "tu_bep_duoi_xanh",
+        "backsplash": "gach_op_bep_75x300"
+       }
+      }
+     },
+     "flats": {
+      "NHA-CHU": {
+       "kitchen": {
+        "base_doors": "tu_bep_duoi_xanh",
+        "backsplash": "gach_op_bep_75x300"
+       }
+      }
+     }
+    },
+    "note_2911": "chủ nhà 29/11/2026 06:24Z (Telegram, kèm ảnh bếp thật photo_2614): \"mặt ngoài bếp đang màu xám này mà sao thành xanh – 1/ đổi màu xanh ngoài vào trong, 2/ sửa màu xám cho bếp\" · bếp T1 theo ảnh thật photo_2614 (29/11): cánh tủ trên + dưới trắng kem bóng, mặt đá granite đen, kính ốp lưng bếp xám; 3D trước đó vẽ cánh tủ dưới xanh sage + gạch ốp trắng 75×300"
+   },
+   "T1-03": {
+    "storey": "T1",
+    "flat": "SH",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang"
+   },
+   "T1-04": {
+    "storey": "T1",
+    "flat": "PN",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang"
+   },
+   "T1-05": {
+    "storey": "T1",
+    "flat": "PN",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang"
+   },
+   "T1-06": {
+    "storey": "T1",
+    "flat": "PN",
+    "floor": "spc_soi",
+    "walls": "than_tre_sage",
+    "ceiling": "tran_son_trang",
+    "before_2811": {
+     "walls": "son_trong",
+     "skirting": "len_trang"
+    },
+    "note_2811": "chủ nhà 28/11/2026 05:31Z (Telegram): \"ốp pn3 tầng 1 nhé! mặt hướng bếp thì ốp màu bếp! mặt trước sơn trắng, mặt trong màu xanh đậm – hãy tìm vật liệu tấm ốp tường than tre\" · mặt trước PN3 (T1-N01 phía hành lang, x 5,47, có cửa D-PN3) giữ sơn nước trắng như các tường khác"
+   },
+   "T1-07": {
+    "storey": "T1",
+    "flat": "WC",
+    "floor": "gach_wc_san_300",
+    "walls": "gach_wc_tuong_300x600",
+    "ceiling": "tran_wc",
+    "wall_tile_height_m": 2.7,
+    "fixtures_glass": "kinh_tam_8"
+   },
+   "T1-08": {
+    "storey": "T1",
+    "flat": "WC",
+    "floor": "gach_wc_san_300",
+    "walls": "gach_wc_tuong_300x600",
+    "ceiling": "tran_wc",
+    "wall_tile_height_m": 2.7,
+    "fixtures_glass": "kinh_tam_8"
+   },
+   "T1-09": {
+    "storey": "T1",
+    "flat": "WC",
+    "floor": "gach_wc_san_300",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang",
+    "wall_tiles": {
+     "material": "gach_wc_tuong_300x600",
+     "where": "mảng tường máy giặt y −4,0, cao 1,30 (Gach_tuong_WC_T1-09)"
+    }
+   },
+   "T1-12": {
+    "storey": "T1",
+    "flat": "NT",
+    "floor": "gach_wc_san_300",
+    "walls": "son_ngoai_trang",
+    "ceiling": "tran_son_trang",
+    "note": "Mô hình T1 v2 lát chung gạch 300 với khu giặt (San_giat_san_sau_T1-09_T1-12); chủ nhà 28/10 \"sân sau gạch 300×300 nhám\"."
+   },
+   "T1-10": {
+    "storey": "T1",
+    "flat": "SH",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang",
+    "feature_walls": [
+     {
+      "material": "than_tre_xam",
+      "where": "mặt tường T1-N02 phía hành lang (y −6,56, x 1,92–5,47, cao tới trần) – nhìn sang bếp, màu xám như bếp (29/11)",
+      "tag": "p2811"
+     }
+    ]
+   },
+   "T1-13": {
+    "storey": "T1",
+    "flat": "NT",
+    "floor": "gach_san_vuon",
+    "walls": "son_ngoai_trang",
+    "ceiling": null
+   },
+   "T1-11": {
+    "storey": "T1",
+    "flat": "NT",
+    "floor": "co",
+    "walls": "son_ngoai_trang",
+    "ceiling": null,
+    "paths": "gach_san_vuon",
+    "beds": "dat_trong"
+   },
+   "T2-01": {
+    "storey": "T2",
+    "flat": "A",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang"
+   },
+   "T2-02": {
+    "storey": "T2",
+    "flat": "A",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang",
+    "backsplash": "gach_op_bep_75x300"
+   },
+   "T2-03": {
+    "storey": "T2",
+    "flat": "A",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang"
+   },
+   "T2-04": {
+    "storey": "T2",
+    "flat": "A",
+    "floor": "gach_terrazzo_san_3060",
+    "walls": "gach_terrazzo_tuong_3060",
+    "ceiling": "tran_wc",
+    "wall_tile_height_m": 2.7,
+    "note_2611": "Chủ nhà 26/11: gạch terrazzo trắng 30×60 mờ lát nền + ốp tường cao 2,7 m từ sàn WC (tối đa tới trần thả +6,50, 2,90 m từ cốt sàn +3,60); bỏ toàn bộ kính tắm (WC A)."
+   },
+   "T2-05": {
+    "storey": "T2",
+    "flat": "B",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang"
+   },
+   "T2-06": {
+    "storey": "T2",
+    "flat": "B",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang",
+    "backsplash": "gach_op_bep_75x300"
+   },
+   "T2-07": {
+    "storey": "T2",
+    "flat": "B",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang"
+   },
+   "T2-08": {
+    "storey": "T2",
+    "flat": "B",
+    "floor": "gach_wc_san_300",
+    "walls": "gach_wc_tuong_300x600",
+    "ceiling": "tran_wc",
+    "wall_tile_height_m": 2.6,
+    "fixtures_glass": "kinh_tam_8"
+   },
+   "T2-09": {
+    "storey": "T2",
+    "flat": "VP",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_tha_600"
+   },
+   "T2-10": {
+    "storey": "T2",
+    "flat": "VP",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_tha_600"
+   },
+   "T2-11": {
+    "storey": "T2",
+    "flat": "VP",
+    "floor": "gach_terrazzo_tuong_3060",
+    "walls": "gach_terrazzo_tuong_3060",
+    "ceiling": "tran_wc",
+    "wall_tile_height_m": 2.7,
+    "before_2611": {
+     "floor": "gach_wc_san_300",
+     "walls": "gach_wc_tuong_300x600",
+     "wall_tile_height_m": 2.6,
+     "fixtures_glass": "kinh_tam_8"
+    },
+    "note_2611": "Telegram 26/11/2026 04:50Z chủ nhà: \"thiếu nvs của văn phòng kìa\" → WC văn phòng T2-11 làm như các WC căn hộ (terrazzo 30×60 sàn + tường, bỏ kính); 26/11 trưa: gói WC căn hộ còn 4 (A, D, E, G – WC B giữ nguyên), ốp tường cao 2,7 m"
+   },
+   "T2-12": {
+    "storey": "T2",
+    "flat": "chung",
+    "floor": "gach_terrazzo_ad65077",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_son_trang",
+    "floor_before_2611": "spc_soi",
+    "floor_note": "chủ nhà 26/11: gạch terrazzo AD65077 600×600 mờ cho hành lang T2, T3"
+   },
+   "T2-13": {
+    "storey": "T2",
+    "flat": "chung",
+    "floor": "gach_terrazzo_ad65077",
+    "walls": "son_ngoai_trang",
+    "ceiling": "son_ngoai_trang",
+    "floor_before_2611": "gach_ngoai_600",
+    "floor_note": "chủ nhà 26/11: gạch terrazzo AD65077 600×600 mờ cho hành lang T2, T3"
+   },
+   "T2-14": {
+    "storey": "T2",
+    "flat": "chung",
+    "floor": "gach_terrazzo_ad65077",
+    "walls": "son_ngoai_trang",
+    "ceiling": "son_ngoai_trang",
+    "floor_before_2611": "gach_ngoai_600",
+    "floor_note": "chủ nhà 26/11: gạch terrazzo AD65077 600×600 mờ cho hành lang T2, T3"
+   },
+   "T3-03": {
+    "storey": "T3",
+    "flat": "D",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_alc_son"
+   },
+   "T3-04": {
+    "storey": "T3",
+    "flat": "D",
+    "floor": "gach_terrazzo_san_3060",
+    "walls": "gach_terrazzo_tuong_3060",
+    "ceiling": "tran_wc",
+    "wall_tile_height_m": 2.6,
+    "note_2611": "Chủ nhà 26/11: gạch terrazzo trắng 30×60 mờ lát nền + ốp tường cao 2,7 m từ sàn WC (tối đa tới trần thả +9,80, 2,60 m từ cốt sàn +7,20); bỏ toàn bộ kính tắm (WC D).",
+    "wall_tile_txt": "ốp tới trần thả +9,80, không có phần sơn"
+   },
+   "T3-02": {
+    "storey": "T3",
+    "flat": "D",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_alc_son",
+    "backsplash": "gach_op_bep_75x300"
+   },
+   "T3-01": {
+    "storey": "T3",
+    "flat": "D",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_alc_son"
+   },
+   "T3-01b": {
+    "storey": "T3",
+    "flat": "D",
+    "floor": "go_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_alc_son",
+    "cushion": "vai_sage",
+    "glass": "kinh_trong",
+    "frame": "nhom_den"
+   },
+   "T3-13": {
+    "storey": "T3",
+    "flat": "chung",
+    "floor": "gach_terrazzo_ad65077",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_alc_son",
+    "floor_before_2611": "spc_soi",
+    "floor_note": "chủ nhà 26/11: gạch terrazzo AD65077 600×600 mờ cho hành lang T2, T3"
+   },
+   "T3-05": {
+    "storey": "T3",
+    "flat": "E",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_alc_son"
+   },
+   "T3-07": {
+    "storey": "T3",
+    "flat": "E",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_alc_son"
+   },
+   "T3-06": {
+    "storey": "T3",
+    "flat": "E",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_alc_son",
+    "backsplash": "terrazzo_E"
+   },
+   "T3-08": {
+    "storey": "T3",
+    "flat": "E",
+    "floor": "gach_terrazzo_san_3060",
+    "walls": "gach_terrazzo_tuong_3060",
+    "ceiling": "tran_wc",
+    "wall_tile_height_m": 2.6,
+    "note_2611": "Chủ nhà 26/11: gạch terrazzo trắng 30×60 mờ lát nền + ốp tường cao 2,7 m từ sàn WC (tối đa tới trần thả +9,80, 2,60 m từ cốt sàn +7,20); bỏ toàn bộ kính tắm (WC E).",
+    "wall_tile_txt": "ốp tới trần thả +9,80, không có phần sơn"
+   },
+   "T3-15": {
+    "storey": "T3",
+    "flat": "chung",
+    "floor": "san_ky_thuat",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_alc_son",
+    "note": "Sàn kỹ thuật chưa dựng trong 3D (giả định màu)."
+   },
+   "T3-11": {
+    "storey": "T3",
+    "flat": "G",
+    "floor": "gach_terrazzo_san_3060",
+    "walls": "gach_terrazzo_tuong_3060",
+    "ceiling": "tran_wc",
+    "wall_tile_height_m": 2.6,
+    "note_2611": "Chủ nhà 26/11: gạch terrazzo trắng 30×60 mờ lát nền + ốp tường cao 2,7 m từ sàn WC (tối đa tới trần thả +9,80, 2,60 m từ cốt sàn +7,20); bỏ toàn bộ kính tắm (WC G).",
+    "wall_tile_txt": "ốp tới trần thả +9,80, không có phần sơn"
+   },
+   "T3-09": {
+    "storey": "T3",
+    "flat": "G",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_alc_son",
+    "backsplash": "gach_op_bep_75x300"
+   },
+   "T3-10": {
+    "storey": "T3",
+    "flat": "G",
+    "floor": "spc_soi",
+    "walls": "son_trong",
+    "skirting": "len_trang",
+    "ceiling": "tran_alc_son"
+   },
+   "T3-14": {
+    "storey": "T3",
+    "flat": "chung",
+    "floor": "gach_terrazzo_ad65077",
+    "walls": "son_ngoai_trang",
+    "ceiling": "tran_alc_son",
+    "floor_before_2611": "gach_ngoai_600",
+    "floor_note": "chủ nhà 26/11: gạch terrazzo AD65077 600×600 mờ cho hành lang T2, T3"
+   },
+   "T3-12": {
+    "storey": "T3",
+    "flat": "chung",
+    "floor": "gach_terrazzo_ad65077",
+    "walls": "son_ngoai_trang",
+    "ceiling": "tran_alc_son",
+    "floor_before_2611": "gach_ngoai_600",
+    "floor_note": "chủ nhà 26/11: gạch terrazzo AD65077 600×600 mờ cho hành lang T2, T3"
+   }
+  },
+  "flats": {
+   "NHA-CHU": {
+    "storey": "T1",
+    "name_vi": "NHÀ Ở CHỦ NHÀ – TẦNG 1 (3 phòng ngủ, bếp L, ăn, khách kính)",
+    "rooms": [
+     "T1-01",
+     "T1-02",
+     "T1-03",
+     "T1-04",
+     "T1-05",
+     "T1-06",
+     "T1-07",
+     "T1-08",
+     "T1-09",
+     "T1-10"
+    ],
+    "wall_paint": "son_trong",
+    "kitchen": {
+     "body": "tu_bep_trang",
+     "base_doors": "tu_bep_trang",
+     "top": "da_den_kim_sa",
+     "backsplash": "kinh_op_bep_xam"
+    },
+    "sofa": "vai_sofa_be",
+    "rug": "tham_hoa_van",
+    "feature_wall": "gach_the_kem",
+    "lounge_chair": "may_dan"
+   },
+   "A": {
+    "storey": "T2",
+    "name_vi": "Căn hộ A (1 PN) – dưới căn D T3",
+    "rooms": [
+     "T2-01",
+     "T2-02",
+     "T2-03",
+     "T2-04"
+    ],
+    "wall_paint": "son_trong",
+    "kitchen": {
+     "body": "tu_bep_trang",
+     "base_doors": "tu_bep_duoi_xanh",
+     "top": "da_thach_anh_trang",
+     "backsplash": "gach_op_bep_75x300"
+    },
+    "sofa": "vai_sofa_be"
+   },
+   "B": {
+    "storey": "T2",
+    "name_vi": "Căn hộ B (1 PN) – dưới căn E T3",
+    "rooms": [
+     "T2-05",
+     "T2-06",
+     "T2-07",
+     "T2-08"
+    ],
+    "wall_paint": "son_trong",
+    "kitchen": {
+     "body": "tu_bep_trang",
+     "base_doors": "tu_bep_duoi_xanh",
+     "top": "da_thach_anh_trang",
+     "backsplash": "gach_op_bep_75x300"
+    },
+    "sofa": "vai_sofa_xanh_xam"
+   },
+   "VP": {
+    "storey": "T2",
+    "name_vi": "Văn phòng (hiện hữu HT10/2025, cải tạo hoàn thiện)",
+    "rooms": [
+     "T2-09",
+     "T2-10",
+     "T2-11"
+    ],
+    "wall_paint": "son_trong",
+    "ceiling": "tran_tha_600",
+    "desk_top": "go_soi_dam",
+    "chair": "ghe_vp_den",
+    "glass_partition": "kinh_toi"
+   },
+   "chung": {
+    "storey": "T2",
+    "name_vi": "Sảnh + hành lang + chiếu tới thang",
+    "rooms": [
+     "T2-12",
+     "T2-13",
+     "T2-14"
+    ],
+    "wall_paint": "son_trong"
+   },
+   "D": {
+    "storey": "T3",
+    "name_vi": "CĂN HỘ D",
+    "rooms": [
+     "T3-03",
+     "T3-04",
+     "T3-02",
+     "T3-01"
+    ],
+    "wall_paint": "son_trong",
+    "kitchen": {
+     "body": "tu_bep_trang",
+     "base_doors": "tu_bep_duoi_xanh",
+     "top": "da_thach_anh_trang",
+     "backsplash": "gach_op_bep_75x300"
+    },
+    "sofa": "vai_sofa_be",
+    "bed": "boc_dau_giuong_xam",
+    "wardrobe": "trang_mo"
+   },
+   "E": {
+    "storey": "T3",
+    "name_vi": "CĂN HỘ E",
+    "rooms": [
+     "T3-05",
+     "T3-07",
+     "T3-06",
+     "T3-08"
+    ],
+    "wall_paint": "son_trong",
+    "kitchen": {
+     "body": "tu_bep_trang",
+     "base_doors": "go_soi",
+     "top": "da_den_bep_E",
+     "backsplash": "terrazzo_E",
+     "fridge": "den_bong"
+    },
+    "sofa": "vai_sofa_be",
+    "bed": "boc_dau_giuong_xam",
+    "wardrobe": "trang_mo",
+    "dining_top": "da_van_may_trang"
+   },
+   "G": {
+    "storey": "T3",
+    "name_vi": "CĂN HỘ G",
+    "rooms": [
+     "T3-11",
+     "T3-09",
+     "T3-10"
+    ],
+    "wall_paint": "son_trong",
+    "kitchen": {
+     "body": "tu_bep_trang",
+     "base_doors": "tu_bep_duoi_xanh",
+     "top": "da_thach_anh_trang",
+     "backsplash": "gach_op_bep_75x300"
+    },
+    "sofa": "vai_sofa_reu",
+    "bed": "go_soi",
+    "wardrobe": "tu_bep_trang+go_soi"
+   },
+   "CHUNG": {
+    "storey": "T3",
+    "name_vi": "KHU CHUNG",
+    "rooms": [
+     "T3-13",
+     "T3-15",
+     "T3-14",
+     "T3-12"
+    ],
+    "wall_paint": "son_trong"
+   }
+  },
+  "doors": {
+   "D-PN1": {
+    "storey": "T1",
+    "text": "gỗ óc chó tấm phẳng, khuôn óc chó, tay gạt đen",
+    "materials": {
+     "leaf": "go_oc_cho",
+     "frame": "go_oc_cho",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D-PN3": {
+    "storey": "T1",
+    "text": "gỗ óc chó tấm phẳng (như cửa cũ), tay gạt đen",
+    "materials": {
+     "leaf": "go_oc_cho",
+     "frame": "go_oc_cho",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D-WC1": {
+    "storey": "T1",
+    "text": "gỗ óc chó, tay gạt đen; ngưỡng nẹp nhôm (WC thấp 20)",
+    "materials": {
+     "leaf": "go_oc_cho",
+     "frame": "go_oc_cho",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D-WC2": {
+    "storey": "T1",
+    "text": "cánh phẳng laminate trắng, tay gạt đen; ngưỡng nẹp nhôm",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D-PN2": {
+    "storey": "T1",
+    "text": "cánh phẳng laminate trắng, khung nhôm đen, tay gạt đen",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D3": {
+    "storey": "T1",
+    "text": "nhôm đen + kính cường lực 8 mm; ô kính cố định +2,55..+3,25; tay gạt đen; ngưỡng phẳng, bậ",
+    "materials": {
+     "leaf": "kinh_trong",
+     "frame": "nhom_den",
+     "handle": "crom"
+    }
+   },
+   "D2": {
+    "storey": "T1",
+    "text": "kính + khung nhôm đen; rèm voan phía PN1",
+    "materials": {
+     "leaf": "kinh_trong",
+     "frame": "nhom_den",
+     "handle": "crom"
+    }
+   },
+   "D1": {
+    "storey": "T1",
+    "text": "opening",
+    "materials": null
+   },
+   "D-CHINH": {
+    "storey": "T1",
+    "text": "kính cường lực 10 mm, khung nhôm đen, tay kéo inox; ô kính cố định +2,43..+3,24",
+    "materials": {
+     "leaf": "kinh_trong",
+     "frame": "nhom_den",
+     "handle": "crom"
+    }
+   },
+   "Ds": {
+    "storey": "T1",
+    "text": "sắt/nhôm",
+    "materials": {
+     "leaf": "thep_son_den",
+     "frame": "thep_son_den"
+    }
+   },
+   "D-T2-01": {
+    "storey": "T2",
+    "text": "cánh phẳng laminate trắng, tay gạt đen (như T3) cửa đi 1 cánh mở quay",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D-T2-03": {
+    "storey": "T2",
+    "text": "cánh phẳng laminate trắng, tay gạt đen cửa đi 1 cánh mở quay",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D-T2-04": {
+    "storey": "T2",
+    "text": "cánh phẳng laminate trắng chịu ẩm, tay gạt đen cửa đi 1 cánh mở quay",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D-T2-05": {
+    "storey": "T2",
+    "text": "khung nhôm đen + kính mờ (chủ nhà 28/10), khoá thông minh cửa đi 1 cánh mở quay",
+    "materials": {
+     "leaf": "kinh_mo",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D-T2-07": {
+    "storey": "T2",
+    "text": "cánh phẳng laminate trắng, tay gạt đen cửa đi 1 cánh mở quay",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D-T2-08": {
+    "storey": "T2",
+    "text": "cánh phẳng laminate trắng chịu ẩm, tay gạt đen cửa đi 1 cánh mở quay",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D-T2-11": {
+    "storey": "T2",
+    "text": "gỗ óc chó (cánh cũ của văn phòng, tận dụng) cửa đi 1 cánh mở quay",
+    "materials": {
+     "leaf": "go_oc_cho",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D-T2-12": {
+    "storey": "T2",
+    "text": "cánh gỗ (tận dụng cửa gỗ cũ \"go_cua\"), thêm tay gạt cửa đi 1 cánh mở quay",
+    "materials": {
+     "leaf": "go_cua_cu",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "D-VP-HL": {
+    "storey": "T2",
+    "text": "kính cường lực khung nhôm đen, tay inox (hiện hữu HT10/2025 – giữ) cửa đi kính 1 cánh mở q",
+    "materials": {
+     "leaf": "kinh_trong",
+     "frame": "nhom_den",
+     "handle": "crom"
+    }
+   },
+   "D-VP-PH": {
+    "storey": "T2",
+    "text": "kính cường lực khung nhôm đen, tay inox (hiện hữu HT10/2025 – giữ) cửa đi kính 1 cánh mở q",
+    "materials": {
+     "leaf": "kinh_trong",
+     "frame": "nhom_den",
+     "handle": "crom"
+    }
+   },
+   "D-VP-MT": {
+    "storey": "T2",
+    "text": "kính cường lực khung nhôm đen, tay inox (hiện hữu HT10/2025 – giữ) cửa đi kính 1 cánh mở q",
+    "materials": {
+     "leaf": "kinh_trong",
+     "frame": "nhom_den",
+     "handle": "crom"
+    }
+   },
+   "cu_0": {
+    "storey": "T3",
+    "text": "cửa gỗ óc chó cũ (tận dụng), khung nhôm đen",
+    "materials": {
+     "leaf": "go_oc_cho",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "cu_2": {
+    "storey": "T3",
+    "text": "cửa gỗ óc chó cũ (tận dụng)",
+    "materials": {
+     "leaf": "go_oc_cho",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "cu_3": {
+    "storey": "T3",
+    "text": "cửa gỗ óc chó cũ (tận dụng)",
+    "materials": {
+     "leaf": "go_oc_cho",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "T3-15": {
+    "storey": "T3",
+    "text": "cửa thép/gỗ chống cháy (đề xuất) – phòng kỹ thuật",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den",
+     "note": "cửa thép/gỗ chống cháy đề xuất – mô hình vẽ cánh trắng"
+    }
+   },
+   "GT-SANH": {
+    "storey": "T3",
+    "text": "cửa nhôm kính/gỗ (đề xuất)",
+    "materials": {
+     "leaf": "go_oc_cho",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    },
+    "note": "bản vẽ: \"cửa nhôm kính/gỗ (đề xuất)\"; mô hình v8 gộp chung khối cửa óc chó (Cua_walnut) – chờ chốt"
+   },
+   "T3-03": {
+    "storey": "T3",
+    "text": "cửa gỗ công nghiệp cánh trắng",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "cu_1": {
+    "storey": "T3",
+    "text": "cửa gỗ cũ (tận dụng) – nên thay cửa nhựa/nhôm chịu nước",
+    "materials": {
+     "leaf": "go_oc_cho",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    },
+    "note": "mô hình v8: cửa gỗ cũ = vật liệu óc chó (Cua_walnut); bản vẽ khuyên thay cửa nhôm/nhựa chịu nước"
+   },
+   "T3-07": {
+    "storey": "T3",
+    "text": "cửa gỗ công nghiệp cánh trắng",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "T3-06": {
+    "storey": "T3",
+    "text": "opening",
+    "materials": null
+   },
+   "T3-08": {
+    "storey": "T3",
+    "text": "cửa nhôm/nhựa chịu nước cánh trắng",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "T3-10": {
+    "storey": "T3",
+    "text": "cửa gỗ công nghiệp cánh trắng",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   "cu_5": {
+    "storey": "T3",
+    "text": "cửa gỗ cũ (tận dụng) – nên thay cửa nhựa/nhôm chịu nước",
+    "materials": {
+     "leaf": "go_oc_cho",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    },
+    "note": "mô hình v8: cửa gỗ cũ = vật liệu óc chó (Cua_walnut); bản vẽ khuyên thay cửa nhôm/nhựa chịu nước"
+   }
+  },
+  "windows": {
+   "S1": {
+    "storey": "T1",
+    "text": "cửa sổ nhôm đen kính 3 ô",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "S2": {
+    "storey": "T1",
+    "text": "cửa sổ nhôm đen kính",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "S3": {
+    "storey": "T1",
+    "text": "cửa sổ nhôm đen kính",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "S4": {
+    "storey": "T1",
+    "text": "cửa sổ trong nhà",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "S5a": {
+    "storey": "T1",
+    "text": "ô thoáng kính mờ 600×600",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_mo"
+    }
+   },
+   "S5b": {
+    "storey": "T1",
+    "text": "ô thoáng kính mờ 600×600",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_mo"
+    }
+   },
+   "S6-WC1": {
+    "storey": "T1",
+    "text": "cửa sổ 600×1650 kính mờ",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_mo"
+    }
+   },
+   "S6-WC2": {
+    "storey": "T1",
+    "text": "cửa sổ 600×1650 kính mờ",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_mo"
+    }
+   },
+   "S7": {
+    "storey": "T1",
+    "text": "cửa sổ nhôm đen kính 900×700",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "LAM-SS": {
+    "storey": "T1",
+    "text": "song sắt đen đứng (lấy sáng/gió, mái = sàn T2)",
+    "materials": {
+     "frame": "thep_son_den",
+     "glass": null
+    }
+   },
+   "VK-PK": {
+    "storey": "T1",
+    "text": "kính cường lực 10 mm + khung/đố nhôm đen",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "CS-A-PN": {
+    "storey": "T2",
+    "text": "S2 khung nhôm đen + kính – GIỮ LỖ CŨ HS2023",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "OT-A-WC": {
+    "storey": "T2",
+    "text": "ô thoáng nhôm kính lật 600×600 – ĐỤC MỚI",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_mo"
+    }
+   },
+   "CS-B-PN": {
+    "storey": "T2",
+    "text": "S2 khung nhôm đen + kính – GIỮ LỖ CŨ HS2023",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "OT-B-WC": {
+    "storey": "T2",
+    "text": "ô thoáng S5 600×600 (lỗ WC3 cũ) – giữ",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_mo"
+    }
+   },
+   "CS-A1": {
+    "storey": "T2",
+    "text": "cửa sổ cao khung nhôm đen + kính (ô giữa trụ trang trí)",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "CS-A2": {
+    "storey": "T2",
+    "text": "cửa sổ cao khung nhôm đen + kính (ô giữa trụ trang trí)",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "CS-S3": {
+    "storey": "T2",
+    "text": "cửa sổ cao khung nhôm đen + kính – rơi vào sảnh chung theo concept",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "WE-PN": {
+    "storey": "T3",
+    "text": "cửa sổ nhôm đen 1200×1650 bệ 850 – như S2 T2 (chủ nhà 05/11); chia cánh chờ chốt",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "WE-PK": {
+    "storey": "T3",
+    "text": "cửa sổ nhôm đen 1200×1650 bệ 850 – như S2 T2 (chủ nhà 05/11); chia cánh chờ chốt",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "WD-PN": {
+    "storey": "T3",
+    "text": "cửa sổ nhôm đen 1200×1650 bệ 850 – như S2 T2 (chủ nhà 05/11); chia cánh chờ chốt",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "WG-PK": {
+    "storey": "T3",
+    "text": "cửa sổ nhôm kính ra hành lang (2 ô)",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "K-D-BAY": {
+    "storey": "T3",
+    "text": "vách kính cố định",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "K-G-15": {
+    "storey": "T3",
+    "text": "vách kính cố định – CHƯA có cánh mở ra ban công (cờ)",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "D3-tren": {
+    "storey": "T1",
+    "text": "ô kính cố định trên cửa D3 (+2,55..+3,25)",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "T2-W22-KINH": {
+    "storey": "T2",
+    "text": "vách kính văn phòng T2 ra hành lang (y −5,08, HT10/2025)",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   },
+   "T2-W24-KINH": {
+    "storey": "T2",
+    "text": "vách kính mặt tiền văn phòng T2 (x 15,06) – kính tối HT10/2025",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_toi"
+    }
+   }
+  },
+  "door_rules": [
+   {
+    "match": "^opening$|không cánh|KHÔNG cánh|— *$",
+    "materials": null
+   },
+   {
+    "match": "chống cháy",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den",
+     "note": "cửa thép/gỗ chống cháy đề xuất – mô hình vẽ cánh trắng"
+    }
+   },
+   {
+    "match": "kính mờ",
+    "materials": {
+     "leaf": "kinh_mo",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   {
+    "match": "kính",
+    "materials": {
+     "leaf": "kinh_trong",
+     "frame": "nhom_den",
+     "handle": "crom"
+    }
+   },
+   {
+    "match": "óc chó",
+    "materials": {
+     "leaf": "go_oc_cho",
+     "frame": "go_oc_cho",
+     "handle": "phu_kien_den"
+    }
+   },
+   {
+    "match": "go_cua|cửa gỗ cũ|gỗ cũ|cánh gỗ",
+    "materials": {
+     "leaf": "go_cua_cu",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   {
+    "match": "laminate|cánh trắng|gỗ công nghiệp|nhựa",
+    "materials": {
+     "leaf": "cua_laminate_trang",
+     "frame": "nhom_den",
+     "handle": "phu_kien_den"
+    }
+   },
+   {
+    "match": "sắt",
+    "materials": {
+     "leaf": "thep_son_den",
+     "frame": "thep_son_den"
+    }
+   }
+  ],
+  "window_rules": [
+   {
+    "match": "song sắt",
+    "materials": {
+     "frame": "thep_son_den",
+     "glass": null
+    }
+   },
+   {
+    "match": "kính tối",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_toi"
+    }
+   },
+   {
+    "match": "kính mờ|ô thoáng",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_mo"
+    }
+   },
+   {
+    "match": "kính|nhôm|cửa sổ|vách",
+    "materials": {
+     "frame": "nhom_den",
+     "glass": "kinh_trong"
+    }
+   }
+  ],
+  "furniture_type": {
+   "bed": {
+    "frame": "go_soi",
+    "headboard": "dau_giuong_vai",
+    "mattress": "chan_ga",
+    "base": "den_mo",
+    "box_top": "chan_ga",
+    "box_sides": "go_soi"
+   },
+   "bed_platform": {
+    "body": "tu_bep_trang",
+    "top": "go_soi",
+    "mattress": "chan_ga",
+    "box_top": "chan_ga",
+    "box_sides": "tu_bep_trang"
+   },
+   "wardrobe": {
+    "body": "tu_bep_trang",
+    "doors": "go_soi",
+    "plinth": "den_mo",
+    "box_top": "tu_bep_trang",
+    "box_sides": "go_soi"
+   },
+   "wardrobe_raised": {
+    "body": "tu_bep_trang",
+    "doors": "tu_bep_trang",
+    "box_top": "tu_bep_trang",
+    "box_sides": "tu_bep_trang"
+   },
+   "desk": {
+    "top": "go_soi",
+    "legs": "thep_den_noi_that",
+    "box_top": "go_soi",
+    "box_sides": "go_soi"
+   },
+   "sofa": {
+    "fabric": "vai_sofa_be",
+    "legs": "go_oc_cho_noi_that",
+    "box_top": "vai_sofa_be",
+    "box_sides": "vai_sofa_be"
+   },
+   "dining_table": {
+    "top": "go_soi",
+    "legs": "go_soi",
+    "box_top": "go_soi",
+    "box_sides": "go_soi"
+   },
+   "dining": {
+    "top": "go_soi",
+    "legs": "go_soi",
+    "box_top": "go_soi",
+    "box_sides": "go_soi"
+   },
+   "chair": {
+    "frame": "go_soi",
+    "seat": "vai_dem_ghe",
+    "box_top": "vai_dem_ghe",
+    "box_sides": "go_soi"
+   },
+   "dining_chair": {
+    "frame": "go_soi",
+    "seat": "vai_dem_ghe",
+    "box_top": "vai_dem_ghe",
+    "box_sides": "go_soi"
+   },
+   "bar_stool": {
+    "frame": "go_soi",
+    "seat": "vai_dem_ghe",
+    "box_top": "vai_dem_ghe",
+    "box_sides": "go_soi"
+   },
+   "stool": {
+    "body": "vai_dem_ghe",
+    "box_top": "vai_dem_ghe",
+    "box_sides": "vai_dem_ghe"
+   },
+   "bench": {
+    "frame": "go_soi",
+    "cushion": "vai_sage",
+    "box_top": "vai_sage",
+    "box_sides": "go_soi"
+   },
+   "coffee_table": {
+    "top": "go_soi_dam",
+    "frame": "thep_den_noi_that",
+    "box_top": "go_soi_dam",
+    "box_sides": "go_soi_dam"
+   },
+   "nightstand": {
+    "body": "go_soi",
+    "box_top": "go_soi",
+    "box_sides": "go_soi"
+   },
+   "kitchen_counter": {
+    "body": "tu_bep_trang",
+    "doors": "tu_bep_duoi_xanh",
+    "top": "da_thach_anh_trang",
+    "backsplash": "gach_op_bep_75x300",
+    "plinth": "den_mo",
+    "box_top": "da_thach_anh_trang",
+    "box_sides": "tu_bep_duoi_xanh"
+   },
+   "counter": {
+    "body": "tu_bep_trang",
+    "doors": "tu_bep_duoi_xanh",
+    "top": "da_thach_anh_trang",
+    "backsplash": "gach_op_bep_75x300",
+    "plinth": "den_mo",
+    "box_top": "da_thach_anh_trang",
+    "box_sides": "tu_bep_duoi_xanh"
+   },
+   "upper_cabinet": {
+    "body": "tu_bep_trang",
+    "doors": "tu_bep_trang",
+    "box_top": "tu_bep_trang",
+    "box_sides": "tu_bep_trang"
+   },
+   "shoe_cabinet": {
+    "body": "tu_bep_trang",
+    "doors": "go_soi",
+    "top": "go_soi",
+    "plinth": "den_mo",
+    "box_top": "go_soi",
+    "box_sides": "go_soi"
+   },
+   "low_cabinet": {
+    "body": "go_soi",
+    "box_top": "go_soi",
+    "box_sides": "go_soi"
+   },
+   "sideboard": {
+    "body": "go_soi",
+    "accent": "go_oc_cho_noi_that",
+    "box_top": "go_soi",
+    "box_sides": "go_soi"
+   },
+   "dresser": {
+    "body": "go_soi",
+    "box_top": "go_soi",
+    "box_sides": "go_soi"
+   },
+   "shelf": {
+    "body": "go_soi",
+    "box_top": "go_soi",
+    "box_sides": "go_soi"
+   },
+   "tv": {
+    "screen": "kinh_den",
+    "body": "den_mo",
+    "box_top": "den_mo",
+    "box_sides": "kinh_den"
+   },
+   "window_bench": {
+    "body": "go_soi",
+    "cushion": "vai_sage",
+    "base": "den_mo",
+    "box_top": "vai_sage",
+    "box_sides": "go_soi"
+   },
+   "bay_seat": {
+    "body": "go_soi",
+    "cushion": "vai_sage",
+    "box_top": "vai_sage",
+    "box_sides": "go_soi"
+   },
+   "step": {
+    "body": "go_soi",
+    "box_top": "go_soi",
+    "box_sides": "go_soi"
+   },
+   "meeting_table": {
+    "top": "go_soi_dam",
+    "legs": "thep_den_noi_that",
+    "box_top": "go_soi_dam",
+    "box_sides": "go_soi_dam"
+   },
+   "office_chair": {
+    "body": "ghe_vp_den",
+    "box_top": "ghe_vp_den",
+    "box_sides": "ghe_vp_den"
+   },
+   "vanity": {
+    "cabinet": "go_soi",
+    "basin": "su_trang",
+    "mirror": "guong",
+    "box_top": "su_trang",
+    "box_sides": "go_soi"
+   },
+   "basin": {
+    "cabinet": "go_soi",
+    "basin": "su_trang",
+    "mirror": "guong",
+    "box_top": "su_trang",
+    "box_sides": "go_soi"
+   },
+   "toilet": {
+    "body": "su_trang",
+    "box_top": "su_trang",
+    "box_sides": "su_trang"
+   },
+   "bathtub": {
+    "body": "su_trang",
+    "box_top": "su_trang",
+    "box_sides": "su_trang"
+   },
+   "utility_sink": {
+    "body": "su_trang",
+    "box_top": "su_trang",
+    "box_sides": "su_trang"
+   },
+   "sink": {
+    "body": "inox_xuoc",
+    "box_top": "inox_xuoc",
+    "box_sides": "inox_xuoc"
+   },
+   "shower": {
+    "glass": "kinh_tam_8",
+    "fittings": "crom",
+    "floor": "gach_wc_san_300",
+    "box_top": "gach_wc_san_300",
+    "box_sides": "gach_wc_san_300"
+   },
+   "shower_area": {
+    "glass": "kinh_tam_8",
+    "fittings": "crom",
+    "floor": "gach_wc_san_300",
+    "box_top": "gach_wc_san_300",
+    "box_sides": "gach_wc_san_300"
+   },
+   "shower_head": {
+    "body": "crom",
+    "box_top": "crom",
+    "box_sides": "crom"
+   },
+   "floor_drain": {
+    "body": "inox_xuoc",
+    "box_top": "inox_xuoc",
+    "box_sides": "inox_xuoc"
+   },
+   "floor_access": {
+    "body": "inox_xuoc",
+    "box_top": "inox_xuoc",
+    "box_sides": "inox_xuoc"
+   },
+   "fridge": {
+    "body": "tu_lanh_inox",
+    "box_top": "tu_lanh_inox",
+    "box_sides": "tu_lanh_inox"
+   },
+   "washer": {
+    "body": "thiet_bi_trang",
+    "box_top": "thiet_bi_trang",
+    "box_sides": "thiet_bi_trang"
+   },
+   "dryer": {
+    "body": "thiet_bi_trang",
+    "box_top": "thiet_bi_trang",
+    "box_sides": "thiet_bi_trang"
+   },
+   "dishwasher": {
+    "body": "thiet_bi_trang",
+    "box_top": "thiet_bi_trang",
+    "box_sides": "thiet_bi_trang"
+   },
+   "water_heater": {
+    "body": "thiet_bi_trang",
+    "box_top": "thiet_bi_trang",
+    "box_sides": "thiet_bi_trang"
+   },
+   "hob": {
+    "body": "kinh_den",
+    "box_top": "kinh_den",
+    "box_sides": "kinh_den"
+   },
+   "hood": {
+    "body": "inox_xuoc",
+    "box_top": "inox_xuoc",
+    "box_sides": "inox_xuoc"
+   },
+   "ac_indoor": {
+    "body": "nhua_trang",
+    "box_top": "nhua_trang",
+    "box_sides": "nhua_trang"
+   },
+   "ac_cassette": {
+    "body": "nhua_trang",
+    "box_top": "nhua_trang",
+    "box_sides": "nhua_trang"
+   },
+   "rug": {
+    "body": "tham_xam",
+    "box_top": "tham_xam",
+    "box_sides": "tham_xam"
+   },
+   "plant": {
+    "leaves": "cay_xanh",
+    "pot": "chau_cay",
+    "box_top": "cay_xanh",
+    "box_sides": "cay_xanh"
+   },
+   "planter_builtin": {
+    "body": "go_soi",
+    "soil": "dat_trong",
+    "leaves": "cay_xanh",
+    "box_top": "cay_xanh",
+    "box_sides": "go_soi"
+   },
+   "basket": {
+    "body": "may_dan",
+    "box_top": "may_dan",
+    "box_sides": "may_dan"
+   },
+   "outdoor_table": {
+    "top": "go_soi_dam",
+    "frame": "thep_den_noi_that",
+    "box_top": "go_soi_dam",
+    "box_sides": "go_soi_dam"
+   },
+   "outdoor_set": {
+    "top": "go_soi_dam",
+    "frame": "thep_den_noi_that",
+    "box_top": "go_soi_dam",
+    "box_sides": "go_soi_dam"
+   },
+   "drying_rack": {
+    "body": "crom",
+    "box_top": "crom",
+    "box_sides": "crom"
+   }
+  },
+  "furniture_override": {
+   "T1": {
+    "counter": {
+     "body": "go_soi",
+     "top": "go_soi",
+     "note": "T1 \"counter\" = mặt bàn gỗ khu giặt",
+     "box_top": "go_soi",
+     "box_sides": "go_soi"
+    },
+    "kitchen_counter": {
+     "body": "tu_bep_trang",
+     "doors": "tu_bep_trang",
+     "top": "da_den_kim_sa",
+     "backsplash": "kinh_op_bep_xam",
+     "plinth": "den_mo",
+     "box_top": "da_den_kim_sa",
+     "box_sides": "tu_bep_trang"
+    },
+    "rug": {
+     "body": "tham_hoa_van",
+     "box_top": "tham_hoa_van",
+     "box_sides": "tham_hoa_van"
+    }
+   },
+   "D": {
+    "bed": {
+     "frame": "boc_dau_giuong_xam",
+     "headboard": "boc_dau_giuong_xam",
+     "headboard_panel": "da_cam_dat",
+     "mattress": "chan_ga",
+     "base": "den_mo",
+     "box_top": "chan_ga",
+     "box_sides": "boc_dau_giuong_xam"
+    },
+    "wardrobe": {
+     "body": "trang_mo",
+     "doors": "trang_mo",
+     "plinth": "den_mo",
+     "box_top": "trang_mo",
+     "box_sides": "trang_mo"
+    },
+    "desk": {
+     "top": "trang_mo",
+     "body": "trang_mo",
+     "box_top": "trang_mo",
+     "box_sides": "trang_mo"
+    },
+    "stool": {
+     "body": "da_cam_dat",
+     "box_top": "da_cam_dat",
+     "box_sides": "da_cam_dat"
+    },
+    "tv": {
+     "screen": "kinh_den",
+     "body": "go_toi_tu_tv",
+     "box_top": "go_toi_tu_tv",
+     "box_sides": "kinh_den"
+    }
+   },
+   "E": {
+    "bed": {
+     "frame": "boc_dau_giuong_xam",
+     "headboard": "boc_dau_giuong_xam",
+     "headboard_panel": "da_cam_dat",
+     "mattress": "chan_ga",
+     "base": "den_mo",
+     "box_top": "chan_ga",
+     "box_sides": "boc_dau_giuong_xam"
+    },
+    "wardrobe": {
+     "body": "trang_mo",
+     "doors": "trang_mo",
+     "plinth": "den_mo",
+     "box_top": "trang_mo",
+     "box_sides": "trang_mo"
+    },
+    "desk": {
+     "top": "trang_mo",
+     "body": "trang_mo",
+     "box_top": "trang_mo",
+     "box_sides": "trang_mo"
+    },
+    "stool": {
+     "body": "da_cam_dat",
+     "box_top": "da_cam_dat",
+     "box_sides": "da_cam_dat"
+    },
+    "counter": {
+     "body": "tu_bep_trang",
+     "doors": "go_soi",
+     "top": "da_den_bep_E",
+     "backsplash": "terrazzo_E",
+     "plinth": "den_mo",
+     "box_top": "da_den_bep_E",
+     "box_sides": "go_soi"
+    },
+    "dining": {
+     "top": "da_van_may_trang",
+     "legs": "go_soi",
+     "box_top": "da_van_may_trang",
+     "box_sides": "go_soi"
+    },
+    "fridge": {
+     "body": "den_bong",
+     "box_top": "den_bong",
+     "box_sides": "den_bong"
+    },
+    "washer": {
+     "body": "den_bong",
+     "box_top": "den_bong",
+     "box_sides": "den_bong"
+    },
+    "shelf": {
+     "body": "go_soi",
+     "box_top": "go_soi",
+     "box_sides": "go_soi"
+    }
+   },
+   "G": {
+    "sofa": {
+     "fabric": "vai_sofa_reu",
+     "legs": "go_oc_cho_noi_that",
+     "box_top": "vai_sofa_reu",
+     "box_sides": "vai_sofa_reu"
+    },
+    "tv": {
+     "screen": "kinh_den",
+     "body": "go_toi_tu_tv",
+     "box_top": "go_toi_tu_tv",
+     "box_sides": "kinh_den"
+    }
+   },
+   "B": {
+    "sofa": {
+     "fabric": "vai_sofa_xanh_xam",
+     "legs": "go_oc_cho_noi_that",
+     "box_top": "vai_sofa_xanh_xam",
+     "box_sides": "vai_sofa_xanh_xam"
+    }
+   },
+   "VP": {
+    "desk": {
+     "top": "go_soi_dam",
+     "legs": "thep_den_noi_that",
+     "box_top": "go_soi_dam",
+     "box_sides": "go_soi_dam"
+    },
+    "low_cabinet": {
+     "body": "tu_bep_trang",
+     "top": "go_soi",
+     "box_top": "go_soi",
+     "box_sides": "tu_bep_trang"
+    }
+   }
+  },
+  "furniture_item": {},
+  "walls": {
+   "existing_brick": {
+    "interior": "son_trong",
+    "exterior": "by_facade",
+    "note": "tường gạch cũ giữ (T1/T2: brick_existing / status existing)"
+   },
+   "alc_new": {
+    "interior": "son_trong",
+    "exterior": "by_facade",
+    "note": "tường mới ALC/AAC 100–150 (alc100_new, alc100, AAC new) – bả + sơn 2 mặt"
+   },
+   "alc_infill": {
+    "interior": "son_trong",
+    "exterior": "by_facade",
+    "note": "xây bịt ô cũ – theo mặt tường chứa nó"
+   },
+   "pipe_box": {
+    "interior": "son_trong"
+   },
+   "parapet_existing": {
+    "interior": "son_trong",
+    "exterior": "ton_song",
+    "note": "tường chắn mái cũ +7,20..+8,20 (T3) – v5 ốp tôn"
+   },
+   "wc_wall_face": {
+    "interior": "gach_wc_tuong_300x600",
+    "tile_height_m": {
+     "T1": 2.7,
+     "T2": 2.6,
+     "T3": 2.6
+    }
+   },
+   "glass": {
+    "glass": "kinh_trong",
+    "frame": "nhom_den"
+   },
+   "glass_partition": {
+    "glass": "kinh_trong",
+    "frame": "nhom_den",
+    "note": "T2 VP (HT10/2025) dùng kinh_toi ở mặt ngoài"
+   },
+   "shower_glass": {
+    "glass": "kinh_tam_8",
+    "trim": "crom"
+   },
+   "class_aliases": {
+    "brick_existing": "existing_brick",
+    "existing": "existing_brick",
+    "alc100_new": "alc_new",
+    "alc100": "alc_new",
+    "new": "alc_new",
+    "alc100_infill": "alc_infill",
+    "infill": "alc_infill",
+    "pipe_box": "pipe_box",
+    "parapet_existing": "parapet_existing",
+    "glass": "glass",
+    "glass_wall": "glass",
+    "glass_partition": "glass_partition",
+    "shower_glass": "shower_glass"
+   }
+  },
+  "facade": {
+   "axes": "Blender: +x = mặt tiền (nam, x≈15–16,2); x=0 mặt sau (bắc); y=0 ranh đông; y=−10 ranh tây; z tuyệt đối (±0 = sàn T1)",
+   "front_x_max": {
+    "material": "son_ngoai_trang",
+    "where": "mặt tiền T1 (tường PN2 x 15), T2 khối cũ x 8,1 + 4 trụ trang trí, mép sàn BT"
+   },
+   "corridor_y_-5": {
+    "material": "son_ngoai_trang",
+    "where": "tường căn G / server / sảnh T3 ra hành lang (ALC 100 sơn ngoài)"
+   },
+   "rear_x_0": [
+    {
+     "z": [
+      -0.5,
+      8.2
+     ],
+     "material": "ton_song",
+     "note": "ốp tôn sóng trên tường gạch cũ – TẠM TÍNH"
+    },
+    {
+     "z": [
+      8.2,
+      11.2
+     ],
+     "material": "son_ngoai_ghi",
+     "note": "T3 ALC bả + sơn chống thấm màu ghi theo tôn"
+    }
+   ],
+   "side_east_y_0": [
+    {
+     "z": [
+      -0.5,
+      8.2
+     ],
+     "material": "ton_song"
+    },
+    {
+     "z": [
+      8.2,
+      11.2
+     ],
+     "material": "son_ngoai_ghi",
+     "note": "hoặc ốp tôn liền như v5 – chờ chốt"
+    }
+   ],
+   "side_west_y_-10": [
+    {
+     "z": [
+      -0.5,
+      8.2
+     ],
+     "material": "ton_song"
+    },
+    {
+     "z": [
+      8.2,
+      11.2
+     ],
+     "material": "son_ngoai_ghi",
+     "note": "hoặc ốp tôn liền như v5 – chờ chốt"
+    }
+   ],
+   "decorative_fins": "son_ngoai_trang",
+   "slab_edges": "son_ngoai_trang",
+   "bay_box_D": {
+    "glass": "kinh_trong",
+    "mullions": "nhom_den",
+    "side_walls": "son_ngoai_trang",
+    "console": "son_ngoai_trang"
+   },
+   "glass_facades": {
+    "T1_living_x11": "kinh_trong",
+    "T2_office_x15": "kinh_toi",
+    "T3_G_bedroom_x15": "kinh_trong",
+    "frames": "nhom_den"
+   },
+   "note": "Ngoại thất v5 (28/10) vẽ tôn cả T3 – bản vẽ 04–05/11 đổi T3 sang ALC sơn; vùng tôn T1/T2 là \"tạm tính\"."
+  },
+  "facade_text_rules": [
+   {
+    "match": "kính tối",
+    "material": {
+     "glass": "kinh_toi",
+     "frame": "nhom_den"
+    }
+   },
+   {
+    "match": "kính",
+    "material": {
+     "glass": "kinh_trong",
+     "frame": "nhom_den"
+    }
+   },
+   {
+    "match": "\\(tường rào\\)",
+    "material": {
+     "material": "da_che_xam",
+     "note": "vùng tổng hợp – tra mapping.site.fence theo từng phần (đá chẻ, granite, cổng gỗ, hoa gió)"
+    }
+   },
+   {
+    "match": "khoảng hở",
+    "material": null
+   },
+   {
+    "match": "hoa gió",
+    "material": "son_ngoai_trang"
+   },
+   {
+    "match": "đá chẻ",
+    "material": "da_che_xam"
+   },
+   {
+    "match": "granite",
+    "material": "granite_xam"
+   },
+   {
+    "match": "gỗ nâu",
+    "material": {
+     "leaf": "go_cong_nau",
+     "frame": "nhom_den"
+    }
+   },
+   {
+    "match": "mái ALC",
+    "material": {
+     "top": "mai_alc_chong_tham",
+     "fascia": "diem_mai_xam"
+    }
+   },
+   {
+    "match": "diềm|máng|úp nóc|tôn/inox",
+    "material": "diem_mai_xam"
+   },
+   {
+    "match": "màu ghi|bả \\+ sơn ngoài",
+    "material": "son_ngoai_ghi"
+   },
+   {
+    "match": "ALC 100 \\+ chống thấm",
+    "material": "mai_alc_chong_tham"
+   },
+   {
+    "match": "tôn sóng|TÔN SÓNG|ốp tôn",
+    "material": "ton_song"
+   },
+   {
+    "match": "tấm PV",
+    "material": "pin_mat_troi"
+   },
+   {
+    "match": "^inox$",
+    "material": "bon_inox"
+   },
+   {
+    "match": "thép",
+    "material": "thep_son_den"
+   },
+   {
+    "match": "sơn ngoài|sơn trắng|BTCT sơn|bê tông sơn|bê tông/sơn",
+    "material": "son_ngoai_trang"
+   },
+   {
+    "match": "gạch ngoài trời",
+    "material": "gach_san_vuon"
+   },
+   {
+    "match": "^bê tông$",
+    "material": "be_tong"
+   },
+   {
+    "match": "gạch|ALC|AAC|BTCT|bê tông",
+    "material": null
+   }
+  ],
+  "facade_zone_text": {
+   "ALC 100 bả + sơn ngoài (hoặc ốp tôn liền – chờ chốt)": "son_ngoai_ghi",
+   "ALC 100 bả + sơn ngoài chống thấm (màu ghi theo tôn)": "son_ngoai_ghi",
+   "bê tông/sơn – mép sàn T2 cũ": "son_ngoai_trang",
+   "cổng chính gỗ nâu (lùa/mở)": {
+    "leaf": "go_cong_nau",
+    "frame": "nhom_den"
+   },
+   "cửa ngõ gỗ nâu, khung nhôm đen": {
+    "leaf": "go_cong_nau",
+    "frame": "nhom_den"
+   },
+   "diềm + máng xối thép sơn": "diem_mai_xam",
+   "khoảng hở (cây) dưới dầm đỉnh": null,
+   "kính trong khung nhôm đen (PN G T3)": {
+    "glass": "kinh_trong",
+    "frame": "nhom_den"
+   },
+   "kính trong khung nhôm đen (hộp kính D)": {
+    "glass": "kinh_trong",
+    "frame": "nhom_den"
+   },
+   "kính trong khung nhôm đen (vách phòng khách T1)": {
+    "glass": "kinh_trong",
+    "frame": "nhom_den"
+   },
+   "kính tối khung nhôm đen (văn phòng T2)": {
+    "glass": "kinh_toi",
+    "frame": "nhom_den"
+   },
+   "mái ALC + diềm thép sơn xám": {
+    "top": "mai_alc_chong_tham",
+    "fascia": "diem_mai_xam"
+   },
+   "sơn ngoài trắng (v5 son_ngoai_2)": "son_ngoai_trang",
+   "sơn ngoài trắng – tường T2 x 8,1 + 4 trụ trang trí": "son_ngoai_trang",
+   "thép sơn đen (lan can, thang, cột)": "thep_son_den",
+   "tường gạch hoa gió sơn trắng": "son_ngoai_trang",
+   "đá chẻ / granite / gỗ cổng / hoa gió (tường rào)": {
+    "material": "da_che_xam",
+    "note": "vùng tổng hợp – tra mapping.site.fence theo từng phần (đá chẻ, granite, cổng gỗ, hoa gió)"
+   },
+   "đá chẻ xám": "da_che_xam",
+   "đá chẻ xám (ốp dầm đỉnh)": "da_che_xam",
+   "ốp granite xám": "granite_xam",
+   "ốp tôn sóng xám xanh (v5 ton_vach) trên tường gạch cũ – TẠM TÍNH": "ton_song",
+   "ốp tôn sóng xám xanh (v5 ton_vach) – TẠM TÍNH": "ton_song"
+  },
+  "roof": {
+   "top": "mai_alc_chong_tham",
+   "underside": "tran_alc_son",
+   "fascia": "diem_mai_xam",
+   "gutter": "diem_mai_xam",
+   "purlins_C200": "thep_ma_kem",
+   "pv_panels": "pin_mat_troi",
+   "water_tank": "bon_inox",
+   "tank_stand": "thep_son_den",
+   "glass_roof_T1_living": "kinh_trong",
+   "legacy_v5": "ton_mai_v5",
+   "note": "Mái ALC 100 dốc 4,88 % (trước) / 5,88 % (sau), chống thấm mặt trên (xám). v5 vẽ tôn mái – chỉ tham khảo."
+  },
+  "railing": {
+   "material": "thep_son_den",
+   "spec": "tay vịn 50×50, song đứng vuông 24 @~120, cao 1,10 (T2/T3); lan can vế thang song 30 @~0,5, tay vịn +0,95"
+  },
+  "steel": {
+   "columns_beams": "thep_son_den",
+   "frame_T3_box": "thep_son_den",
+   "stair": "thep_son_den",
+   "stair_landing_plate": "thep_son_den",
+   "purlins_C200": "thep_ma_kem",
+   "anchor_plates": "thep_ma_kem",
+   "bay_console_D": "son_ngoai_trang",
+   "paint_spec": "Sơn chống gỉ epoxy giàu kẽm + phủ PU ≥ 200 µm (ven biển), màu đen như lan can/thang; xà gồ C200×65×2,5 mạ kẽm (không sơn)",
+   "source": "khoi_luong/thep/v2510/khung_final.json + kien_truc_2d.json (thép sơn đen) + ngoại thất v5 thep_son"
+  },
+  "site": {
+   "lawn": "co",
+   "paths": "gach_san_vuon",
+   "porch_steps_T1-13": "gach_san_vuon",
+   "back_yard_T1-12": "gach_wc_san_300",
+   "planting_beds": "dat_trong",
+   "planter_concrete": "be_tong",
+   "trees_shrubs": "cay_xanh",
+   "fence": {
+    "TRU-DA-TAY": "da_che_xam",
+    "TRU-DA-DONG": "da_che_xam",
+    "DAM-DINH": "da_che_xam",
+    "HOA-GIO": "son_ngoai_trang",
+    "TRU-GRANITE-1": "granite_xam",
+    "TRU-GRANITE-2": "granite_xam",
+    "CUA-NGO": {
+     "leaf": "go_cong_nau",
+     "frame": "nhom_den"
+    },
+    "CONG-CHINH": {
+     "leaf": "go_cong_nau",
+     "frame": "nhom_den"
+    },
+    "KHE-HO": null
+   },
+   "side_fences": null,
+   "note": "Hàng rào hông chưa có số liệu (v5 không dựng)."
+  },
+  "scene_json": {
+   "note": "Đối chiếu web3d/scene.json (build_scene.py 09/11): mỗi đối tượng có ref = mã trong mat_bang (rooms/doors/windows/furniture/site) và mat = khoá vật liệu sơ đồ. Thứ tự tra: theo ref (rooms/doors/windows/furniture/site.fence) → by_scene_mat. Trục: three (X,Y,Z) = (x, z, −y) → u của sàn = three +X, v = three −Z.",
+   "by_scene_mat": {
+    "existing_brick": "son_trong",
+    "alc_new": "son_trong",
+    "pipe_box": "son_trong",
+    "rc": "tran_son_trang",
+    "rc_paint": "son_ngoai_trang",
+    "glass": "kinh_trong",
+    "glass_frosted": "kinh_mo",
+    "alu_dark": "nhom_den",
+    "steel": "thep_son_den",
+    "steel_galv": "thep_ma_kem",
+    "steel_rod": "thep_son_den",
+    "railing": "thep_son_den",
+    "handrail": "thep_son_den",
+    "roof_alc": "mai_alc_chong_tham",
+    "roof_trim": "diem_mai_xam",
+    "floor_existing": "be_tong",
+    "door_walnut": "go_oc_cho",
+    "door_white": "cua_laminate_trang",
+    "door_glass": "kinh_trong",
+    "door_frame": "nhom_den",
+    "grille": "thep_son_den",
+    "furn_wood": "go_soi",
+    "furn_soft": "vai_sofa_be",
+    "furn_white": "su_trang",
+    "furn_dark": "kinh_den",
+    "furn_stone": "da_thach_anh_trang",
+    "furn_plant": "cay_xanh",
+    "furn_wet": "gach_wc_san_300",
+    "grass": "co",
+    "paving": "gach_san_vuon",
+    "ground": "dat_trong",
+    "stone": "da_che_xam",
+    "granite": "granite_xam",
+    "breeze_block": "son_ngoai_trang",
+    "gate_wood": "go_cong_nau",
+    "planter": "be_tong",
+    "tree": "cay_xanh",
+    "water_tank": "bon_inox",
+    "pv": "pin_mat_troi",
+    "ac_unit": "thiet_bi_trang",
+    "foundation": "be_tong",
+    "road": null,
+    "sidewalk": null,
+    "demolish": null
+   },
+   "by_scene_mat_note": "null = giữ màu sơ đồ của scene.json (bối cảnh / phá dỡ). Tường (existing_brick, alc_new) là khối đặc: mặt trong = son_trong, mặt ngoài theo facade; mặt tường phòng WC theo rooms[ref].walls.",
+   "roof_faces": {
+    "top": "mai_alc_chong_tham",
+    "bottom": "tran_alc_son"
+   },
+   "door_frame_by_ref": "doors[ref].materials.frame (vd. cửa óc chó T1 khuôn óc chó); ref không có trong doors (Dn1-*, Dn2-WC2, D-T2-07a/b, T2-03, D3-tren) → nhom_den",
+   "slab_refs": {
+    "NEN-T1": "be_tong",
+    "SAN-SAU": "gach_wc_san_300",
+    "F-T2-LT": "spc_soi",
+    "F-T3": "spc_soi",
+    "S-T2-HL": "gach_ngoai_600",
+    "S-T2-BC": "gach_ngoai_600",
+    "CONSOLE-D": "son_ngoai_trang",
+    "S-MAI-CU": "be_tong",
+    "S-T2-KHOI": "tran_son_trang",
+    "S-T2-VP": "tran_son_trang",
+    "note": "mặt trên sàn trong phòng lấy theo rooms[].floor (ô phòng z+12 mm); khoá này cho phần sàn lộ ngoài phòng / cạnh sàn"
+   },
+   "roof_refs": {
+    "MAI-KINH-PK": "kinh_trong",
+    "MAI-KINH-PK-XA": "nhom_den",
+    "R-FRONT": "mai_alc_chong_tham",
+    "R-REAR": "mai_alc_chong_tham"
+   },
+   "equipment_refs": {
+    "BON-1500L": "bon_inox",
+    "PIN-MT": "pin_mat_troi",
+    "GD-CN": "thep_son_den"
+   },
+   "site_refs": {
+    "SAN-VUON": "co",
+    "LOI-CONG-HIEN": "gach_san_vuon",
+    "LOI-THANG": "gach_san_vuon",
+    "DAT-TRONG": "dat_trong",
+    "BON-BIEN-DONG": "dat_trong",
+    "BON-CAY-PN2": "be_tong",
+    "BON-CHAN-CONG": "dat_trong",
+    "BON-TRUOC-KINH": "dat_trong",
+    "TRU-DA-TAY": "da_che_xam",
+    "TRU-DA-DONG": "da_che_xam",
+    "DAM-DINH": "da_che_xam",
+    "HOA-GIO": "son_ngoai_trang",
+    "TRU-GRANITE-1": "granite_xam",
+    "TRU-GRANITE-2": "granite_xam",
+    "CONG-CHINH": "go_cong_nau",
+    "CUA-NGO": "go_cong_nau",
+    "VIA-HE": null,
+    "VIA-HE-2": null,
+    "DUONG": null
+   },
+   "stair_refs_paving": "bậc tam cấp hiên (stairs mat=paving) → gach_san_vuon"
+  },
+  "soft_furnishings_lighting": {
+   "curtain_sheer": "rem_voan",
+   "curtain_blackout": "rem_vai",
+   "light_panel": "den_led",
+   "downlight": "den_led",
+   "note": "Rèm/đèn không có trong mat_bang furniture – dùng khi viewer có đối tượng rèm/đèn."
+  }
+ },
+ "blender_material_index": {
+  "T3": {
+   "be_tong": "be_tong",
+   "bon_inox": "bon_inox",
+   "chan_len": "chan_ga",
+   "chan_len_xam_E": "chan_ga",
+   "chan_phu": "chan_ga",
+   "chan_phu_trang_xam_E": "chan_ga",
+   "chan_tu_bep_sang_E": "tu_bep_trang",
+   "co": "co",
+   "crom_bong": "crom",
+   "crom_mo": "crom",
+   "cua_go_trang": "cua_laminate_trang",
+   "da_cam_dat_bang_dau_giuong_E": "da_cam_dat",
+   "da_caramel_don_E": "da_cam_dat",
+   "da_che": "da_che_xam",
+   "da_den_mat_bep_E": "da_den_bep_E",
+   "da_thach_anh_trang": "da_thach_anh_trang",
+   "da_van_may_trang_ban_an_E": "da_van_may_trang",
+   "dat": "dat_trong",
+   "dau_giuong": "dau_giuong_vai",
+   "den_bong_tu_lanh_E": "den_bong",
+   "den_mo": "den_mo",
+   "gach_ngoai_600": "gach_ngoai_600",
+   "gach_op_bep_75x300": "gach_op_bep_75x300",
+   "gach_san": "gach_san_vuon",
+   "gach_vien_loi_di": "gach_ngoai_600",
+   "gach_wc_san_300": "gach_wc_san_300",
+   "gach_wc_tuong_300x600": "gach_wc_tuong_300x600",
+   "go_ban_tra_x": "go_soi_dam",
+   "go_ban_tra_y": "go_soi_dam",
+   "go_cong": "go_cong_nau",
+   "go_oc_cho": "go_oc_cho_noi_that",
+   "go_oc_cho_doc": "go_oc_cho",
+   "go_soi": "go_soi",
+   "go_soi_dung": "go_soi",
+   "goi_trang": "chan_ga",
+   "granite": "granite_xam",
+   "guong": "guong",
+   "inox_bong": "crom",
+   "inox_chau_rua": "inox_xuoc",
+   "inox_xuoc": "inox_xuoc",
+   "kinh": "kinh_trong",
+   "kinh_cua_may_giat": "kinh_den",
+   "kinh_cua_may_giat_E": "kinh_den",
+   "kinh_den_bep_tu_E": "kinh_den",
+   "kinh_mo": "kinh_mo",
+   "kinh_vach_tam_8mm": "kinh_tam_8",
+   "len_tuong": "len_trang",
+   "man_hinh": "kinh_den",
+   "modern_wooden_cabinet": "go_toi_tu_tv",
+   "nem_ga": "chan_ga",
+   "nep_nhom": "crom",
+   "nhom_den": "nhom_den",
+   "nhua_den_mo": "den_mo",
+   "nhua_trang": "nhua_trang",
+   "potted_plant_01_leaves": "cay_xanh",
+   "potted_plant_01_pot": "chau_cay",
+   "potted_plant_02_leaves": "cay_xanh",
+   "potted_plant_02_pot": "chau_cay",
+   "rem_cuon_xam_dam_E": "rem_vai",
+   "rem_vai_linen": "rem_vai",
+   "rem_voan": "rem_voan",
+   "rem_xam_can_sang_E": "rem_vai",
+   "san_lot_vua": "be_tong",
+   "son_ngoai": "son_ngoai_trang",
+   "son_ngoai_v2": "son_ngoai_trang",
+   "son_trang": "son_trong",
+   "spc_soi_tu_nhien": "spc_soi",
+   "su_trang": "su_trang",
+   "tay_nam_den": "phu_kien_den",
+   "terrazzo_trang_hat_mau_E": "terrazzo_E",
+   "tham": "tham_xam",
+   "tham_xam_PN_E": "tham_xam",
+   "thep_den": "thep_den_noi_that",
+   "thep_son": "thep_son_den",
+   "tran_alc": "tran_alc_son",
+   "tran_wc_chong_am": "tran_wc",
+   "trang_mo_ban_treo_E": "trang_mo",
+   "trang_mo_tu_ao_E": "trang_mo",
+   "tree_small_02_leaves": "cay_xanh",
+   "tu_bep_duoi": "tu_bep_duoi_xanh",
+   "tu_lanh": "tu_lanh_inox",
+   "tu_trang": "tu_bep_trang",
+   "vai_dem_buc_xam_nhat_E": "vai_sage",
+   "vai_dem_ghe": "vai_dem_ghe",
+   "vai_dem_ghe_be_E": "vai_dem_ghe",
+   "vai_khung_giuong_xam_E": "boc_dau_giuong_xam",
+   "vai_olive": "vai_sofa_reu",
+   "vai_sofa": "vai_sofa_be",
+   "vai_sofa_be_xam_E": "vai_sofa_be",
+   "vai_sofa_reu": "vai_sofa_reu",
+   "vai_sofa_xanh": "vai_sofa_xanh_xam",
+   "vai_xanh_sage": "vai_sage",
+   "vo_binh_nong_lanh": "thiet_bi_trang",
+   "vo_may_giat": "thiet_bi_trang",
+   "vo_may_giat_den_E": "den_bong",
+   "wicker_basket_02": "may_dan"
+  },
+  "T2": {
+   "be_tong": "be_tong",
+   "bon_inox": "bon_inox",
+   "chan_len": "chan_ga",
+   "chan_len.001": "chan_ga",
+   "chan_len_xanh_xo_T2": "chan_ga",
+   "chan_phu": "chan_ga",
+   "chan_phu.001": "chan_ga",
+   "co": "co",
+   "crom_bong": "crom",
+   "crom_mo": "crom",
+   "cua_go_trang": "cua_laminate_trang",
+   "da_che": "da_che_xam",
+   "da_marble": "da_marble_be",
+   "da_thach_anh_trang": "da_thach_anh_trang",
+   "dat": "dat_trong",
+   "dau_giuong": "dau_giuong_vai",
+   "dau_giuong.001": "dau_giuong_vai",
+   "den_mo": "den_mo",
+   "den_mo.001": "den_mo",
+   "gach_ngoai_600": "gach_ngoai_600",
+   "gach_op_bep": "gach_op_bep_75x300",
+   "gach_op_bep_75x300": "gach_op_bep_75x300",
+   "gach_san": "gach_san_vuon",
+   "gach_wc_san_300": "gach_wc_san_300",
+   "gach_wc_tuong_300x600": "gach_wc_tuong_300x600",
+   "go_ban_hop": "go_soi_dam",
+   "go_ban_tra_x": "go_soi_dam",
+   "go_cong": "go_cong_nau",
+   "go_cua": "go_cua_cu",
+   "go_cua_T2": "go_cua_cu",
+   "go_mat_ban_lv_x": "go_soi_dam",
+   "go_mat_ban_lv_y": "go_soi_dam",
+   "go_oc_cho": "go_oc_cho_noi_that",
+   "go_oc_cho.001": "go_oc_cho_noi_that",
+   "go_oc_cho_T2": "go_oc_cho",
+   "go_soi": "go_soi",
+   "go_soi.001": "go_soi",
+   "go_soi_dung": "go_soi",
+   "go_soi_dung.001": "go_soi",
+   "goi_trang": "chan_ga",
+   "goi_trang.001": "chan_ga",
+   "granite": "granite_xam",
+   "guong": "guong",
+   "guong_tron_T2": "guong",
+   "inox_bong": "crom",
+   "inox_chau_rua": "inox_xuoc",
+   "inox_xuoc": "inox_xuoc",
+   "inox_xuoc.001": "inox_xuoc",
+   "kinh": "kinh_trong",
+   "kinh_cua_may_giat": "kinh_den",
+   "kinh_cua_so_T2": "kinh_trong",
+   "kinh_mo": "kinh_mo",
+   "kinh_mo.001": "kinh_mo",
+   "kinh_vach_tam_8mm": "kinh_tam_8",
+   "led_panel_T2": "den_led",
+   "len_tuong": "len_trang",
+   "len_tuong_T2": "len_trang",
+   "luoi_ghe_T2": "ghe_vp_den",
+   "luoi_ghe_vp_v2_T2": "ghe_vp_den",
+   "man_bat_T2": "kinh_den",
+   "man_hinh": "kinh_den",
+   "man_hinh.001": "kinh_den",
+   "man_laptop": "kinh_den",
+   "modern_wooden_cabinet": "go_toi_tu_tv",
+   "nem_ga": "chan_ga",
+   "nem_ga.001": "chan_ga",
+   "nep_nhom": "crom",
+   "nhom_den": "nhom_den",
+   "nhua_den_mo": "den_mo",
+   "nhua_ghe_vp_T2": "ghe_vp_den",
+   "nhua_trang": "nhua_trang",
+   "pin_mat_troi": "pin_mat_troi",
+   "potted_plant_01_leaves": "cay_xanh",
+   "potted_plant_01_leaves.001": "cay_xanh",
+   "potted_plant_01_pot": "chau_cay",
+   "potted_plant_01_pot.001": "chau_cay",
+   "potted_plant_02_leaves": "cay_xanh",
+   "potted_plant_02_leaves.001": "cay_xanh",
+   "potted_plant_02_pot": "chau_cay",
+   "potted_plant_02_pot.001": "chau_cay",
+   "rem_cuon_T2": "rem_vai",
+   "rem_vai_linen": "rem_vai",
+   "rem_voan": "rem_voan",
+   "rem_voan.001": "rem_voan",
+   "son_ngoai": "son_ngoai_trang",
+   "son_trang": "son_trong",
+   "son_trang_T2": "son_trong",
+   "spc_soi_tu_nhien": "spc_soi",
+   "su_trang": "su_trang",
+   "su_trang.001": "su_trang",
+   "tay_nam_den": "phu_kien_den",
+   "tham": "tham_xam",
+   "tham.001": "tham_xam",
+   "tham_boho": "tham_hoa_van",
+   "tham_coi": "tham_xam",
+   "thep_den": "thep_den_noi_that",
+   "thep_den.001": "thep_den_noi_that",
+   "thep_son": "thep_son_den",
+   "ton_mai": "ton_mai_v5",
+   "ton_vach": "ton_song",
+   "tran_T2": "tran_son_trang",
+   "tran_tha": "tran_tha_600",
+   "tran_wc_chong_am": "tran_wc",
+   "tree_small_02_leaves": "cay_xanh",
+   "tu_bep_duoi": "tu_bep_duoi_xanh",
+   "tu_bep_duoi.001": "tu_bep_duoi_xanh",
+   "tu_lanh": "tu_lanh_inox",
+   "tu_lanh.001": "tu_lanh_inox",
+   "tu_trang": "tu_bep_trang",
+   "tu_trang.001": "tu_bep_trang",
+   "vai_dem_ghe": "vai_dem_ghe",
+   "vai_dem_ghe.001": "vai_dem_ghe",
+   "vai_ghe_vp": "ghe_vp_den",
+   "vai_ghe_vp_T2": "ghe_vp_den",
+   "vai_sofa": "vai_sofa_be",
+   "vai_sofa.001": "vai_sofa_be",
+   "vai_sofa_xanh": "vai_sofa_xanh_xam",
+   "vai_xanh_sage": "vai_sage",
+   "vo_binh_nong_lanh": "thiet_bi_trang",
+   "vo_may_giat": "thiet_bi_trang",
+   "wicker_basket_02": "may_dan"
+  },
+  "T1": {
+   "anthurium_botany_01": "cay_xanh",
+   "be_tong": "be_tong",
+   "be_tong.001": "be_tong",
+   "bon_inox": "bon_inox",
+   "calathea_orbifolia_01": "cay_xanh",
+   "chan_len": "chan_ga",
+   "chan_len_kem_T1": "chan_ga",
+   "chan_len_xam_T1": "chan_ga",
+   "chan_phu": "chan_ga",
+   "chan_phu_cat_T1": "chan_ga",
+   "chan_phu_sage_T1": "chan_ga",
+   "chan_phu_xanh_T1": "chan_ga",
+   "co": "co",
+   "co_xanh": "co",
+   "coi_dan_T1": "may_dan",
+   "coi_T1": "may_dan",
+   "crom_bong": "crom",
+   "crom_mo": "crom",
+   "cua_go_trang": "cua_laminate_trang",
+   "da_che": "da_che_xam",
+   "da_marble": "da_marble_be",
+   "dat": "dat_trong",
+   "dat_bon_cay_T1": "dat_trong",
+   "dau_giuong": "dau_giuong_vai",
+   "den_mo": "den_mo",
+   "didelta_spinosa": "cay_xanh",
+   "fern_02": "cay_xanh",
+   "gach_ngoai_600": "gach_ngoai_600",
+   "gach_op_bep_75x300": "gach_op_bep_75x300",
+   "gach_san": "gach_san_vuon",
+   "gach_the_T1": "gach_the_kem",
+   "gach_wc_san_300": "gach_wc_san_300",
+   "gach_wc_tuong_300x600": "gach_wc_tuong_300x600",
+   "go_cong": "go_cong_nau",
+   "go_cua": "go_cua_cu",
+   "go_oc_cho": "go_oc_cho_noi_that",
+   "go_oc_cho_cua_T1": "go_oc_cho",
+   "go_soi": "go_soi",
+   "go_soi.001": "go_soi",
+   "go_soi_dung": "go_soi",
+   "goi_trang": "chan_ga",
+   "granite": "granite_xam",
+   "guong": "guong",
+   "inox_bong": "crom",
+   "inox_xuoc": "inox_xuoc",
+   "island_tree_02_leaves": "cay_xanh",
+   "kinh": "kinh_trong",
+   "kinh_cua_may_giat": "kinh_den",
+   "kinh_cua_so_T1": "kinh_trong",
+   "kinh_mo": "kinh_mo",
+   "kinh_mo_wc_T1": "kinh_mo",
+   "kinh_vach_tam_8mm": "kinh_tam_8",
+   "la_leaf": "cay_xanh",
+   "la_leaf2": "cay_xanh",
+   "led_panel": "den_led",
+   "len_tuong": "len_trang",
+   "len_tuong_T2": "len_trang",
+   "luoi_ghe": "ghe_vp_den",
+   "man_bat": "kinh_den",
+   "man_hinh": "kinh_den",
+   "mat_ban_trang": "trang_mo",
+   "may_dan_den_T1": "may_dan",
+   "may_dan_T1": "may_dan",
+   "nem_ga": "chan_ga",
+   "nep_nhom": "crom",
+   "nhom_den": "nhom_den",
+   "nhua_den_mo": "den_mo",
+   "nhua_trang": "nhua_trang",
+   "pachira_aquatica_01_bark": "cay_xanh",
+   "pachira_aquatica_01_leaves": "cay_xanh",
+   "periwinkle_plant": "cay_xanh",
+   "pin_mat_troi": "pin_mat_troi",
+   "planter_pot_clay": "chau_cay",
+   "potted_plant_01_leaves": "cay_xanh",
+   "potted_plant_01_pot": "chau_cay",
+   "potted_plant_02_leaves": "cay_xanh",
+   "potted_plant_02_pot": "chau_cay",
+   "rem_cuon_T1": "rem_vai",
+   "rem_vai_linen": "rem_vai",
+   "rem_voan": "rem_voan",
+   "rem_voan.001": "rem_voan",
+   "searsia_lucida": "cay_xanh",
+   "searsia_lucida_leaves": "cay_xanh",
+   "searsia_lucida_twigs": "cay_xanh",
+   "son_ngoai": "son_ngoai_trang",
+   "son_trang": "son_trong",
+   "son_trang_T2": "son_trong",
+   "spc_soi_tu_nhien": "spc_soi",
+   "su_trang": "su_trang",
+   "su_trang.001": "su_trang",
+   "tay_nam_den": "phu_kien_den",
+   "tham": "tham_xam",
+   "tham_berber_T1": "tham_hoa_van",
+   "tham_boho": "tham_hoa_van",
+   "tham_coi": "tham_xam",
+   "thep_den": "thep_den_noi_that",
+   "thep_son": "thep_son_den",
+   "ton_mai": "ton_mai_v5",
+   "ton_vach": "ton_song",
+   "tran_T1": "tran_son_trang",
+   "tran_T2": "tran_son_trang",
+   "tran_tha": "tran_tha_600",
+   "tran_wc_chong_am": "tran_wc",
+   "tree_small_02_leaves": "cay_xanh",
+   "tu_bep_duoi": "tu_bep_duoi_xanh",
+   "tu_lanh": "tu_lanh_inox",
+   "tu_trang": "tu_bep_trang",
+   "vai_dem_ghe": "vai_dem_ghe",
+   "vai_ghe_vp": "ghe_vp_den",
+   "vai_sofa": "vai_sofa_be",
+   "vai_xanh_sage_T1": "vai_sage",
+   "vo_binh_nong_lanh": "thiet_bi_trang",
+   "vo_may_giat": "thiet_bi_trang",
+   "wicker_basket_01": "may_dan",
+   "wicker_basket_02": "may_dan",
+   "xuong_rong_T1": "cay_xanh"
+  },
+  "EXT": {
+   "anthurium_botany_01": "cay_xanh",
+   "be_tong": "be_tong",
+   "bon_inox": "bon_inox",
+   "calathea_orbifolia_01": "cay_xanh",
+   "co_xanh": "co",
+   "da_che": "da_che_xam",
+   "dat_ho_cay": "dat_trong",
+   "dat_trong_san_lap": "dat_trong",
+   "gach_san": "gach_san_vuon",
+   "go_cong_toi": "go_cong_nau",
+   "go_cua": "go_cua_cu",
+   "granite": "granite_xam",
+   "island_tree_02_leaves": "cay_xanh",
+   "jacaranda_tree_leaves": "cay_xanh",
+   "kinh_ngoai": "kinh_trong",
+   "kinh_ngoai_op_tuong": "kinh_toi",
+   "la_leaf": "cay_xanh",
+   "la_leaf2": "cay_xanh",
+   "la_rung": "cay_xanh",
+   "nem_be_ngam_mua": "vai_sage",
+   "nhom_den": "nhom_den",
+   "pachira_aquatica_01_bark": "cay_xanh",
+   "pachira_aquatica_01_leaves": "cay_xanh",
+   "pin_mat_troi": "pin_mat_troi",
+   "potted_plant_01_leaves": "cay_xanh",
+   "potted_plant_01_pot": "chau_cay",
+   "potted_plant_02_leaves": "cay_xanh",
+   "san_go_noi_that": "go_soi",
+   "son_ngoai_2": "son_ngoai_trang",
+   "son_trang": "son_trong",
+   "thep_ma_kem": "thep_ma_kem",
+   "thep_son": "thep_son_den",
+   "ton_mai": "ton_mai_v5",
+   "ton_vach": "ton_song",
+   "tree_small_02_leaves": "cay_xanh"
+  }
+ },
+ "gaps": [
+  "Mapping theo mã/chuỗi của mat_bang_T1/T2/T3.json (rooms[].code/finish, doors[].id, windows[].id, furniture[].type, flats) và kien_truc_2d (fence parts, façade zones); scene.json (09/11) đã đối chiếu: mọi mat, ref phòng/cửa/cửa sổ/đồ/site đều tra được (mapping.scene_json). Viewer vẫn phải tự áp thứ tự tra trong conventions.lookup_order.",
+  "Mái: bản vẽ 04–05/11 = ALC 100 + chống thấm \"xám\" – không có trong mô hình 3D (v5 còn vẽ tôn) → màu #9c9e9c là giả định; ton_mai_v5 giữ để tham khảo.",
+  "Tường ngoài T3 mặt sau/2 hông: \"ALC bả + sơn ngoài (hoặc ốp tôn liền như v5) – chờ chốt\"; ốp tôn T1/T2 là \"tạm tính\" (T1-FA01).",
+  "Sàn phòng server T3-15 chưa dựng – màu giả định.",
+  "T1 PN3 đã đổi bố trí (PN3-13, 07/11) sau mô hình T1 v2 → đồ PN3 dùng mặc định theo loại; vật liệu T1 lấy từ v2.",
+  "Texture chỉ là base colour (không normal/roughness map): ron gạch, rãnh ván SPC, sóng tôn chỉ thể hiện bằng màu; sóng tôn là sọc tổng hợp (bước 0,20 m theo bump của mô hình).",
+  "Gỗ/vải trong mô hình có biến thiên màu ngẫu nhiên theo vật thể (Object Info) – web dùng 1 texture/màu chung.",
+  "Màu sơn thép: bản vẽ ghi \"thép sơn đen\" cho lan can/thang/cột; khung thép chỉ ghi hệ sơn (epoxy giàu kẽm + PU) không ghi màu → dùng đen như v5. Xà gồ C200 mạ kẽm không có trong mô hình (màu lấy từ thep_ma_kem của v5).",
+  "Tường rào hoa gió là hình học (không có texture) – dùng sơn trắng; hàng rào hông chưa có số liệu.",
+  "Cửa WC D/G (cu_1, cu_5) mô hình dùng óc chó tận dụng; bản vẽ khuyên thay cửa nhôm/nhựa chịu nước – chưa chốt.",
+  "Độ trong suốt kính (opacity) là giá trị chọn cho web, không có trong mô hình (mô hình dùng transmission).",
+  "Vải, thảm, rèm dùng màu phẳng (texture vải bị bỏ để giữ ngân sách); đồ trang trí nhỏ (gối, tranh, sách) không ánh xạ.",
+  "Sàn gạch 600 trắng bóng cũ (gach_600) còn nằm dưới SPC trong file T1/T2 – đã thay bằng SPC theo chủ nhà 28/10, không đưa vào thư viện.",
+  "Mặt quầy bếp T1 (da_marble) trong mô hình là ảnh đá lát dạng ô → dùng màu phẳng."
+ ]
+}

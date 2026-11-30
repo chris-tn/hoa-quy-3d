@@ -1,0 +1,1416 @@
+{
+ "system": "dh",
+ "source": "HO SO THI CONG 20.5.2023.pdf",
+ "pages": [
+  58,
+  59,
+  60
+ ],
+ "calibration": {
+  "58": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.03207723,
+     0.0,
+     -8.0459194
+    ],
+    [
+     0.0,
+     -0.03207595,
+     7.73158778
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0006,
+   "residual_max_m": 0.001,
+   "refs": [
+    "grid 1*/C",
+    "grid 1*/B",
+    "grid 1*/A",
+    "grid 1/C",
+    "grid 1/B",
+    "grid 1/A",
+    "grid 2/C",
+    "grid 2/B",
+    "grid 2/A",
+    "grid 3/C",
+    "grid 3/B",
+    "grid 3/A",
+    "grid 4/C",
+    "grid 4/B",
+    "grid 4/A",
+    "grid 5/C",
+    "grid 5/B",
+    "grid 5/A"
+   ],
+   "grid_pt": {
+    "x": {
+     "1*": 250.8,
+     "1": 306.96,
+     "2": 462.84,
+     "3": 593.76,
+     "4": 718.44,
+     "5": 874.32
+    },
+    "y": {
+     "C": 241.04,
+     "B": 396.92,
+     "A": 552.8
+    }
+   },
+   "check": [
+    {
+     "ref": "cột 1*/C – góc ngoài",
+     "xy": [
+      -0.001,
+      -0.0
+     ],
+     "err_m": 0.001
+    },
+    {
+     "ref": "cột 1*/A – góc ngoài",
+     "xy": [
+      -0.001,
+      -10.0
+     ],
+     "err_m": 0.001
+    },
+    {
+     "ref": "cột 4/A – mép đông / mép ngoài trục A",
+     "xy": [
+      15.0,
+      -10.0
+     ],
+     "err_m": 0.0
+    }
+   ],
+   "dim_chain_check_mm": {
+    "1*-1": 1.5,
+    "1-2": 0.2,
+    "2-3": -0.4,
+    "3-4": -0.6,
+    "4-5": 0.2,
+    "B-C": -0.0,
+    "A-B": 0.0
+   },
+   "orientation": "sheet +X (phải) = scene +x (trục 1*→5, ra mặt tiền); sheet +Y (xuống) = scene −y (trục C→A)"
+  },
+  "59": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.03207723,
+     0.0,
+     -8.0459194
+    ],
+    [
+     0.0,
+     -0.03207595,
+     7.73158778
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0006,
+   "residual_max_m": 0.001,
+   "refs": [
+    "grid 1*/C",
+    "grid 1*/B",
+    "grid 1*/A",
+    "grid 1/C",
+    "grid 1/B",
+    "grid 1/A",
+    "grid 2/C",
+    "grid 2/B",
+    "grid 2/A",
+    "grid 3/C",
+    "grid 3/B",
+    "grid 3/A",
+    "grid 4/C",
+    "grid 4/B",
+    "grid 4/A",
+    "grid 5/C",
+    "grid 5/B",
+    "grid 5/A"
+   ],
+   "grid_pt": {
+    "x": {
+     "1*": 250.8,
+     "1": 306.96,
+     "2": 462.84,
+     "3": 593.76,
+     "4": 718.44,
+     "5": 874.32
+    },
+    "y": {
+     "C": 241.04,
+     "B": 396.92,
+     "A": 552.8
+    }
+   },
+   "check": [
+    {
+     "ref": "góc tường 1*/C (mép ngoài)",
+     "xy": [
+      -0.001,
+      -0.0
+     ],
+     "err_m": 0.001
+    }
+   ],
+   "dim_chain_check_mm": {
+    "1*-1": 1.5,
+    "1-2": 0.2,
+    "2-3": -0.4,
+    "3-4": -0.6,
+    "4-5": 0.2,
+    "B-C": -0.0,
+    "A-B": 0.0
+   },
+   "orientation": "sheet +X (phải) = scene +x (trục 1*→5, ra mặt tiền); sheet +Y (xuống) = scene −y (trục C→A)"
+  },
+  "60": {
+   "affine_px_or_pt_to_xy": [
+    [
+     0.03207723,
+     0.0,
+     -8.0459194
+    ],
+    [
+     0.0,
+     -0.03207595,
+     7.73158778
+    ]
+   ],
+   "units": "pt",
+   "residual_m": 0.0006,
+   "residual_max_m": 0.001,
+   "refs": [
+    "grid 1*/C",
+    "grid 1*/B",
+    "grid 1*/A",
+    "grid 1/C",
+    "grid 1/B",
+    "grid 1/A",
+    "grid 2/C",
+    "grid 2/B",
+    "grid 2/A",
+    "grid 3/C",
+    "grid 3/B",
+    "grid 3/A",
+    "grid 4/C",
+    "grid 4/B",
+    "grid 4/A",
+    "grid 5/C",
+    "grid 5/B",
+    "grid 5/A"
+   ],
+   "grid_pt": {
+    "x": {
+     "1*": 250.8,
+     "1": 306.96,
+     "2": 462.84,
+     "3": 593.76,
+     "4": 718.44,
+     "5": 874.32
+    },
+    "y": {
+     "C": 241.04,
+     "B": 396.92,
+     "A": 552.8
+    }
+   },
+   "check": [
+    {
+     "ref": "góc tường chắn mái 1*/C",
+     "xy": [
+      -0.001,
+      -0.0
+     ],
+     "err_m": 0.001
+    },
+    {
+     "ref": "góc tường chắn mái 1*/A",
+     "xy": [
+      -0.001,
+      -10.0
+     ],
+     "err_m": 0.001
+    }
+   ],
+   "dim_chain_check_mm": {
+    "1*-1": 1.5,
+    "1-2": 0.2,
+    "2-3": -0.4,
+    "3-4": -0.6,
+    "4-5": 0.2,
+    "B-C": -0.0,
+    "A-B": 0.0
+   },
+   "orientation": "sheet +X (phải) = scene +x (trục 1*→5, ra mặt tiền); sheet +Y (xuống) = scene −y (trục C→A)"
+  }
+ },
+ "legend": [
+  {
+   "symbol": "Hình chữ nhật dài sát tường + vạch đậm phía thổi + 3 mũi tên gió (ghi 1.5HP / 2HP)",
+   "meaning_vi": "Máy điều hòa – dàn lạnh treo tường (chú thích \"MÁY ĐIỀU HÒA\", tờ 56)",
+   "type": "dieu_hoa_dan_lanh"
+  },
+  {
+   "symbol": "Hình chữ nhật nhỏ + vạch đậm + 3 mũi tên gió (khoanh mây, ghi \"CỤC NÓNG H=200\")",
+   "meaning_vi": "Cục nóng điều hòa (chú thích \"CỤC NÓNG ĐIỀU HÒA\", tờ 56); H=200 = đặt trên chân/giá cao 200 mm",
+   "type": "dieu_hoa_dan_nong"
+  },
+  {
+   "symbol": "Thanh chữ nhật dài dưới 2 cục nóng, chữ \"H=200\" trong khoanh mây (tờ 60)",
+   "meaning_vi": "Giá/bệ đỡ cục nóng cao 200 mm",
+   "type": "gia_do_cuc_nong"
+  },
+  {
+   "symbol": "Nét đứt chèn chữ 'D'",
+   "meaning_vi": "Ống thoát nước ngưng (chú thích dẫn \"ỐNG THOÁT NƯỚC NGƯNG\")",
+   "type": "ong_nuoc_ngung"
+  },
+  {
+   "symbol": "Nét đứt chèn chữ 'R'",
+   "meaning_vi": "Ống dẫn ga – ống đồng môi chất lạnh (chú thích dẫn \"ỐNG DẪN GA\")",
+   "type": "ong_dan_ga"
+  },
+  {
+   "symbol": "Nét chấm-gạch đậm (1,08 pt) từ CB tới dàn lạnh",
+   "meaning_vi": "Dây cấp nguồn điều hòa (2X2.5)MM2 luồn ON-D16-N từ \"CB BẬT TẮT ĐIỀU HÒA\" (ký hiệu chữ nhật nhỏ nửa tô, chú thích tờ 56) tới dàn lạnh; mỗi máy 1 aptomat 1P-16A (tờ 55)",
+   "type": "tuyen_day"
+  },
+  {
+   "symbol": "Ký hiệu cục nóng vẽ ngoài tường + chữ \"CỤC NÓNG BỐ TRÍ TRÊN SÂN THƯỢNG\" (tờ 58, 59)",
+   "meaning_vi": "Chỉ dẫn: cục nóng của dàn lạnh này đặt trên mái (xem tờ 60) – không phải thiết bị riêng, không số hoá thành hộp",
+   "type": "(tham chiếu)"
+  }
+ ],
+ "items": [
+  {
+   "id": "dh-1",
+   "kind": "box",
+   "type": "dieu_hoa_dan_lanh",
+   "fl": "T1",
+   "pts": [
+    [
+     1.901,
+     -2.854,
+     2.8
+    ],
+    [
+     2.151,
+     -1.954,
+     3.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "1.5HP",
+   "page": 58,
+   "uncertain": false,
+   "note": "Dàn lạnh treo tường – Phòng ngủ 1 (Bedroom 1), tường trục 1 (giáp WC2), thổi về +x; công suất 1.5HP ≈ 12000 BTU/h (sơ đồ tờ 55). Ký hiệu trên bản vẽ dài 0.57 m (không theo tỷ lệ) → hộp chuẩn 0,9×0,25×0,3 m đặt giữa ký hiệu, mặt sau áp mặt đông tường trục 1 (tờ 58 nét 310,08 pt) (ký hiệu vẽ hở 3.4 cm so với tường – đã áp sát khi kiểm tra); cao độ đáy giả định sàn+2,80 (bản vẽ không ghi)."
+  },
+  {
+   "id": "dh-2",
+   "kind": "box",
+   "type": "dieu_hoa_dan_lanh",
+   "fl": "T1",
+   "pts": [
+    [
+     10.65,
+     -7.858,
+     2.8
+    ],
+    [
+     10.9,
+     -6.958,
+     3.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "2HP",
+   "page": 58,
+   "uncertain": false,
+   "note": "Dàn lạnh treo tường – P.Khách, mặt tây tường trục 3, thổi về −x; công suất 2HP ≈ 18000 BTU/h (sơ đồ tờ 55). Ký hiệu trên bản vẽ dài 0.57 m (không theo tỷ lệ) → hộp chuẩn 0,9×0,25×0,3 m đặt giữa ký hiệu, mặt sau tại mép ký hiệu; cao độ đáy giả định sàn+2,80 (bản vẽ không ghi)."
+  },
+  {
+   "id": "dh-3",
+   "kind": "box",
+   "type": "dieu_hoa_dan_lanh",
+   "fl": "T1",
+   "pts": [
+    [
+     11.0,
+     -8.187,
+     2.8
+    ],
+    [
+     11.25,
+     -7.287,
+     3.1
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "1.5HP",
+   "page": 58,
+   "uncertain": false,
+   "note": "Dàn lạnh treo tường – Phòng ngủ 2 (Bedroom 2), mặt đông tường trục 3, thổi về +x; công suất 1.5HP ≈ 12000 BTU/h (sơ đồ tờ 55). Ký hiệu trên bản vẽ dài 0.57 m (không theo tỷ lệ) → hộp chuẩn 0,9×0,25×0,3 m đặt giữa ký hiệu, mặt sau áp mặt đông tường trục 3 (tờ 58 nét 593,76 pt) (ký hiệu vẽ hở 2.0 cm so với tường – đã áp sát khi kiểm tra); cao độ đáy giả định sàn+2,80 (bản vẽ không ghi)."
+  },
+  {
+   "id": "dh-4",
+   "kind": "box",
+   "type": "dieu_hoa_dan_lanh",
+   "fl": "T2",
+   "pts": [
+    [
+     0.199,
+     -2.265,
+     6.4
+    ],
+    [
+     0.449,
+     -1.365,
+     6.7
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "1.5HP",
+   "page": 59,
+   "uncertain": false,
+   "note": "Dàn lạnh treo tường – P.Ngủ 3, tường sau trục 1*, thổi về +x; công suất 1.5HP ≈ 12000 BTU/h (sơ đồ tờ 55). Ký hiệu trên bản vẽ dài 0.57 m (không theo tỷ lệ) → hộp chuẩn 0,9×0,25×0,3 m đặt giữa ký hiệu, mặt sau áp mặt trong tường sau trục 1* (tờ 59 nét 257,04 pt) (ký hiệu vẽ hở 6.2 cm so với tường – đã áp sát khi kiểm tra); cao độ đáy giả định sàn+2,80 (bản vẽ không ghi)."
+  },
+  {
+   "id": "dh-5",
+   "kind": "box",
+   "type": "dieu_hoa_dan_nong",
+   "fl": "MAI",
+   "pts": [
+    [
+     0.149,
+     -0.462,
+     7.4
+    ],
+    [
+     0.949,
+     -0.162,
+     7.95
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "CỤC NÓNG H=200",
+   "page": 60,
+   "uncertain": false,
+   "note": "Cục nóng nhóm 1 (góc trục 1*/C) trên mái BTCT 2023 (+7,20), đặt trên giá/chân cao 200 (H=200) → đáy +7,40; khoanh mây (revision cloud) trên tờ 60. Ký hiệu trên bản vẽ chỉ 0,27×0,16 m (không theo tỷ lệ), tâm vẽ x=0.34; hộp chuẩn 0,8×0,3×0,55 m dãn cách 0.85 m quanh tâm nhóm (giữ mép trong tường chắn mái) – lệch +0.21 m so với tâm ký hiệu. Thổi về −y. Phục vụ (suy đoán theo thứ tự trái-phải của ký hiệu tham chiếu trên tờ 58/59): dàn lạnh P.Ngủ 3 (T2, 1.5HP). CẢI TẠO: sàn mái này thành sàn T3 → cục nóng chuyển lên giá mái mới."
+  },
+  {
+   "id": "dh-6",
+   "kind": "box",
+   "type": "dieu_hoa_dan_nong",
+   "fl": "MAI",
+   "pts": [
+    [
+     0.999,
+     -0.462,
+     7.4
+    ],
+    [
+     1.799,
+     -0.162,
+     7.95
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "CỤC NÓNG H=200",
+   "page": 60,
+   "uncertain": false,
+   "note": "Cục nóng nhóm 1 (góc trục 1*/C) trên mái BTCT 2023 (+7,20), đặt trên giá/chân cao 200 (H=200) → đáy +7,40; khoanh mây (revision cloud) trên tờ 60. Ký hiệu trên bản vẽ chỉ 0,27×0,16 m (không theo tỷ lệ), tâm vẽ x=0.77; hộp chuẩn 0,8×0,3×0,55 m dãn cách 0.85 m quanh tâm nhóm (giữ mép trong tường chắn mái) – lệch +0.63 m so với tâm ký hiệu. Thổi về −y. Phục vụ (suy đoán theo thứ tự trái-phải của ký hiệu tham chiếu trên tờ 58/59): dàn lạnh Phòng ngủ 1 (T1, 1.5HP). CẢI TẠO: sàn mái này thành sàn T3 → cục nóng chuyển lên giá mái mới."
+  },
+  {
+   "id": "dh-7",
+   "kind": "box",
+   "type": "dieu_hoa_dan_nong",
+   "fl": "MAI",
+   "pts": [
+    [
+     5.246,
+     -9.9,
+     7.4
+    ],
+    [
+     6.046,
+     -9.6,
+     7.95
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "CỤC NÓNG H=200",
+   "page": 60,
+   "uncertain": false,
+   "note": "Cục nóng nhóm 2 (cạnh trục A, sát trục 2) trên mái BTCT 2023 (+7,20), đặt trên giá/chân cao 200 (H=200) → đáy +7,40; khoanh mây (revision cloud) trên tờ 60. Ký hiệu trên bản vẽ chỉ 0,27×0,16 m (không theo tỷ lệ), tâm vẽ x=5.89; hộp chuẩn 0,8×0,3×0,55 m dãn cách 0.85 m quanh tâm nhóm (giữ mép trong tường chắn mái; kiểm tra 24/11 dời thêm −0.028 m để không lấn mép sê nô x=6.90) – lệch -0.24 m so với tâm ký hiệu. Thổi về +y. Phục vụ (suy đoán theo thứ tự trái-phải của ký hiệu tham chiếu trên tờ 58/59): dàn lạnh P.Khách (T1, 2HP). CẢI TẠO: sàn mái này thành sàn T3 → cục nóng chuyển lên giá mái mới."
+  },
+  {
+   "id": "dh-8",
+   "kind": "box",
+   "type": "dieu_hoa_dan_nong",
+   "fl": "MAI",
+   "pts": [
+    [
+     6.096,
+     -9.9,
+     7.4
+    ],
+    [
+     6.896,
+     -9.6,
+     7.95
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "CỤC NÓNG H=200",
+   "page": 60,
+   "uncertain": false,
+   "note": "Cục nóng nhóm 2 (cạnh trục A, sát trục 2) trên mái BTCT 2023 (+7,20), đặt trên giá/chân cao 200 (H=200) → đáy +7,40; khoanh mây (revision cloud) trên tờ 60. Ký hiệu trên bản vẽ chỉ 0,27×0,16 m (không theo tỷ lệ), tâm vẽ x=6.31; hộp chuẩn 0,8×0,3×0,55 m dãn cách 0.85 m quanh tâm nhóm (giữ mép trong tường chắn mái; kiểm tra 24/11 dời thêm −0.028 m để không lấn mép sê nô x=6.90) – lệch +0.18 m so với tâm ký hiệu. Thổi về +y. Phục vụ (suy đoán theo thứ tự trái-phải của ký hiệu tham chiếu trên tờ 58/59): dàn lạnh Phòng ngủ 2 (T1, 1.5HP). CẢI TẠO: sàn mái này thành sàn T3 → cục nóng chuyển lên giá mái mới."
+  },
+  {
+   "id": "dh-9",
+   "kind": "pipe",
+   "type": "ong_nuoc_ngung",
+   "fl": "T1",
+   "pts": [
+    [
+     1.935,
+     -2.217,
+     2.7
+    ],
+    [
+     1.731,
+     -2.217,
+     2.7
+    ],
+    [
+     1.731,
+     -0.269,
+     2.7
+    ],
+    [
+     -0.217,
+     -0.269,
+     2.7
+    ],
+    [
+     -0.217,
+     -0.336,
+     2.7
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG THOÁT NƯỚC NGƯNG",
+   "page": 58,
+   "uncertain": false,
+   "note": "Ống thoát nước ngưng (nét 'D') từ dàn lạnh xuyên tường trục 1 vào WC2, chạy dọc mép đông WC2 lên tường trục C, theo tường C ra góc 1*/C, xuyên tường sau ra ngoài (x≈−0,2) rồi xuống (nét gãy xuống). Cao độ ống ngang giả định sàn+2,70 (bỏ qua dốc); đường kính không ghi."
+  },
+  {
+   "id": "dh-10",
+   "kind": "riser",
+   "type": "ong_nuoc_ngung",
+   "fl": "T1",
+   "pts": [
+    [
+     -0.217,
+     -0.336,
+     2.7
+    ],
+    [
+     -0.217,
+     -0.336,
+     -0.35
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG THOÁT NƯỚC NGƯNG",
+   "page": 58,
+   "uncertain": true,
+   "note": "Ống đứng thoát nước ngưng CHUNG T1 + T2 ngoài mặt tường sau tại góc 1*/C (mũi chỉ chú thích \"ỐNG THOÁT NƯỚC NGƯNG\" ở x≈−0,07): nhận ống ngang T1 (dh-9) và ống đứng T2 (dh-16 qua dh-29). Bản vẽ chỉ có nét gãy xuống ở cuối tuyến; điểm xả cuối KHÔNG vẽ → giả định xuống cốt thoát nước T1 −0,35."
+  },
+  {
+   "id": "dh-11",
+   "kind": "pipe",
+   "type": "ong_nuoc_ngung",
+   "fl": "T1",
+   "pts": [
+    [
+     10.873,
+     -7.691,
+     2.7
+    ],
+    [
+     10.873,
+     -9.731,
+     2.7
+    ],
+    [
+     15.331,
+     -9.731,
+     2.7
+    ],
+    [
+     15.331,
+     -9.769,
+     2.7
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG THOÁT NƯỚC NGƯNG",
+   "page": 58,
+   "uncertain": false,
+   "note": "Ống thoát nước ngưng (nét 'D') từ dàn lạnh P.Khách xuống dọc tường trục 3 tới tường trục A, xuyên sang P.Ngủ 2, chạy dọc tường A về phía đông, qua tường trục 4 ra dải bồn/khe sát sân vườn rồi xuống (nét gãy xuống). Cao độ ống ngang giả định sàn+2,70 (bỏ qua dốc); đường kính không ghi."
+  },
+  {
+   "id": "dh-12",
+   "kind": "riser",
+   "type": "ong_nuoc_ngung",
+   "fl": "T1",
+   "pts": [
+    [
+     15.331,
+     -9.769,
+     2.7
+    ],
+    [
+     15.331,
+     -9.769,
+     -0.35
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG THOÁT NƯỚC NGƯNG",
+   "page": 58,
+   "uncertain": true,
+   "note": "Đoạn xuống của ống nước ngưng: bản vẽ chỉ có nét gãy xuống ở cuối tuyến; ống xuống tại dải sát trục 4/A (sau tường đông P.Ngủ 2); tờ 64 có ống thoát mưa TM-D60PVC ngay cạnh (x≈15,0, y≈−9,9) – có thể đấu vào đó hoặc xả xuống sân vườn. Điểm xả cuối KHÔNG vẽ → giả định xuống cốt thoát nước T1 −0,35."
+  },
+  {
+   "id": "dh-13",
+   "kind": "pipe",
+   "type": "ong_nuoc_ngung",
+   "fl": "T1",
+   "pts": [
+    [
+     11.116,
+     -8.022,
+     2.7
+    ],
+    [
+     11.116,
+     -9.63,
+     2.7
+    ],
+    [
+     15.211,
+     -9.63,
+     2.7
+    ],
+    [
+     15.211,
+     -9.669,
+     2.7
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG THOÁT NƯỚC NGƯNG",
+   "page": 58,
+   "uncertain": false,
+   "note": "Ống thoát nước ngưng (nét 'D') từ dàn lạnh P.Ngủ 2 xuống dọc tường trục 3, chạy dọc tường A về phía đông, qua tường trục 4 rồi xuống. Cao độ ống ngang giả định sàn+2,70 (bỏ qua dốc); đường kính không ghi."
+  },
+  {
+   "id": "dh-14",
+   "kind": "riser",
+   "type": "ong_nuoc_ngung",
+   "fl": "T1",
+   "pts": [
+    [
+     15.211,
+     -9.669,
+     2.7
+    ],
+    [
+     15.211,
+     -9.669,
+     -0.35
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG THOÁT NƯỚC NGƯNG",
+   "page": 58,
+   "uncertain": true,
+   "note": "Đoạn xuống của ống nước ngưng: bản vẽ chỉ có nét gãy xuống ở cuối tuyến; ống xuống tại dải sát trục 4/A (sau tường đông P.Ngủ 2); tờ 64 có ống thoát mưa TM-D60PVC ngay cạnh (x≈15,0, y≈−9,9) – có thể đấu vào đó hoặc xả xuống sân vườn. Điểm xả cuối KHÔNG vẽ → giả định xuống cốt thoát nước T1 −0,35."
+  },
+  {
+   "id": "dh-15",
+   "kind": "pipe",
+   "type": "ong_nuoc_ngung",
+   "fl": "T2",
+   "pts": [
+    [
+     0.292,
+     -1.532,
+     6.3
+    ],
+    [
+     0.292,
+     -0.277,
+     6.3
+    ],
+    [
+     -0.101,
+     -0.277,
+     6.3
+    ],
+    [
+     -0.101,
+     -0.346,
+     6.3
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG THOÁT NƯỚC NGƯNG",
+   "page": 59,
+   "uncertain": false,
+   "note": "Ống thoát nước ngưng (nét 'D') từ dàn lạnh P.Ngủ 3 lên dọc tường sau tới tường trục C, xuyên tường sau ra ngoài tại góc 1*/C rồi xuống. Cao độ ống ngang giả định sàn+2,70 (bỏ qua dốc); đường kính không ghi."
+  },
+  {
+   "id": "dh-16",
+   "kind": "riser",
+   "type": "ong_nuoc_ngung",
+   "fl": "T2",
+   "pts": [
+    [
+     -0.101,
+     -0.346,
+     6.3
+    ],
+    [
+     -0.101,
+     -0.346,
+     2.7
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG THOÁT NƯỚC NGƯNG",
+   "page": 59,
+   "uncertain": true,
+   "note": "Đoạn xuống của ống nước ngưng T2 (P.Ngủ 3): bản vẽ tờ 59 chỉ có nét gãy ở cuối tuyến ngoài mặt tường sau tại góc 1*/C. Tờ 58 (T1) không vẽ ống đứng riêng nào đi qua – chỉ có điểm xuống của ống nước ngưng T1 cách 0.12 m → coi là CÙNG một ống đứng: đoạn này xuống tới cao độ ống ngang T1 (+2.70) rồi nối ngang (dh-29) vào ống đứng chung dh-10. Giả định (uncertain)."
+  },
+  {
+   "id": "dh-29",
+   "kind": "pipe",
+   "type": "ong_nuoc_ngung",
+   "fl": "T1",
+   "pts": [
+    [
+     -0.101,
+     -0.346,
+     2.7
+    ],
+    [
+     -0.217,
+     -0.336,
+     2.7
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG THOÁT NƯỚC NGƯNG",
+   "page": 59,
+   "uncertain": true,
+   "note": "Đoạn nối giả định 0.12 m (không vẽ) giữa điểm xuống ống nước ngưng T2 (tờ 59, x=-0.101, y=-0.346) và điểm xuống T1 (tờ 58, x=-0.217, y=-0.336) ở cao độ ống ngang T1 – để ống đứng T2 gặp phần tiếp tục ở T1 tại cùng (x, y). Lệch 0.12 m là sai số vẽ giữa 2 tờ."
+  },
+  {
+   "id": "dh-17",
+   "kind": "pipe",
+   "type": "ong_dan_ga",
+   "fl": "T1",
+   "pts": [
+    [
+     1.985,
+     -2.121,
+     2.95
+    ],
+    [
+     1.985,
+     -0.139,
+     2.95
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG DẪN GA",
+   "page": 58,
+   "uncertain": false,
+   "note": "Ống dẫn ga (ống đồng môi chất lạnh, nét 'R') từ đầu trên dàn lạnh chạy dọc tường trục 1 (phía phòng ngủ) lên tới tường trục C. Điểm cuối = chỗ nét R thẳng kết thúc (trong tường); sau đó bản vẽ chỉ có cung nét đứt R đi qua tường trục C ra ký hiệu tham chiếu cục nóng vẽ ngoài ranh (x≈1,52, y≈+0,3) kèm chữ \"CỤC NÓNG BỐ TRÍ TRÊN SÂN THƯỢNG\" – đó là ký hiệu sơ đồ, không phải tuyến ống. Tuyến đứng lên cục nóng trên mái (tờ 60) KHÔNG vẽ trên tờ nào → không số hoá (kiểm tra 24/11 đã bỏ đoạn suy ra). Cao độ giả định sàn+2,95 (giữa dàn lạnh); đường kính không ghi."
+  },
+  {
+   "id": "dh-19",
+   "kind": "pipe",
+   "type": "ong_dan_ga",
+   "fl": "T1",
+   "pts": [
+    [
+     10.785,
+     -7.691,
+     2.95
+    ],
+    [
+     10.785,
+     -9.892,
+     2.95
+    ],
+    [
+     7.191,
+     -9.892,
+     2.95
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG DẪN GA",
+   "page": 58,
+   "uncertain": false,
+   "note": "Ống dẫn ga (ống đồng môi chất lạnh, nét 'R') từ dàn lạnh P.Khách xuống dọc mặt tây tường trục 3 tới tường A, chạy trong tường A về phía tây tới gần cột 2/A. Điểm cuối = chỗ nét R thẳng kết thúc (trong tường); sau đó bản vẽ chỉ có cung nét đứt R qua tường trục A ra ký hiệu tham chiếu cục nóng (đứng) cạnh cột 2/A (x≈7,03, y≈−10,2) kèm chữ \"CỤC NÓNG BỐ TRÍ TRÊN SÂN THƯỢNG\" – đó là ký hiệu sơ đồ, không phải tuyến ống. Tuyến đứng lên cục nóng trên mái (tờ 60) KHÔNG vẽ trên tờ nào → không số hoá (kiểm tra 24/11 đã bỏ đoạn suy ra). Cao độ giả định sàn+2,95 (giữa dàn lạnh); đường kính không ghi."
+  },
+  {
+   "id": "dh-21",
+   "kind": "pipe",
+   "type": "ong_dan_ga",
+   "fl": "T1",
+   "pts": [
+    [
+     11.046,
+     -8.022,
+     2.95
+    ],
+    [
+     11.046,
+     -9.946,
+     2.95
+    ],
+    [
+     7.874,
+     -9.946,
+     2.95
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG DẪN GA",
+   "page": 58,
+   "uncertain": false,
+   "note": "Ống dẫn ga (ống đồng môi chất lạnh, nét 'R') từ dàn lạnh P.Ngủ 2 xuống trong tường trục 3 tới tường A, chạy trong tường A về phía tây tới gần cột 2/A. Điểm cuối = chỗ nét R thẳng kết thúc (trong tường); sau đó bản vẽ chỉ có cung nét đứt R qua tường trục A ra ký hiệu tham chiếu cục nóng (nằm) cạnh cột 2/A (x≈7,48, y≈−10,3) kèm chữ \"CỤC NÓNG BỐ TRÍ TRÊN SÂN THƯỢNG\" – đó là ký hiệu sơ đồ, không phải tuyến ống. Tuyến đứng lên cục nóng trên mái (tờ 60) KHÔNG vẽ trên tờ nào → không số hoá (kiểm tra 24/11 đã bỏ đoạn suy ra). Cao độ giả định sàn+2,95 (giữa dàn lạnh); đường kính không ghi."
+  },
+  {
+   "id": "dh-23",
+   "kind": "pipe",
+   "type": "ong_dan_ga",
+   "fl": "T2",
+   "pts": [
+    [
+     0.365,
+     -1.532,
+     6.55
+    ],
+    [
+     0.365,
+     -0.127,
+     6.55
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "ỐNG DẪN GA",
+   "page": 59,
+   "uncertain": false,
+   "note": "Ống dẫn ga (ống đồng môi chất lạnh, nét 'R') từ đầu trên dàn lạnh chạy dọc tường sau lên tới tường trục C. Điểm cuối = chỗ nét R thẳng kết thúc (trong tường); sau đó bản vẽ chỉ có cung nét đứt R qua tường trục C ra ký hiệu tham chiếu cục nóng vẽ ngoài ranh (x≈0,42, y≈+0,2) kèm chữ \"CỤC NÓNG BỐ TRÍ TRÊN SÂN THƯỢNG\" – đó là ký hiệu sơ đồ, không phải tuyến ống. Tuyến đứng lên cục nóng trên mái (tờ 60) KHÔNG vẽ trên tờ nào → không số hoá (kiểm tra 24/11 đã bỏ đoạn suy ra). Cao độ giả định sàn+2,95 (giữa dàn lạnh); đường kính không ghi."
+  },
+  {
+   "id": "dh-25",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T1",
+   "pts": [
+    [
+     5.288,
+     -3.822,
+     1.2
+    ],
+    [
+     5.288,
+     -3.822,
+     3.3
+    ],
+    [
+     5.288,
+     -3.703,
+     3.3
+    ],
+    [
+     4.965,
+     -3.776,
+     3.3
+    ],
+    [
+     2.008,
+     -3.776,
+     3.3
+    ],
+    [
+     2.008,
+     -2.687,
+     3.3
+    ],
+    [
+     2.008,
+     -2.687,
+     3.1
+    ]
+   ],
+   "d_mm": 16,
+   "count": 1,
+   "label": "(2X2.5)MM2 ON-D16-N, aptomat 1P-16A (tờ 55)",
+   "page": 58,
+   "uncertain": false,
+   "note": "Dây cấp nguồn điều hòa (nét chấm gạch đậm 1,08) từ CB cạnh cửa Phòng ngủ 1 tới dàn lạnh; nét nối từ ký hiệu 'CB BẬT TẮT ĐIỀU HÒA' (chú thích tờ 56) tới dàn lạnh; sơ đồ tờ 55: mỗi máy 1 mạch 1P-16A, dây (2×2,5) mm² luồn ống ON-D16-N → d_mm = 16 (ống luồn). Cao độ: CB +1,20 so sàn (tờ 55), dây chạy trên trần +3.30 (tờ 55: dây đi trên trần/âm tường) – giả định."
+  },
+  {
+   "id": "dh-26",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T1",
+   "pts": [
+    [
+     7.355,
+     -5.431,
+     1.2
+    ],
+    [
+     7.355,
+     -5.431,
+     3.3
+    ],
+    [
+     7.355,
+     -5.55,
+     3.3
+    ],
+    [
+     10.792,
+     -5.55,
+     3.3
+    ],
+    [
+     10.792,
+     -7.125,
+     3.3
+    ],
+    [
+     10.792,
+     -7.125,
+     3.1
+    ]
+   ],
+   "d_mm": 16,
+   "count": 1,
+   "label": "2HP – (2X2.5)MM2 ON-D16-N, aptomat 1P-16A (tờ 55)",
+   "page": 58,
+   "uncertain": false,
+   "note": "Dây cấp nguồn điều hòa (nét chấm gạch đậm 1,08) từ CB tại góc cột 2/B (cạnh bảng điện chính) tới dàn lạnh; nét nối từ ký hiệu 'CB BẬT TẮT ĐIỀU HÒA' (chú thích tờ 56) tới dàn lạnh; sơ đồ tờ 55: mỗi máy 1 mạch 1P-16A, dây (2×2,5) mm² luồn ống ON-D16-N → d_mm = 16 (ống luồn). Cao độ: CB +1,20 so sàn (tờ 55), dây chạy trên trần +3.30 (tờ 55: dây đi trên trần/âm tường) – giả định."
+  },
+  {
+   "id": "dh-27",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T1",
+   "pts": [
+    [
+     11.073,
+     -6.913,
+     1.2
+    ],
+    [
+     11.073,
+     -6.913,
+     3.3
+    ],
+    [
+     11.193,
+     -6.913,
+     3.3
+    ],
+    [
+     11.193,
+     -7.294,
+     3.3
+    ],
+    [
+     11.139,
+     -7.452,
+     3.3
+    ],
+    [
+     11.139,
+     -7.452,
+     3.1
+    ]
+   ],
+   "d_mm": 16,
+   "count": 1,
+   "label": "(2X2.5)MM2 ON-D16-N, aptomat 1P-16A (tờ 55)",
+   "page": 58,
+   "uncertain": false,
+   "note": "Dây cấp nguồn điều hòa (nét chấm gạch đậm 1,08) từ CB trên tường trục 3 cạnh cửa P.Ngủ 2 tới dàn lạnh; nét nối từ ký hiệu 'CB BẬT TẮT ĐIỀU HÒA' (chú thích tờ 56) tới dàn lạnh; sơ đồ tờ 55: mỗi máy 1 mạch 1P-16A, dây (2×2,5) mm² luồn ống ON-D16-N → d_mm = 16 (ống luồn). Cao độ: CB +1,20 so sàn (tờ 55), dây chạy trên trần +3.30 (tờ 55: dây đi trên trần/âm tường) – giả định."
+  },
+  {
+   "id": "dh-28",
+   "kind": "pipe",
+   "type": "tuyen_day",
+   "fl": "T2",
+   "pts": [
+    [
+     2.516,
+     -3.712,
+     4.8
+    ],
+    [
+     2.516,
+     -3.712,
+     6.9
+    ],
+    [
+     2.516,
+     -3.595,
+     6.9
+    ],
+    [
+     0.392,
+     -3.595,
+     6.9
+    ],
+    [
+     0.392,
+     -2.098,
+     6.9
+    ],
+    [
+     0.392,
+     -2.098,
+     6.7
+    ]
+   ],
+   "d_mm": 16,
+   "count": 1,
+   "label": "(2X2.5)MM2 ON-D16-N, aptomat 1P-16A (tờ 55)",
+   "page": 59,
+   "uncertain": false,
+   "note": "Dây cấp nguồn điều hòa (nét chấm gạch đậm 1,08) từ CB cạnh cửa P.Ngủ 3 tới dàn lạnh; nét nối từ ký hiệu 'CB BẬT TẮT ĐIỀU HÒA' (chú thích tờ 56) tới dàn lạnh; sơ đồ tờ 55: mỗi máy 1 mạch 1P-16A, dây (2×2,5) mm² luồn ống ON-D16-N → d_mm = 16 (ống luồn). Cao độ: CB +1,20 so sàn (tờ 55), dây chạy trên trần +6.90 (tờ 55: dây đi trên trần/âm tường) – giả định."
+  },
+  {
+   "id": "dh-30",
+   "kind": "box",
+   "type": "gia_do_cuc_nong",
+   "fl": "MAI",
+   "pts": [
+    [
+     0.099,
+     -0.462,
+     7.2
+    ],
+    [
+     1.799,
+     -0.162,
+     7.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "H=200",
+   "page": 60,
+   "uncertain": true,
+   "note": "Giá/bệ đỡ cục nóng nhóm 1 (\"H=200\" trong khoanh mây tờ 60): trên tờ là 1 thanh chữ nhật dài 0.96 m × 0.07 m (x 0.10–1.06, y -0.28–-0.22) chạy dưới cả 2 cục nóng. Cao 200 mm (mái +7,20 → mặt giá +7,40). Chiều dài/rộng mô hình nới ra cho đỡ hết 2 hộp cục nóng cỡ thật (dh-5, dh-6) vì ký hiệu trên tờ không theo tỷ lệ – kích thước thật không ghi."
+  },
+  {
+   "id": "dh-31",
+   "kind": "box",
+   "type": "gia_do_cuc_nong",
+   "fl": "MAI",
+   "pts": [
+    [
+     5.246,
+     -9.9,
+     7.2
+    ],
+    [
+     6.896,
+     -9.6,
+     7.4
+    ]
+   ],
+   "d_mm": null,
+   "count": 1,
+   "label": "H=200",
+   "page": 60,
+   "uncertain": true,
+   "note": "Giá/bệ đỡ cục nóng nhóm 2 (\"H=200\" trong khoanh mây tờ 60): trên tờ là 1 thanh chữ nhật dài 0.95 m × 0.07 m (x 5.64–6.60, y -9.85–-9.78) chạy dưới cả 2 cục nóng. Cao 200 mm (mái +7,20 → mặt giá +7,40). Chiều dài/rộng mô hình nới ra cho đỡ hết 2 hộp cục nóng cỡ thật (dh-7, dh-8) vì ký hiệu trên tờ không theo tỷ lệ – kích thước thật không ghi."
+  }
+ ],
+ "notes": [
+  "Tờ 58: \"MẶT BẰNG TẦNG 1 BỐ TRÍ ĐIỀU HÒA\"; tờ 59: \"MẶT BẰNG TẦNG 2 BỐ TRÍ ĐIỀU HÒA\"; tờ 60: \"MẶT BẰNG TẦNG MÁI BỐ TRÍ CỤC NÓNG ĐIỀU HÒA\" (APE workshop / Việt Phi Long, bản vẽ thi công 2023).",
+  "Ghi chú khung tên (tờ 58–60): GHI CHÚ : Thi công theo kích thước đã được xác định ở BV,khi không hợp lý phải thông báo để kịp thay đổi",
+  "Tờ 58–60 không có bảng chú thích riêng; ký hiệu đối chiếu chú thích tờ 56 (MÁY ĐIỀU HÒA, CỤC NÓNG ĐIỀU HÒA, CB BẬT TẮT ĐIỀU HÒA).",
+  "Phần lớn chữ trên tờ là nét vẽ SHX (không phải text) → đọc bằng mắt: 1.5HP, 2HP, ỐNG DẪN GA, CỤC NÓNG BỐ TRÍ TRÊN SÂN THƯỢNG, CỤC NÓNG H=200, MÁI BTCT. Chỉ \"ỐNG THOÁT NƯỚC NGƯNG\" là text TCVN3 (giải mã từ \"èNG THO¸T N¦íC NG¦NG\").",
+  "Tổng: 4 dàn lạnh (T1: P.Ngủ 1 1.5HP, P.Khách 2HP, P.Ngủ 2 1.5HP; T2: P.Ngủ 3 1.5HP) – 4 cục nóng trên mái 2023 (2 nhóm × 2: góc 1*/C và cạnh A gần trục 2), khớp số mạch điều hòa trên sơ đồ tờ 55.",
+  "Sơ đồ nguyên lý tờ 55 (đối chiếu): Tầng 1 – BĐ1.1 P.Khách/P.Ăn-Bếp/WC1 kèm \"ĐIỀU HÒA P.KHÁCH 18000BTU/H\"; BĐ1.2 P.Ngủ 1-WC2 kèm điều hòa 12000BTU/H; BĐ1.3 P.Ngủ 2 kèm điều hòa 12000BTU/H; Tầng 2 – BĐ2.1 P.Ngủ 3 kèm điều hòa 12000BTU/H; mỗi máy 1 aptomat 1P-16A, dây (2X2.5)MM2 luồn ON-D16-N (chữ \"ĐIỀU HÒA P.KHÁCH\" lặp lại ở cả 4 dòng – lỗi chép, theo nhóm BĐ thì là P.Ngủ 1, P.Ngủ 2, P.Ngủ 3). Aptomat/công tắc cao 1200 so sàn hoàn thiện.",
+  "Không ghi đường kính ống ga / ống nước ngưng, không ghi cao độ lắp dàn lạnh. Tuyến đứng ống ga lên cục nóng trên mái KHÔNG vẽ trên tờ nào → không số hoá (4 đoạn suy ra dh-18/20/22/24 đã bỏ khi kiểm tra 24/11). Đoạn xuống của ống nước ngưng chỉ có nét gãy trên tờ → mô hình theo quy ước (xuống −0,35, uncertain=true).",
+  "Tờ 58/59 ghi \"CỤC NÓNG BỐ TRÍ TRÊN SÂN THƯỢNG\" nhưng tờ 60 đặt cả 4 cục nóng trên mái BTCT (+7,20) → dùng vị trí tờ 60.",
+  "Cao độ dùng (giả định, bản vẽ không ghi): dàn lạnh đáy sàn+2,80 (hộp 0,9×0,25×0,3); ống nước ngưng ngang sàn+2,70, đoạn xuống tới −0,35; ống ga ngang sàn+2,95; dây nguồn trên trần T1 +3,30 / T2 +6,90, CB +1,20 so sàn; cục nóng đáy +7,40 (mái +7,20 + chân H=200), hộp 0,8×0,3×0,55; giá đỡ cục nóng 7,20–7,40.",
+  "CẢI TẠO 2026: sàn mái +7,20 thành sàn T3 → 4 vị trí cục nóng 2023 trên mái không còn dùng; cục nóng chuyển lên giá mái mới (mô hình hiện có 6 cục nóng trên giá mái). Ống nước ngưng/ống ga của 4 dàn lạnh cũ cần đi lại theo vị trí mới.",
+  "Không số hoá: bồn nước \"BỒN INOX 1500L\" và mũi tên dốc mái trên tờ 60 (thuộc hệ cấp/thoát nước), nhãn \"TĐ TẦNG 2\" (hệ điện), các ký hiệu CB/ổ cắm/công tắc ở đầu dây nguồn (thuộc hệ điện, tờ 56/57).",
+  "Kiểm tra 24/11 (verify agent): lưới trục tờ 58/59/60 trùng nhau tuyệt đối (bóng trục, đường trục, vạch kích thước) – xem \"verification\"."
+ ],
+ "verification": {
+  "checked_by": "verify agent",
+  "date": "2026-11-24",
+  "fixes": [
+   "F1 BỎ dh-18, dh-20, dh-22, dh-24 (ống ga \"SUY RA, KHÔNG VẼ\": tuyến đứng lên mái +7,30 và đoạn chạy trên mái tới cục nóng). Không tờ nào (58/59/60) vẽ tuyến này – chỉ có cung nét đứt sơ đồ nối tới ký hiệu tham chiếu \"CỤC NÓNG BỐ TRÍ TRÊN SÂN THƯỢNG\" vẽ ngoài tường → vi phạm quy tắc \"không tự thêm phần tử\". id không dùng lại.",
+   "F2 Ống đứng nước ngưng góc 1*/C: dh-16 (T2) trước đây chạy song song dh-10 (T1) từ +6,30 xuống −0,35, cách 0.12 m – 2 ống đứng ở cùng góc nhưng T1 không vẽ ống T2 đi qua. Sửa: dh-16 chỉ xuống tới +2.70, thêm dh-29 (nối 0.12 m, uncertain) vào dh-10 = ống đứng chung T1+T2 xuống −0,35.",
+   "F3 Dàn lạnh treo tường: mặt sau hộp áp sát mặt tường vẽ trên tờ (trước đây đặt ở mép ký hiệu, hở 2–6 cm): dh-1 -0.034 m, dh-3 -0.020 m, dh-4 -0.062 m; dh-2 đã sát tường.",
+   "F3b Cục nóng nhóm 2 (dh-7, dh-8) lấn 0.028 m qua nét mép trong sê nô mái x=6.90 (tờ 60, nét 465,96 pt) → dời −0.028 m theo x.",
+   "F4 THÊM dh-30, dh-31 = giá đỡ cục nóng \"H=200\" (mỗi nhóm 1 thanh đỡ vẽ trên tờ 60 – trước đây thiếu, hộp cục nóng lơ lửng ở +7,40). Hộp 7,20–7,40, uncertain (kích thước nới theo hộp cục nóng).",
+   "F5 Dây nguồn điều hòa dh-25..28: ghi nhãn/ống luồn theo tờ 55 \"(2X2.5)MM2 ON-D16-N, 1P-16A\" (d_mm=16, cách dien.json ghi ống luồn); uncertain → false (tuyến vẽ rõ, 2 đầu là ký hiệu CB bật tắt điều hòa và dàn lạnh)."
+  ],
+  "residual_m": {
+   "58": {
+    "stored_fit_rms": 0.0006,
+    "stored_fit_max": 0.001,
+    "independent_fit_rms_x": 0.0002,
+    "independent_fit_max_x": 0.0003,
+    "independent_fit_rms_y": 0.0006,
+    "independent_fit_max_y": 0.0011,
+    "independent_vs_stored_max": 0.0017,
+    "rotation_pt": {
+     "1*": 0.0,
+     "5": 0.0,
+     "C": 0.0,
+     "A": 0.0
+    },
+    "scale_pt_per_m": [
+     31.173,
+     31.171
+    ],
+    "independent_refs": "18 mẫu: 6+3 tâm bóng trục + 6+3 vạch chuỗi kích thước 1800/5000/4200/4000/5000 & 5000/5000"
+   },
+   "59": {
+    "stored_fit_rms": 0.0006,
+    "stored_fit_max": 0.001,
+    "independent_fit_rms_x": 0.0002,
+    "independent_fit_max_x": 0.0003,
+    "independent_fit_rms_y": 0.0006,
+    "independent_fit_max_y": 0.0011,
+    "independent_vs_stored_max": 0.0017,
+    "rotation_pt": {
+     "1*": 0.0,
+     "5": 0.0,
+     "C": 0.0,
+     "A": 0.0
+    },
+    "scale_pt_per_m": [
+     31.173,
+     31.171
+    ],
+    "independent_refs": "18 mẫu: 6+3 tâm bóng trục + 6+3 vạch chuỗi kích thước 1800/5000/4200/4000/5000 & 5000/5000",
+    "check_8100": 8.101
+   },
+   "60": {
+    "stored_fit_rms": 0.0006,
+    "stored_fit_max": 0.001,
+    "independent_fit_rms_x": 0.0002,
+    "independent_fit_max_x": 0.0003,
+    "independent_fit_rms_y": 0.0006,
+    "independent_fit_max_y": 0.0011,
+    "independent_vs_stored_max": 0.0017,
+    "rotation_pt": {
+     "1*": 0.0,
+     "5": 0.0,
+     "C": 0.0,
+     "A": 0.0
+    },
+    "scale_pt_per_m": [
+     31.173,
+     31.171
+    ],
+    "independent_refs": "18 mẫu: 6+3 tâm bóng trục + 6+3 vạch chuỗi kích thước 1800/5000/4200/4000/5000 & 5000/5000"
+   }
+  },
+  "calibration_verdict": "Hiệu chỉnh đúng: tự dựng lại từ tâm bóng trục + vạch chuỗi kích thước (không dùng đường trục như bản build) cho cùng kết quả ≤1 mm; không xoay (đường trục đo đầu trên/dưới lệch ≤0,01 pt); 3 tờ cùng khung lưới. Hướng: trục 1* trái → 5 phải = +x, C trên → A dưới = −y. Kiểm tra nhãn phòng: identity: 11/11 nhãn phòng rơi đúng phòng scene; mirror y (C<->A): 0/11 nhãn phòng rơi đúng phòng scene; mirror x (1*<->5): 2/11 nhãn phòng rơi đúng phòng scene; rotate 180: 0/11 nhãn phòng rơi đúng phòng scene.",
+  "room_landing": [
+   {
+    "label": "Phòng ngủ 1 (text span)",
+    "xy": [
+     4.26,
+     -2.82
+    ],
+    "scene_room": "Phòng ngủ 1",
+    "ok": true
+   },
+   {
+    "label": "Phòng ngủ 2 (text span)",
+    "xy": [
+     13.09,
+     -7.2
+    ],
+    "scene_room": "Phòng ngủ 2",
+    "ok": true
+   },
+   {
+    "label": "WC2",
+    "xy": [
+     1.14,
+     -1.69
+    ],
+    "scene_room": "WC2 (phòng tắm PN1)",
+    "ok": true
+   },
+   {
+    "label": "WC1",
+    "xy": [
+     1.39,
+     -8.79
+    ],
+    "scene_room": "WC1",
+    "ok": true
+   },
+   {
+    "label": "SÂN SAU",
+    "xy": [
+     1.03,
+     -6.91
+    ],
+    "scene_room": "Sân sau",
+    "ok": true
+   },
+   {
+    "label": "HIÊN (2023)",
+    "xy": [
+     9.11,
+     -2.8
+    ],
+    "scene_room": "Phòng khách",
+    "ok": true
+   },
+   {
+    "label": "P.KHÁCH (2023)",
+    "xy": [
+     8.58,
+     -7.43
+    ],
+    "scene_room": "Phòng ăn",
+    "ok": true
+   },
+   {
+    "label": "SÂN VƯỜN",
+    "xy": [
+     13.6,
+     -0.94
+    ],
+    "scene_room": "Sân vườn",
+    "ok": true
+   },
+   {
+    "label": "P.NGỦ 3",
+    "xy": [
+     2.37,
+     -1.96
+    ],
+    "scene_room": "Phòng ngủ",
+    "ok": true
+   },
+   {
+    "label": "WC3",
+    "xy": [
+     1.03,
+     -8.63
+    ],
+    "scene_room": "WC",
+    "ok": true
+   },
+   {
+    "label": "SÂN THƯỢNG (2023)",
+    "xy": [
+     11.16,
+     -7.38
+    ],
+    "scene_room": "Khu làm việc",
+    "ok": true
+   }
+  ],
+  "counts_sheet": {
+   "dàn lạnh (vạch thổi 0,72 dài 17,6 pt)": "tờ 58: 3, tờ 59: 1",
+   "ký hiệu cục nóng (vạch 0,72 dài 8,4 pt)": "tờ 60: 4 cục nóng thật; tờ 58: 3 + tờ 59: 1 ký hiệu tham chiếu (không phải thiết bị riêng)",
+   "giá đỡ H=200": "tờ 60: 2",
+   "chữ 'D' (ống nước ngưng)": "tờ 58: 160, tờ 59: 15",
+   "chữ 'R' (ống ga)": "tờ 58: 150, tờ 59: 20 (18 + 6 nằm trên cung sơ đồ tới ký hiệu tham chiếu)"
+  },
+  "counts_json": {
+   "dieu_hoa_dan_lanh/box": 4,
+   "dieu_hoa_dan_nong/box": 4,
+   "ong_nuoc_ngung/pipe": 5,
+   "ong_nuoc_ngung/riser": 4,
+   "ong_dan_ga/pipe": 4,
+   "tuyen_day/pipe": 4,
+   "gia_do_cuc_nong/box": 2
+  },
+  "removed": {
+   "dh-18": {
+    "pts": [
+     [
+      1.985,
+      -0.139,
+      2.95
+     ],
+     [
+      1.985,
+      -0.139,
+      7.3
+     ],
+     [
+      1.399,
+      -0.139,
+      7.3
+     ],
+     [
+      1.399,
+      -0.312,
+      7.3
+     ],
+     [
+      1.399,
+      -0.312,
+      7.4
+     ]
+    ],
+    "label": "(không vẽ) nối lên cục nóng trên mái"
+   },
+   "dh-20": {
+    "pts": [
+     [
+      7.191,
+      -9.892,
+      2.95
+     ],
+     [
+      7.191,
+      -9.892,
+      7.3
+     ],
+     [
+      5.674,
+      -9.892,
+      7.3
+     ],
+     [
+      5.674,
+      -9.75,
+      7.3
+     ],
+     [
+      5.674,
+      -9.75,
+      7.4
+     ]
+    ],
+    "label": "(không vẽ) nối lên cục nóng trên mái"
+   },
+   "dh-22": {
+    "pts": [
+     [
+      7.874,
+      -9.946,
+      2.95
+     ],
+     [
+      7.874,
+      -9.946,
+      7.3
+     ],
+     [
+      6.524,
+      -9.946,
+      7.3
+     ],
+     [
+      6.524,
+      -9.75,
+      7.3
+     ],
+     [
+      6.524,
+      -9.75,
+      7.4
+     ]
+    ],
+    "label": "(không vẽ) nối lên cục nóng trên mái"
+   },
+   "dh-24": {
+    "pts": [
+     [
+      0.365,
+      -0.127,
+      6.55
+     ],
+     [
+      0.365,
+      -0.127,
+      7.3
+     ],
+     [
+      0.549,
+      -0.127,
+      7.3
+     ],
+     [
+      0.549,
+      -0.312,
+      7.3
+     ],
+     [
+      0.549,
+      -0.312,
+      7.4
+     ]
+    ],
+    "label": "(không vẽ) nối lên cục nóng trên mái"
+   }
+  },
+  "remaining_doubts": [
+   "Tường mô hình scene khác HS 2023 (chính scene.json ghi \"HS 2023 … ; mô hình …\"): dh-1 hộp x 1.901–2.151 vs tường T1-E09 x 1.72–1.82 → hở 0.08 m; dh-2 hộp x 10.650–10.900 vs tường T1-E08 x 11.00–11.20 → hở 0.10 m; dh-3 hộp x 11.000–11.250 vs tường T1-E08 x 11.00–11.20 → LẤN 0.20 m vào tường; dh-4 hộp x 0.199–0.449 vs tường T2-W01 x 0.00–0.15 → hở 0.05 m. dh.json giữ toạ độ theo bản vẽ 2023. Nếu giữ tường T1-E08 dày 200 (x 11,0–11,2) thì khi hiển thị nên dời dh-3 cùng đoạn đứng dh-13/dh-21/dh-27 +0,20 m theo x; dh-2 +0,10 m.",
+   "Cục nóng: ký hiệu tờ 60 không theo tỷ lệ (0,27×0,16 m, thanh đỡ 0,96 m cho 2 máy) → hộp 0,8×0,3×0,55 m dãn cách 0,85 m (nhóm 1 lệch +0,21/+0,63 m, nhóm 2 lệch -0.24/+0.18 m so với tâm ký hiệu; thanh đỡ dh-30/31 nới theo hộp). Máy nào phục vụ dàn lạnh nào chỉ suy theo thứ tự trái–phải của ký hiệu tham chiếu tờ 58/59 – bản vẽ không ghi.",
+   "Tuyến ống ga từ 4 dàn lạnh lên cục nóng trên mái không vẽ → JSON để trống (dh-17/19/21/23 dừng trong tường). Tờ 58/59 ghi \"BỐ TRÍ TRÊN SÂN THƯỢNG\", tờ 60 đặt trên mái BTCT +7,20 – dùng tờ 60.",
+   "Điểm xả cuối của 3 ống đứng nước ngưng (dh-10 chung T1+T2 ở góc 1*/C ngoài tường sau, x<0; dh-12, dh-14 ngoài mặt tiền P.Ngủ 2 sát trục 4/A, cạnh ống thoát mưa thoat-37) không vẽ; −0,35 là quy ước, sân vườn thực tế −0,60/−0,70.",
+   "Ống đứng T2 (dh-16) và T1 (dh-10) lệch 0,12 m giữa 2 tờ; đã nối bằng đoạn giả định dh-29 – có thể thực tế là 2 ống riêng.",
+   "Cao độ: dàn lạnh +2,80 so sàn, ống ngưng +2,70, ống ga +2,95, dây trên trần +3,30/+6,90, CB +1,20 (tờ 55 ghi 1200) – chỉ cao độ CB có trên bản vẽ.",
+   "Ống ga dh-21 (P.Ngủ 2) vẽ xuyên qua cột 3/A (x 10,92–11,12) – giữ như vẽ."
+  ]
+ }
+}

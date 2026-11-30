@@ -1,0 +1,1187 @@
+{
+ "source": "chủ nhà 29/11/2026 06:35Z (Telegram): \"tủ lạnh căn hộ 55x55x155 / máy giặt 85x60x55\"",
+ "read_as": "tủ lạnh rộng 0,55 × sâu 0,55 × cao 1,55 m; máy giặt cao 0,85 × rộng 0,60 × sâu 0,55 m (cửa trước) – chỉ các căn hộ A, B (T2), D, E, G (T3); tầng 1 nhà chủ giữ nguyên",
+ "rule": "giữ mặt lưng sát tường như cũ; tủ lạnh giữ góc tường (mặt hông sát tường ranh của bếp), máy giặt giữ đầu quầy / góc tường cũ; đáy giữ cao độ sàn",
+ "items": [
+  {
+   "id": 626,
+   "fl": "T2",
+   "ref": "A-tu-lanh",
+   "type": "fridge",
+   "old": [
+    6.005,
+    -4.94,
+    3.6,
+    6.64,
+    -4.3,
+    5.45
+   ],
+   "new": [
+    6.09,
+    -4.94,
+    3.6,
+    6.64,
+    -4.39,
+    5.15
+   ]
+  },
+  {
+   "id": 652,
+   "fl": "T2",
+   "ref": "B-tu-lanh",
+   "type": "fridge",
+   "old": [
+    1.93,
+    -9.85,
+    3.6,
+    2.57,
+    -9.165,
+    5.45
+   ],
+   "new": [
+    1.93,
+    -9.85,
+    3.6,
+    2.48,
+    -9.3,
+    5.15
+   ]
+  },
+  {
+   "id": 732,
+   "fl": "T3",
+   "ref": "E-tu-lanh",
+   "type": "fridge",
+   "old": [
+    4.51,
+    -8.0,
+    7.2,
+    5.16,
+    -7.4,
+    9.05
+   ],
+   "new": [
+    4.61,
+    -7.95,
+    7.2,
+    5.16,
+    -7.4,
+    8.75
+   ],
+   "txt": [
+    [
+     "tủ lạnh đen 2 cánh 0,60 × 0,65",
+     "tủ lạnh 0,55 × 0,55 × 1,55"
+    ]
+   ]
+  },
+  {
+   "id": 766,
+   "fl": "T3",
+   "ref": "G-tu-lanh",
+   "type": "fridge",
+   "old": [
+    8.905,
+    -9.85,
+    7.2,
+    9.545,
+    -9.165,
+    9.05
+   ],
+   "new": [
+    8.905,
+    -9.85,
+    7.2,
+    9.455,
+    -9.3,
+    8.75
+   ]
+  },
+  {
+   "id": 651,
+   "fl": "T2",
+   "ref": "B-may-giat",
+   "type": "washer",
+   "old": [
+    3.805,
+    -9.83,
+    3.6,
+    4.377,
+    -9.272,
+    4.415
+   ],
+   "new": [
+    3.777,
+    -9.83,
+    3.6,
+    4.377,
+    -9.28,
+    4.45
+   ],
+   "note": "quầy B nâng 0,85 → 0,90 (chủ nhà 29/11 07:47Z) → lọt lòng dưới mặt đá 0,87: máy 0,85 lọt"
+  },
+  {
+   "id": 703,
+   "fl": "T3",
+   "ref": "D-may-giat",
+   "type": "washer",
+   "old": [
+    4.975,
+    -4.93,
+    7.2,
+    5.575,
+    -4.372,
+    8.05
+   ],
+   "new": [
+    3.7,
+    -4.93,
+    7.2,
+    4.3,
+    -4.38,
+    8.05
+   ],
+   "txt": [
+    [
+     "máy giặt âm dưới quầy, đầu quầy phía sảnh",
+     "máy giặt âm dưới quầy, giữa bếp từ và chậu (sát tủ chậu)"
+    ]
+   ],
+   "note": "dời từ đầu quầy phía sảnh (x 4,98–5,58) vào x 3,70–4,30 – đầu quầy phía sảnh nhường chỗ tủ lạnh D (chủ nhà 29/11 07:47Z)"
+  },
+  {
+   "id": 729,
+   "fl": "T3",
+   "ref": "E-may-giat",
+   "type": "washer",
+   "old": [
+    4.58,
+    -9.83,
+    7.2,
+    5.14,
+    -9.27,
+    8.05
+   ],
+   "new": [
+    4.59,
+    -9.83,
+    7.2,
+    5.14,
+    -9.23,
+    8.05
+   ]
+  },
+  {
+   "id": 765,
+   "fl": "T3",
+   "ref": "G-may-giat",
+   "type": "washer",
+   "old": [
+    9.605,
+    -9.83,
+    7.2,
+    10.195,
+    -9.254,
+    8.05
+   ],
+   "new": [
+    9.605,
+    -9.83,
+    7.2,
+    10.205,
+    -9.28,
+    8.05
+   ]
+  }
+ ],
+ "missing": {},
+ "source_0747": "chủ nhà 29/11/2026 07:47Z (Telegram): \"có nâng hết các căn nhé! bố trí máy giăt + tủ lạnh đầy đủ\" → quầy T2 (A, B) nâng 0,90 (p2911/kitchens.json), thêm máy giặt căn A + tủ lạnh căn D, máy giặt D dời vào giữa bếp từ và chậu",
+ "add": [
+  {
+   "id": 8901,
+   "template": 651,
+   "fl": "T2",
+   "ref": "A-may-giat",
+   "type": "washer",
+   "name": "máy giặt (âm dưới mặt quầy)",
+   "room": "T2-02",
+   "b": [
+    6.08,
+    -3.835,
+    3.6,
+    6.63,
+    -3.235,
+    4.45
+   ],
+   "back": "x1",
+   "info": "máy giặt (âm dưới mặt quầy) (washer) | T2-02 | cao 0.85 m | máy giặt cửa trước âm quầy bếp A giữa chậu và bếp từ (chủ nhà 29/11 07:47Z: bố trí đủ máy giặt + tủ lạnh; quầy nâng 0,90 → lọt lòng 0,87)"
+  },
+  {
+   "id": 8902,
+   "template": 766,
+   "fl": "T3",
+   "ref": "D-tu-lanh",
+   "type": "fridge",
+   "name": "Tủ lạnh",
+   "room": "T3-02",
+   "b": [
+    5.02,
+    -4.95,
+    7.2,
+    5.57,
+    -4.4,
+    8.75
+   ],
+   "back": "y0",
+   "info": "Tủ lạnh (fridge) | T3-02 | cao 1.55 m | tủ lạnh đứng góc tường cuối quầy phía sảnh, lưng tường chung D/E, mở ra lối bếp (chủ nhà 29/11 07:47Z: bố trí đủ máy giặt + tủ lạnh); quầy rút còn 2,50, trên tủ lạnh không có tủ treo"
+  }
+ ],
+ "mep": [
+  {
+   "id": 2203,
+   "txt": [
+    [
+     "DỰ PHÒNG ổ cắm máy giặt IP44 +1,20 (căn A chưa có máy giặt)",
+     "Ổ cắm máy giặt IP44 +1,20 (máy giặt A âm quầy giữa chậu – bếp từ)"
+    ],
+    [
+     "mạch DB-A/7 để trống",
+     "mạch DB-A/7 cho máy giặt A"
+    ]
+   ],
+   "add": "29/11: căn A có máy giặt (chủ nhà) – CÒN THIẾU vòi cấp + phễu thoát máy giặt A, KS M&E bổ sung"
+  },
+  {
+   "id": 2192,
+   "old": {
+    "b": [
+     [
+      6.645,
+      -3.22,
+      4.05,
+      6.675,
+      -3.12,
+      4.15
+     ]
+    ]
+   },
+   "new": {
+    "b": [
+     [
+      6.645,
+      -3.1,
+      4.05,
+      6.675,
+      -3.0,
+      4.15
+     ]
+    ]
+   },
+   "add": "29/11: dời 0,12 m theo bếp từ A"
+  },
+  {
+   "id": 2281,
+   "old": {
+    "b": [
+     [
+      3.36,
+      -3.58,
+      7.51,
+      3.44,
+      -3.56,
+      7.59
+     ]
+    ],
+    "z": [
+     7.55,
+     7.55
+    ]
+   },
+   "new": {
+    "b": [
+     [
+      5.26,
+      -4.94,
+      7.66,
+      5.34,
+      -4.92,
+      7.74
+     ]
+    ],
+    "z": [
+     7.7,
+     7.7
+    ]
+   },
+   "txt": [
+    [
+     "Ổ cắm tủ lạnh/ đồ gia dụng +0,35 (mô hình chưa có tủ lạnh D)",
+     "Ổ cắm tủ lạnh +0,50 (sau tủ lạnh D, góc cuối quầy phía sảnh)"
+    ]
+   ],
+   "add": "29/11: tủ lạnh D đặt góc cuối quầy phía sảnh (chủ nhà: bố trí đủ tủ lạnh)"
+  },
+  {
+   "id": 2283,
+   "old": {
+    "b": [
+     [
+      5.36,
+      -4.94,
+      8.36,
+      5.44,
+      -4.92,
+      8.44
+     ]
+    ]
+   },
+   "new": {
+    "b": [
+     [
+      4.06,
+      -4.94,
+      8.36,
+      4.14,
+      -4.92,
+      8.44
+     ]
+    ]
+   },
+   "txt": [
+    [
+     "cách chậu 0,54",
+     "cách chậu 0,20"
+    ]
+   ],
+   "add": "29/11: dời theo máy giặt D (giữa bếp từ và chậu)"
+  },
+  {
+   "id": 2482,
+   "old": {
+    "b": [
+     [
+      4.86,
+      -4.93,
+      7.64,
+      4.98,
+      -4.87,
+      7.76
+     ]
+    ]
+   },
+   "new": {
+    "b": [
+     [
+      4.34,
+      -4.93,
+      7.64,
+      4.46,
+      -4.87,
+      7.76
+     ]
+    ]
+   },
+   "txt": [
+    [
+     "Vòi máy giặt D (trong tủ chậu)",
+     "Vòi máy giặt D (trong tủ chậu, phía máy giặt)"
+    ]
+   ],
+   "add": "29/11: dời theo máy giặt D (giữa bếp từ và chậu)"
+  },
+  {
+   "id": 2609,
+   "old": {
+    "b": [
+     [
+      5.18,
+      -4.79,
+      7.202,
+      5.32,
+      -4.65,
+      7.222
+     ]
+    ]
+   },
+   "new": {
+    "b": [
+     [
+      3.905,
+      -4.79,
+      7.202,
+      4.045,
+      -4.65,
+      7.222
+     ]
+    ]
+   },
+   "add": "29/11: dời theo máy giặt D (giữa bếp từ và chậu)"
+  },
+  {
+   "id": 2559,
+   "old": {
+    "seg": [
+     [
+      5.25,
+      -4.72,
+      7.2,
+      5.25,
+      -4.72,
+      6.74,
+      0.03
+     ]
+    ],
+    "z": [
+     6.74,
+     7.2
+    ]
+   },
+   "new": {
+    "seg": [
+     [
+      3.975,
+      -4.72,
+      7.2,
+      3.975,
+      -4.727,
+      6.715,
+      0.03
+     ]
+    ],
+    "z": [
+     6.715,
+     7.2
+    ]
+   },
+   "add": "29/11: dời theo máy giặt D, nối vào ống góp tại x 3,975"
+  },
+  {
+   "id": 2558,
+   "old": {
+    "seg": [
+     [
+      5.25,
+      -4.72,
+      6.74,
+      4.6,
+      -4.72,
+      6.727,
+      0.045
+     ],
+     [
+      4.6,
+      -4.72,
+      6.727,
+      2.0,
+      -4.75,
+      6.675,
+      0.045
+     ],
+     [
+      2.0,
+      -4.75,
+      6.675,
+      1.55,
+      -4.75,
+      6.666,
+      0.045
+     ],
+     [
+      1.55,
+      -4.75,
+      6.666,
+      0.7,
+      -4.75,
+      6.649,
+      0.045
+     ],
+     [
+      0.7,
+      -4.75,
+      6.649,
+      0.53,
+      -4.12,
+      6.636,
+      0.045
+     ]
+    ],
+    "z": [
+     6.636,
+     6.74
+    ]
+   },
+   "new": {
+    "seg": [
+     [
+      4.6,
+      -4.72,
+      6.727,
+      2.0,
+      -4.75,
+      6.675,
+      0.045
+     ],
+     [
+      2.0,
+      -4.75,
+      6.675,
+      1.55,
+      -4.75,
+      6.666,
+      0.045
+     ],
+     [
+      1.55,
+      -4.75,
+      6.666,
+      0.7,
+      -4.75,
+      6.649,
+      0.045
+     ],
+     [
+      0.7,
+      -4.75,
+      6.649,
+      0.53,
+      -4.12,
+      6.636,
+      0.045
+     ]
+    ],
+    "z": [
+     6.636,
+     6.727
+    ]
+   },
+   "add": "29/11: bỏ đoạn đầu x 5,25–4,60 – phễu máy giặt D dời vào x 3,975, ống góp bắt đầu từ ống chậu x 4,60"
+  },
+  {
+   "id": 2472,
+   "old": {
+    "seg": [
+     [
+      2.3,
+      -4.86,
+      10.0,
+      2.3,
+      -4.88,
+      10.0,
+      0.012
+     ],
+     [
+      2.3,
+      -4.88,
+      10.0,
+      2.3,
+      -4.88,
+      7.46,
+      0.012
+     ],
+     [
+      2.3,
+      -4.88,
+      7.46,
+      2.52,
+      -4.88,
+      7.46,
+      0.012
+     ],
+     [
+      2.52,
+      -4.88,
+      7.46,
+      4.92,
+      -4.88,
+      7.46,
+      0.012
+     ],
+     [
+      4.92,
+      -4.88,
+      7.46,
+      4.92,
+      -4.88,
+      7.7,
+      0.012
+     ]
+    ]
+   },
+   "new": {
+    "seg": [
+     [
+      2.3,
+      -4.86,
+      10.0,
+      2.3,
+      -4.88,
+      10.0,
+      0.012
+     ],
+     [
+      2.3,
+      -4.88,
+      10.0,
+      2.3,
+      -4.88,
+      7.46,
+      0.012
+     ],
+     [
+      2.3,
+      -4.88,
+      7.46,
+      2.52,
+      -4.88,
+      7.46,
+      0.012
+     ],
+     [
+      2.52,
+      -4.88,
+      7.46,
+      4.55,
+      -4.88,
+      7.46,
+      0.012
+     ],
+     [
+      4.4,
+      -4.88,
+      7.46,
+      4.4,
+      -4.88,
+      7.7,
+      0.012
+     ]
+    ]
+   },
+   "add": "29/11: nhánh vòi máy giặt D lên tại x 4,40 (máy giặt dời vào giữa bếp từ và chậu)"
+  },
+  {
+   "id": 2354,
+   "old": {
+    "seg": [
+     [
+      5.95,
+      -8.85,
+      9.85,
+      5.95,
+      -8.85,
+      11.55,
+      0.05
+     ]
+    ],
+    "z": [
+     9.85,
+     11.55
+    ]
+   },
+   "new": {
+    "seg": [
+     [
+      5.95,
+      -8.85,
+      9.85,
+      5.95,
+      -8.85,
+      10.15,
+      0.05
+     ],
+     [
+      5.95,
+      -8.85,
+      10.15,
+      5.95,
+      -8.95,
+      10.15,
+      0.05
+     ],
+     [
+      5.95,
+      -8.95,
+      10.15,
+      5.06,
+      -8.95,
+      10.15,
+      0.05
+     ]
+    ],
+    "z": [
+     9.85,
+     10.15
+    ]
+   },
+   "txt": [
+    [
+     "→ chụp thông gió mái P-QH1 (MỚI)",
+     "→ nhập ống hút mùi bếp E → ra tường sau (29/11)"
+    ]
+   ],
+   "add": "29/11 13:39Z chủ nhà \"nối ra theo ống hút mùi bếp luôn, ra sau nhà, ko lên mái\": bỏ chụp mái P-QH1; Ø100 lên +10,15 (trên trần thả WC E +9,80), dịch 0,10 m về y −8,95 rồi đi ngang 0,89 m xuyên vách T3-W30 sang bếp E, nối chữ Y vào ống đứng hút mùi bếp E (dx-dien-356 = chạc Y + van một chiều) → ra tường sau cùng ống bếp E"
+  },
+  {
+   "id": 2355,
+   "add": "29/11 13:39Z: ống WC E giờ nhập ống hút mùi bếp E ra tường sau – nhánh WC G đi theo, không lên mái"
+  },
+  {
+   "id": 2356,
+   "old": {
+    "c": [
+     [
+      5.95,
+      -8.85,
+      10.995,
+      11.6,
+      0.055
+     ]
+    ]
+   },
+   "new": {
+    "fl": "T3",
+    "cfl": [
+     "T3"
+    ],
+    "type": "chac_y",
+    "kind": "riser",
+    "z": [
+     10.1,
+     10.2
+    ],
+    "c": [
+     [
+      5.06,
+      -8.95,
+      10.1,
+      10.2,
+      0.06
+     ]
+    ],
+    "name": "Chạc Y + van một chiều: nhánh quạt WC E + WC G nhập ống hút mùi bếp E (29/11, thay xuyên mái P-QH1)"
+   },
+   "add": "29/11 13:39Z chủ nhà \"ko lên mái\": HỦY xuyên mái P-QH1 (5,95; −8,85) – không khoan tấm mái ALC thứ 7; thay bằng chạc Y Ø150/Ø100 trên ống đứng hút mùi bếp E tại +10,15, van một chiều (lá lật) trên nhánh WC để khi máng hút mùi chạy, khói bếp không lùa ngược vào WC E / WC G – KS M&E kiểm"
+  },
+  {
+   "id": 2324,
+   "txt": [
+    [
+     "→ chụp mái P-QH1",
+     "→ ống hút mùi bếp E → tường sau"
+    ]
+   ],
+   "add": "29/11 13:39Z: không lên mái – nhập ống hút mùi bếp E (chạc Y + van một chiều) ra tường sau"
+  },
+  {
+   "id": 2351,
+   "txt": [
+    [
+     "→ chụp mái P-QH1",
+     "→ ống WC E → ống hút mùi bếp E → tường sau"
+    ]
+   ],
+   "add": "29/11 13:39Z: không lên mái – qua ống WC E nhập ống hút mùi bếp E ra tường sau"
+  },
+  {
+   "id": 2806,
+   "old": {
+    "seg": [
+     [
+      2.35,
+      -7.4,
+      9.7,
+      2.4,
+      -7.4,
+      10.4,
+      0.015
+     ],
+     [
+      2.4,
+      -7.4,
+      10.4,
+      2.4,
+      -7.3,
+      10.4,
+      0.015
+     ],
+     [
+      2.4,
+      -7.3,
+      10.4,
+      2.4,
+      -7.2,
+      10.4,
+      0.015
+     ],
+     [
+      2.4,
+      -7.2,
+      10.4,
+      3.25,
+      -7.2,
+      10.4,
+      0.015
+     ]
+    ],
+    "z": [
+     9.7,
+     10.4
+    ]
+   },
+   "new": {
+    "seg": [
+     [
+      2.35,
+      -7.4,
+      9.7,
+      2.4,
+      -7.4,
+      10.15,
+      0.015
+     ],
+     [
+      2.4,
+      -7.4,
+      10.15,
+      2.4,
+      -7.3,
+      10.15,
+      0.015
+     ],
+     [
+      2.4,
+      -7.3,
+      10.15,
+      2.4,
+      -7.2,
+      10.15,
+      0.015
+     ],
+     [
+      2.4,
+      -7.2,
+      10.15,
+      2.4,
+      -7.2,
+      10.4,
+      0.015
+     ],
+     [
+      2.4,
+      -7.2,
+      10.4,
+      3.25,
+      -7.2,
+      10.4,
+      0.015
+     ]
+    ],
+    "z": [
+     9.7,
+     10.4
+    ]
+   },
+   "add": "29/11 13:50Z (bếp G qua căn E → ống bếp E dời y −7,46; kiểm hình học 29/11): xuyên T3-W23 hạ từ +10,40 xuống +10,15 (dưới ống hút mùi bếp E Ø150 đáy +10,27 tại y −7,46), lên lại +10,40 bên phòng khách E"
+  },
+  {
+   "id": 2905,
+   "old": {
+    "b": [
+     [
+      2.353,
+      -7.38,
+      10.353,
+      2.447,
+      -7.22,
+      10.447
+     ]
+    ],
+    "z": [
+     10.4,
+     10.4
+    ]
+   },
+   "new": {
+    "b": [
+     [
+      2.353,
+      -7.38,
+      10.103,
+      2.447,
+      -7.22,
+      10.197
+     ]
+    ],
+    "z": [
+     10.15,
+     10.15
+    ]
+   },
+   "add": "29/11 13:50Z (bếp G qua căn E → ống bếp E dời y −7,46; kiểm hình học 29/11): lỗ xuyên hạ xuống tim +10,15 theo ống đồng dx-dh-59"
+  },
+  {
+   "id": 2312,
+   "old": {
+    "b": [
+     [
+      5.13,
+      -8.99,
+      9.26,
+      5.15,
+      -8.91,
+      9.34
+     ]
+    ]
+   },
+   "new": {
+    "b": [
+     [
+      5.13,
+      -8.79,
+      9.26,
+      5.15,
+      -8.71,
+      9.34
+     ]
+    ]
+   },
+   "txt": [
+    [
+     "máy hút mùi tuần hoàn",
+     "máng hút mùi + quạt nối ống"
+    ]
+   ],
+   "add": "29/11 13:50Z (bếp G qua căn E → ống bếp E dời y −7,46; kiểm hình học 29/11): dời 0,20 m khỏi quạt nối ống Ø250 (trước đó nằm sau thân quạt)"
+  },
+  {
+   "id": 2216,
+   "old": {
+    "b": [
+     [
+      3.46,
+      -9.84,
+      5.66,
+      3.54,
+      -9.82,
+      5.74
+     ]
+    ]
+   },
+   "new": {
+    "b": [
+     [
+      3.66,
+      -9.84,
+      5.66,
+      3.74,
+      -9.82,
+      5.74
+     ]
+    ]
+   },
+   "txt": [
+    [
+     "máy hút mùi tuần hoàn",
+     "máng hút mùi + quạt nối ống"
+    ]
+   ],
+   "add": "29/11 13:08Z (ống bếp B ra sau nhà): dời 0,20 m khỏi ống đứng / quạt nối ống"
+  },
+  {
+   "id": 2280,
+   "old": {
+    "b": [
+     [
+      2.88,
+      -4.94,
+      9.26,
+      2.96,
+      -4.92,
+      9.34
+     ]
+    ]
+   },
+   "new": {
+    "b": [
+     [
+      3.1,
+      -4.94,
+      9.26,
+      3.18,
+      -4.92,
+      9.34
+     ]
+    ]
+   },
+   "txt": [
+    [
+     "máy hút mùi tuần hoàn",
+     "máng hút mùi + quạt nối ống"
+    ]
+   ],
+   "add": "29/11 13:08Z (ống bếp D ra sau nhà): dời 0,22 m khỏi ống đứng / quạt nối ống"
+  }
+ ],
+ "resolved_0747": {
+  "D": "tủ lạnh D: góc cuối quầy phía sảnh (x 5,02–5,57), quầy rút còn 2,50",
+  "A": "máy giặt A: âm quầy giữa chậu và bếp từ (y −3,835…−3,235), bếp từ + máng dời 0,12 m"
+ },
+ "views": [
+  {
+   "id": "bep-a",
+   "name": "Bếp căn A (T2) – quầy 0,90: chậu · máy giặt âm quầy · bếp từ, tủ lạnh góc",
+   "pos": [
+    3.4,
+    -4.2,
+    8.7
+   ],
+   "target": [
+    6.3,
+    -3.6,
+    4.3
+   ],
+   "show_up_to": "T2",
+   "layers_on": [],
+   "cut": {
+    "mode": "none"
+   },
+   "clip_z": 6.3,
+   "bb": [
+    5.3,
+    -5.0,
+    3.6,
+    6.7,
+    -2.6,
+    5.85
+   ],
+   "p2911": true,
+   "room": "T2-02",
+   "note": "ẩn phần trên +2,70 · quầy nâng 0,85 → 0,90 (chủ nhà 29/11) · máy giặt 85×60×55 âm quầy giữa chậu và bếp từ (bếp + máng hút mùi dời 0,12 m) · tủ lạnh 55×55×155 góc tường"
+  },
+  {
+   "id": "bep-b",
+   "name": "Bếp căn B (T2) – quầy 0,90: tủ lạnh · chậu · bếp từ · máy giặt âm quầy",
+   "pos": [
+    4.0,
+    -8.5,
+    6.5
+   ],
+   "target": [
+    3.2,
+    -9.5,
+    4.2
+   ],
+   "show_up_to": "T2",
+   "layers_on": [],
+   "cut": {
+    "mode": "none"
+   },
+   "clip_z": 6.3,
+   "bb": [
+    1.85,
+    -9.9,
+    3.6,
+    4.5,
+    -8.6,
+    5.85
+   ],
+   "p2911": true,
+   "room": "T2-06",
+   "note": "ẩn phần trên +2,70 · quầy nâng 0,85 → 0,90 (chủ nhà 29/11) → máy giặt 85×60×55 lọt dưới mặt đá · tủ lạnh 55×55×155"
+  },
+  {
+   "id": "bep-d",
+   "name": "Bếp căn D (T3) – quầy 0,90: bếp từ · máy giặt âm quầy · chậu · tủ lạnh góc",
+   "pos": [
+    4.7,
+    -3.6,
+    10.25
+   ],
+   "target": [
+    3.9,
+    -4.6,
+    7.95
+   ],
+   "show_up_to": "T3",
+   "layers_on": [],
+   "cut": {
+    "mode": "none"
+   },
+   "clip_z": 9.9,
+   "bb": [
+    2.4,
+    -5.0,
+    7.2,
+    5.65,
+    -3.5,
+    9.45
+   ],
+   "p2911": true,
+   "room": "T3-02",
+   "note": "ẩn phần trên +2,70 · tủ lạnh 55×55×155 góc cuối quầy phía sảnh (chủ nhà 29/11: bố trí đủ) · quầy rút còn 2,50 · máy giặt 85×60×55 dời vào giữa bếp từ và chậu"
+  },
+  {
+   "id": "bep-e",
+   "name": "Bếp căn E (T3) – quầy 0,90: máy giặt âm quầy · bếp từ · chậu · tủ lạnh",
+   "pos": [
+    3.8,
+    -8.4,
+    10.7
+   ],
+   "target": [
+    4.8,
+    -8.65,
+    7.9
+   ],
+   "show_up_to": "T3",
+   "layers_on": [],
+   "cut": {
+    "mode": "none"
+   },
+   "clip_z": 9.9,
+   "bb": [
+    3.6,
+    -9.9,
+    7.2,
+    5.2,
+    -7.3,
+    9.45
+   ],
+   "p2911": true,
+   "room": "T3-06",
+   "note": "ẩn phần trên +2,70 · quầy 0,90 · máy giặt 85×60×55 âm quầy · tủ lạnh 55×55×155 cuối quầy phía cửa bếp"
+  },
+  {
+   "id": "bep-g",
+   "name": "Bếp căn G (T3) – quầy 0,90: tủ lạnh · máy giặt âm quầy · chậu · bếp từ",
+   "pos": [
+    10.6,
+    -6.4,
+    12.3
+   ],
+   "target": [
+    10.4,
+    -9.5,
+    7.9
+   ],
+   "show_up_to": "T3",
+   "layers_on": [],
+   "cut": {
+    "mode": "none"
+   },
+   "clip_z": 9.9,
+   "bb": [
+    8.85,
+    -9.9,
+    7.2,
+    12.0,
+    -8.6,
+    9.45
+   ],
+   "p2911": true,
+   "room": "T3-09",
+   "note": "ẩn phần trên +2,70 · quầy 0,90 · tủ lạnh 55×55×155 góc · máy giặt 85×60×55 âm quầy"
+  }
+ ],
+ "source_1339": "chủ nhà 29/11/2026 13:39Z (Telegram): \"các nvs đều có ống hút mùi nvs, nên nối ra theo ống hút mùi bếp luôn, ra sau nhà, ko lên mái\"",
+ "read_as_1339": "quạt hút WC không lên mái: WC E + WC G (đang chung chụp mái P-QH1) nhập ống hút mùi bếp E bằng chạc Y + van một chiều → ra tường sau cùng ống bếp E; WC A, WC B, WC D quạt gắn ô thoáng tường sau – đã ra sau nhà, giữ; WC VP (văn phòng, không có bếp) giữ cửa gió mặt tiền (không lên mái); T1 WC1 (hiện hữu) ghi chú nhập ống bếp T1 trên trần WC1"
+}

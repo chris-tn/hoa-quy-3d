@@ -1,0 +1,3188 @@
+{
+ "meta": {
+  "title": "Khái niệm điện – nước – điều hòa cho mặt bằng MỚI T2 + T3 (đề xuất của trưởng nhóm MEP)",
+  "date": "2026-11-24",
+  "status": "ĐỀ XUẤT – để chủ nhà bàn với KS M&E; chưa phải bản vẽ thi công",
+  "generator": "3d/work/web3d/mep/tools/dx_concept_build.py",
+  "coords": "như site/scene.json: x 0 = trục 1* (sau) → 20 trục 5 (đường); y 0 = trục C → −10 trục A; z tuyệt đối (T1 ±0, T2 +3,60, T3 +7,20)",
+  "scene": "site/scene.json (generated 2026-11-17 02:13)",
+  "existing_2023": [
+   "mep/dien.json",
+   "mep/cap.json",
+   "mep/thoat.json",
+   "mep/dh.json"
+  ],
+  "standards": [
+   "TCVN 4513:1988 cấp nước bên trong",
+   "TCVN 4474:1987 thoát nước bên trong",
+   "TCVN 7957:2008 thoát nước – bể tự hoại",
+   "TCVN 10334:2014 bể tự hoại đúc sẵn (khi bổ sung bể)",
+   "TCVN 9206:2012 đặt thiết bị điện",
+   "TCVN 9207:2012 đặt đường dẫn điện",
+   "QCVN 12:2014/BXD hệ thống điện nhà ở",
+   "QCVN 06:2022/BXD an toàn cháy",
+   "TCVN 13456:2022 chiếu sáng sự cố",
+   "TCVN 9385:2012 chống sét",
+   "quy định EVN về cấp điện/công tơ"
+  ],
+  "owner_decisions": [
+   "24/11/2026 10:59 – toàn bộ thoát nước T2 xuống trục chỗ WC1 (góc 1*/A)",
+   "09/11 – 6 dàn nóng trên giá mái GD-CN",
+   "08/09 – không đặt bồn nước trên phòng server",
+   "24/11/2026 12:43Z – \"tầng 3 xuống theo tầng 2\": thoát T3 cũng về trục WC1 qua K2/K3",
+   "24/11/2026 14:57Z – (1) \"đập nền wc ok\"; (2) \"ok\" 2/3 người – CHỜ XÁC NHẬN (giữ 2 người); (3) \"công tơ con ở phòng kỹ thuật\"; (4) \"bơm tăng áp trên mái cho toàn nhà\"; (5) \"ok\" dàn nóng T1 xuống tường lam sân sau; (6) \"ok\" DP-SAU-1/2 ngoài tường hậu"
+  ],
+  "legend_sys": {
+   "xi": "nước đen (xí) → hầm tự hoại",
+   "xam": "nước xám → hố ga",
+   "th": "thông hơi",
+   "cap": "cấp lạnh",
+   "cb": "bơm lên bồn",
+   "dien": "điện",
+   "gas": "ống gas điều hòa",
+   "ngung": "nước ngưng",
+   "mua": "nước mưa"
+  }
+ },
+ "occupancy": {
+  "basis": "PCCC ĐC-01 (≤ 5 người T1, ≤ 11 người VP, ≤ 15 người T2, ≤ 6 người T3) + 1 PN/căn = giường đôi",
+  "units": [
+   {
+    "id": "T1",
+    "name": "Nhà chủ (T1)",
+    "persons": 5,
+    "persons_max": 5,
+    "kind": "ở"
+   },
+   {
+    "id": "A",
+    "name": "Căn A (T2)",
+    "persons": 2,
+    "persons_max": 3,
+    "kind": "ở"
+   },
+   {
+    "id": "B",
+    "name": "Căn B (T2)",
+    "persons": 2,
+    "persons_max": 3,
+    "kind": "ở"
+   },
+   {
+    "id": "VP",
+    "name": "Văn phòng (T2)",
+    "persons": 6,
+    "persons_max": 11,
+    "kind": "làm việc ban ngày"
+   },
+   {
+    "id": "D",
+    "name": "Căn D (T3)",
+    "persons": 2,
+    "persons_max": 3,
+    "kind": "ở"
+   },
+   {
+    "id": "E",
+    "name": "Căn E (T3)",
+    "persons": 2,
+    "persons_max": 3,
+    "kind": "ở"
+   },
+   {
+    "id": "G",
+    "name": "Căn G (T3)",
+    "persons": 2,
+    "persons_max": 3,
+    "kind": "ở"
+   }
+  ],
+  "residents": 15,
+  "residents_max": 20,
+  "office_staff_max": 11
+ },
+ "key_heights": {
+  "T1_floor": 0.0,
+  "T1_beam_bottom": 3.25,
+  "T2_slab_underside": 3.5,
+  "T2_floor": 3.6,
+  "T1_service_ceiling": 2.8,
+  "T1_service_ceiling_zones": "WC1; bếp T1 (dải dọc trục A y −9,80…−9,15); dải hành lang sảnh trong x 6,40–6,85 (y −4,0…−8,2); giặt–sấy; sân sau (dải x 0,15–0,80); phòng ăn T1 dải sát tường trục 2 (x 6,875–7,60 × y −9,80…−7,40)",
+  "T1_collectors_invert": "ống góp trần T1: đáy ống bắt đầu +3,06…+3,13 (đỉnh ống < đáy dầm +3,25) → về K1 +2,93…+3,01 (dốc 2 %)",
+  "T2_beam_bottom": 6.85,
+  "T3_slab_underside": 7.1,
+  "T3_floor": 7.2,
+  "T2_ceiling_under_T3_pipes": 6.5,
+  "T2_ceiling_under_T3_pipes_zones": "WC A; dải bếp A dọc tường trục B (y −4,97…−4,55); bếp B phần x 3,60–6,70 × y −9,80…−8,30; WC VP",
+  "VP_ceiling_existing": 6.6,
+  "seno_old_bottom_assumed": 6.95,
+  "T3_WC_floor_finish": 7.2,
+  "T3_WC_floor_note": "không nâng sàn; cán tạo dốc 1 % dày 20–40 trên chống thấm; phễu thu có lõi chống mùi; xả xuyên sàn cũ (khoan rút lõi) xuống trần T2",
+  "T3_WC_ceiling": 9.8,
+  "T3_heater": [
+   9.0,
+   9.5
+  ],
+  "T3_shower_head": 9.2,
+  "T2_shower_head": 5.6,
+  "roof_eave_steel": 10.8,
+  "roof_ridge_top": 11.35,
+  "tank_bottom": 11.5,
+  "tank_outlet": 11.55,
+  "tank_low_level": 11.7,
+  "tank_top": 13.18,
+  "ac_rack_top": 11.63,
+  "T1_underfloor_pipes": -0.35,
+  "septic_inlet_invert": -0.44,
+  "manhole_inlet_invert": -0.45,
+  "underground_tank_inner_bottom": -1.3,
+  "vent_top_min": "đầu ống thông hơi ≥ 0,7 m trên mặt mái (≈ +11,6 ở trục 1*; ≈ +11,9 ở P2/P3)"
+ },
+ "shafts": [
+  {
+   "id": "K1",
+   "name": "Trục chính 1*/A – góc WC1 (chủ nhà chốt 24/11: mọi thoát nước T2 xuống đây)",
+   "x": 0.42,
+   "y": -9.68,
+   "z_from": -0.45,
+   "z_to": 11.6,
+   "boxes": {
+    "T1": {
+     "box": [
+      0.15,
+      -9.8,
+      0.75,
+      -9.5
+     ],
+     "room": "T1-07 WC1 (góc khu sen)",
+     "z": [
+      -0.45,
+      3.5
+     ],
+     "note": "mở rộng hộp gen T1-E19 (0,15–0,90 × −9,80…−9,70) thành 0,60 × 0,30"
+    },
+    "T2": {
+     "box": [
+      0.15,
+      -9.85,
+      0.6,
+      -9.55
+     ],
+     "room": "T2-08 WC B (góc tắm)",
+     "z": [
+      3.6,
+      7.1
+     ],
+     "note": "HG-BE 0,30 × 0,20 → 0,45 × 0,30"
+    },
+    "T3": {
+     "box": [
+      0.125,
+      -9.875,
+      0.55,
+      -9.6
+     ],
+     "room": "T3-07 PN E (góc)",
+     "z": [
+      7.2,
+      10.85
+     ],
+     "note": "T3-W20 0,33 × 0,225 → 0,43 × 0,28; chỉ ống khô + thông hơi, KHÔNG có ống thoát nước"
+    }
+   },
+   "size": "0,60×0,30 (T1) / 0,45×0,30 (T2) / 0,43×0,28 (T3)",
+   "carries": [
+    "TP – ống đứng xí Ø110 uPVC −0,45 → +3,05 (THAY TP1 D90): nhận ống góp xí C-A, C-1*, WC B",
+    "TB – ống đứng nước xám Ø90 uPVC −0,45 → +3,05 (THAY TB1 D60): nhận C-A, C-1*, WC B, bếp B",
+    "TH – thông hơi Ø90 từ đỉnh TP/TB +3,05 lên qua WC B, PN E → mái P1, đầu ống ≥ +11,6 (THAY TH D42)",
+    "CB – ống bơm lên bồn PPR Ø32 (thay/nối CB-D27, kéo từ +7,20 lên bồn mới +13,2)",
+    "C-T1 – cấp xuống T1 PPR Ø32 (giữ C1-D34 cũ dưới +7,20 nếu còn tốt)",
+    "C-B – cấp căn B PPR Ø25 (sau đồng hồ B trên mái)",
+    "ĐH-B – ống gas + dây tín hiệu điều hòa căn B (lên P1 → giá GD-CN)",
+    "TM-D60 cũ 1*/A: hết nhận mưa → bịt đầu trên +7,20 hoặc dùng làm ống nước ngưng nếu dò được chân ống",
+    "ống nóng cũ WC3→WC1 (0,37; −9,72): bỏ – WC1 phải có bình nóng lạnh riêng"
+   ],
+   "reuse": "giữ VỊ TRÍ trục + hộp; thay toàn bộ ống thoát (D90/D60/D42 quá nhỏ cho 6 WC)"
+  },
+  {
+   "id": "K2",
+   "name": "Hộp HG-AD (WC A) + S-AD (WC D) – ống rơi của căn D xuống trần T1, KHÔNG xuống đất",
+   "x": 0.44,
+   "y": -4.12,
+   "z_from": 3.1,
+   "z_to": 11.9,
+   "boxes": {
+    "T1": {
+     "box": null,
+     "room": "T1-09 giặt–sấy",
+     "z": null,
+     "note": "KHÔNG có ống đứng qua T1 (bỏ hộp T1-N08 theo quyết định 24/11) – ống rẽ ngang ở trần +3,1 thành C-1*"
+    },
+    "T2": {
+     "box": [
+      0.15,
+      -4.24,
+      0.6,
+      -3.99
+     ],
+     "room": "T2-04 WC A (sát đầu bồn cầu A)",
+     "z": [
+      3.6,
+      7.1
+     ],
+     "note": "HG-AD 0,30 × 0,25 → 0,45 × 0,25 để 2 ống rơi cách dầm D5/1* (x 0–0,20) ≥ 0,10: xí Ø110 tại (0,37; −4,12), xám Ø90 tại (0,53; −4,12)"
+    },
+    "T3": {
+     "box": [
+      0.125,
+      -4.95,
+      0.33,
+      -4.7
+     ],
+     "room": "T3-04 WC D (góc trái bồn cầu, dưới bình NL)",
+     "z": [
+      7.2,
+      10.85
+     ],
+     "note": "S-AD mới 0,20 × 0,25; ống thoát D xuyên sàn ngay dưới thiết bị, trong hộp chỉ có thông hơi + cấp A + gas A"
+    }
+   },
+   "size": "0,45×0,25 (T2) / 0,20×0,25 (T3)",
+   "carries": [
+    "ống rơi xí căn D Ø110 (+7,10 → +3,12)",
+    "ống rơi nước xám căn D Ø90 (WC D + bếp D + máy giặt D)",
+    "thông hơi Ø60 → S-AD → mái P2",
+    "C-A Ø25 (đồng hồ A trên mái → P2 → S-AD → trần WC A)",
+    "ĐH-A – ống gas điều hòa căn A (→ S-AD → P2 → giá)"
+   ],
+   "reuse": "hộp HG-AD kiến trúc đã vẽ"
+  },
+  {
+   "id": "K3",
+   "name": "Hộp 2/A (WC VP + WC G) – ống rơi của căn E, G xuống trần T1, KHÔNG xuống đất",
+   "x": 7.18,
+   "y": -9.63,
+   "z_from": 3.1,
+   "z_to": 11.9,
+   "boxes": {
+    "T1": {
+     "box": [
+      6.9,
+      -9.8,
+      7.4,
+      -9.48
+     ],
+     "room": "T1-03 phòng ăn (góc cột 2/A) – chỉ hộp trần +2,80",
+     "z": [
+      2.8,
+      3.5
+     ],
+     "note": "ống rẽ ngang ngay dưới sàn T2, luồn dưới dầm D3/2 sang trần bếp T1"
+    },
+    "T2": {
+     "box": [
+      6.9,
+      -9.8,
+      7.4,
+      -9.48
+     ],
+     "room": "T2-11 WC VP (góc khu tắm, chỗ ống C1-D34 + TM-D60 cũ tại 2/A)",
+     "z": [
+      3.6,
+      7.1
+     ],
+     "note": "hộp mới 0,50 × 0,32 – khu tắm VP còn ≈ 0,7 × 0,8 + 0,5 × 0,5; xí Ø110 tại (7,10; −9,63), xám Ø90 tại (7,27; −9,63) (cách dầm D1/A, D3/2 ≥ 0,10)"
+    },
+    "T3": {
+     "box": [
+      7.44,
+      -9.875,
+      7.68,
+      -9.58
+     ],
+     "room": "T3-11 WC G (giữa bồn cầu và lavabo G, sát tường trục A)",
+     "z": [
+      7.2,
+      9.8
+     ],
+     "note": "hộp 0,24 × 0,30 chỉ chứa thông hơi K3 Ø60 (lõi (7,50; −9,64)) + ống cấp VP Ø25 (lõi (7,63; −9,66)); KHÔNG đặt ở góc x 6,76–6,96 vì ngay trên dầm D3/2; thiết bị G xả xuyên đáy sê nô ngay dưới thiết bị"
+    }
+   },
+   "size": "0,50×0,32 (T2) / 0,24×0,30 (T3)",
+   "carries": [
+    "ống rơi xí Ø110 (WC G + WC E)",
+    "ống rơi nước xám Ø90 (WC G, bếp G, WC E, bếp E, máy giặt E, G)",
+    "thông hơi Ø60 → trần WC G → P3",
+    "C-VP Ø25 (đồng hồ VP trên mái → P3 → hộp → trần WC VP)",
+    "C1-D34 + TM-D60 cũ tại 2/A: hết chức năng (mái cũ) → tháo/bịt, dùng lại lỗ sàn + vị trí"
+   ],
+   "reuse": "vị trí ống cũ 2/A (lỗ sàn, sê nô cũ chảy về đây)"
+  },
+  {
+   "id": "K-DIEN",
+   "name": "Ống chờ điện/mạng T3 → T2 (sàn phòng kỹ thuật)",
+   "x": 7.06,
+   "y": -5.36,
+   "z_from": 6.6,
+   "z_to": 8.2,
+   "boxes": {
+    "T3": {
+     "box": [
+      6.98,
+      -5.44,
+      7.14,
+      -5.28
+     ],
+     "room": "T3-15 phòng kỹ thuật (góc cửa)",
+     "z": [
+      7.2,
+      8.2
+     ],
+     "note": "mép lỗ cách dầm D3/2 (x 6,70–6,90) và DM1/B (y −5,20…−5,00) ≥ 0,10"
+    }
+   },
+   "size": "3 ống HDPE/uPVC Ø50 xuyên sàn cũ (sê nô) + chèn chống cháy",
+   "carries": [
+    "cáp DB-A, DB-B, DB-VP (2×10 + E10)",
+    "mạng LAN/camera T2",
+    "1 ống dự phòng (báo cháy có tủ – PA3)"
+   ],
+   "reuse": "mới"
+  },
+  {
+   "id": "R-NGOAI",
+   "name": "Trục cáp ngoài nhà – góc mép sàn T2/T3 tại (15,95; −4,20)",
+   "x": 15.95,
+   "y": -4.2,
+   "z_from": -0.9,
+   "z_to": 10.4,
+   "boxes": {},
+   "size": "2 ống thép mạ kẽm Ø50 (hoặc HDPE gân + máng chống UV) ốp mép dầm biên",
+   "carries": [
+    "cáp tổng tầng cho thuê 3 pha Cu/XLPE 4×25 + E16 (TCT → TĐ-KT)",
+    "cáp mạng internet vào phòng server"
+   ],
+   "reuse": "mới"
+  }
+ ],
+ "drainage": {
+  "owner_decision": "Chủ nhà 24/11/2026 10:59: “tất cả tầng 2 là xuống trục chỗ nvs 1 luôn” – toàn bộ thoát nước T2 (WC, bếp, máy giặt, phễu thu của A, B, VP) gom ngang trong trần T1 về trục K1 góc 1*/A. Không có ống đứng T2 nào khác xuống đất.",
+  "principles": [
+   "Một điểm xuống đất duy nhất: K1 (1*/A). K2, K3 chỉ là ống RƠI của T3 qua WC tầng 2, kết thúc ở trần T1 rồi đi ngang về K1.",
+   "Tách 2 hệ như HS2023: nước đen (xí) → hầm tự hoại; nước xám (tắm, lavabo, bếp, máy giặt, phễu) → hố ga → mương sau. Không gộp vì hầm tự hoại chỉ đủ cho nước đen (xem septic_check).",
+   "Ống ngang trần T1 đi sát dưới đáy dầm (+3,25), qua dầm bằng cách luồn DƯỚI (không khoan dầm BTCT); trần thả +2,80 chỉ ở khu dịch vụ, KHÔNG đi trên trần phòng ngủ PN1, PN2, PN3 nhà chủ.",
+   "Lỗ xuyên sàn T2 (bê tông cũ D100) đặt ngay dưới thiết bị, chỉ ở khu WC/bếp; lavabo A đặt lỗ ở x ≤ 1,60 (trên giặt–sấy, không trên PN3); bếp B, máy giặt B xuyên tấm ALC lấp ô thang cũ: khoan theo hướng dẫn NSX hoặc chừa ô khi lắp tấm, tránh OT1/OT2/OT3.",
+   "T3: KHÔNG nâng sàn WC (tránh thêm tải lên móng/cột yếu). Phễu thu + bồn cầu xả đứng, khoan rút lõi sàn mái cũ Ø90–Ø140 (scan thép, tránh dầm), ống ngang chạy trong trần thả +6,50 của WC/bếp tầng 2 bên dưới rồi vào K2/K3. WC G nằm trên sê nô cũ (đáy ≈ +6,95): lớp lấp sê nô cho dốc sàn, thiết bị G cũng xả xuyên đáy sê nô xuống trần WC VP rồi vào K3.",
+   "Độ dốc (TCVN 4474:1987): Ø110 ≥ 1,2 % (dùng 2 %); Ø90 ≥ 1,5 % (dùng 2 %); Ø60 ≥ 2,5 % (dùng 3 %). Ống đứng nối bằng chếch 45° + Y.",
+   "Thông hơi: K1 Ø90, K2/K3 Ø60 lên mái ≥ 0,7 m; ống góp trần T1 được thông hơi 2 đầu (K2/K3 ở đầu, K1 ở cuối). Cửa thông tắc ở chân mỗi ống rơi và mỗi chỗ đổi hướng; nắp thăm trần 450 × 450 ở trần T1/T2.",
+   "Không đi ống nước trong/trên phòng server (yêu cầu 08/09)."
+  ],
+  "sizes": {
+   "xi_branch": "Ø110 (bồn cầu)",
+   "xi_stack": "Ø110",
+   "grey_branch": "Ø60 (sen, phễu, lavabo, chậu bếp, máy giặt)",
+   "grey_collector": "Ø90",
+   "grey_stack": "Ø90",
+   "vent": "Ø90 (K1) / Ø60 (K2, K3)",
+   "capacity_note": "ống đứng Ø110 nhận 6 WC (A, B, VP, D, E, G): q ≈ 2,5 l/s < 3,2 l/s (nối 90°) / 4,3 l/s (nối 45°) – đạt; ống xám Ø90 nhận 6 khu tắm + 5 bếp + 4 máy giặt q ≈ 2,2 l/s – đạt (D60 cũ KHÔNG đạt)"
+  },
+  "replace": [
+   "TP1 D90 trong K1 (−0,35…+3,30) → Ø110",
+   "TB1 D60 trong K1 → Ø90",
+   "TH D42 → Ø90 (kéo dài lên mái mới)",
+   "ống xí ngầm D90 từ K1 vào hầm tự hoại (thoat-12, ≈ 1,9 m dưới nền WC1/sân sau) → Ø110 + mở rộng cổ vào hầm ø90 → ø110",
+   "ống xám ngầm D60 từ K1 về hố ga (thoat-9, ≈ 4,6 m dưới nền WC1 + dải bếp/hành lang x 2,6–2,7) → Ø90",
+   "các nhánh T2 2023 (WC3 cũ, thoat-24/25/26) → bỏ, bịt"
+  ],
+  "collectors": [
+   {
+    "id": "C-A-XI",
+    "sys": "xi",
+    "dia": 110,
+    "level": "trần T1",
+    "pts": [
+     [
+      7.1,
+      -9.63,
+      3.11
+     ],
+     [
+      6.55,
+      -9.62,
+      3.099
+     ],
+     [
+      2.0,
+      -9.62,
+      3.008
+     ],
+     [
+      0.45,
+      -9.66,
+      2.977
+     ]
+    ],
+    "L": 6.65,
+    "drop": 0.133,
+    "serves": [
+     "K3 (E, G)",
+     "WC VP",
+     "WC B (nối cuối, ngay trên K1)"
+    ],
+    "note": "dọc tường trục A (y ≈ −9,60) từ góc 2/A qua phòng ăn (dải sát tường) → luồn dưới dầm D3/2 → trần bếp T1 (song song OT3 y −9,0) → luồn dưới D3/1 → WC1 → K1"
+   },
+   {
+    "id": "C-A-RUA",
+    "sys": "xam",
+    "dia": 90,
+    "level": "trần T1",
+    "pts": [
+     [
+      7.27,
+      -9.63,
+      3.06
+     ],
+     [
+      7.2,
+      -9.42,
+      3.056
+     ],
+     [
+      6.55,
+      -9.42,
+      3.043
+     ],
+     [
+      2.0,
+      -9.42,
+      2.952
+     ],
+     [
+      0.58,
+      -9.62,
+      2.923
+     ]
+    ],
+    "L": 6.86,
+    "drop": 0.137,
+    "serves": [
+     "K3 (E, G)",
+     "WC VP",
+     "nhánh bếp A",
+     "bếp B + máy giặt B",
+     "WC B"
+    ],
+    "note": "song song C-A-XI, cách 0,18"
+   },
+   {
+    "id": "BR-BEP-A",
+    "sys": "xam",
+    "dia": 60,
+    "level": "trần T1",
+    "pts": [
+     [
+      6.4,
+      -4.15,
+      3.18
+     ],
+     [
+      6.55,
+      -4.3,
+      3.176
+     ],
+     [
+      6.55,
+      -9.42,
+      3.073
+     ]
+    ],
+    "L": 5.33,
+    "drop": 0.107,
+    "serves": [
+     "chậu rửa bếp A"
+    ],
+    "note": "xuyên sàn tại (6,40; −4,15) (cách dầm D6A 0,15) → dải trần hành lang sảnh trong sát tường trục 2 → luồn dưới D1/B, D6 → nhập C-A-RUA tại (6,55; −9,42); đáy ống nhánh cao hơn ống góp"
+   },
+   {
+    "id": "C-1-XI",
+    "sys": "xi",
+    "dia": 110,
+    "level": "trần T1",
+    "pts": [
+     [
+      0.37,
+      -4.12,
+      3.12
+     ],
+     [
+      0.33,
+      -4.6,
+      3.11
+     ],
+     [
+      0.33,
+      -9.4,
+      3.014
+     ],
+     [
+      0.45,
+      -9.66,
+      3.009
+     ]
+    ],
+    "L": 5.57,
+    "drop": 0.111,
+    "serves": [
+     "K2 (D)",
+     "WC A"
+    ],
+    "note": "dọc tường trục 1* (x ≈ 0,32) qua trần giặt–sấy → luồn dưới dầm D1/B (đỉnh ống +3,21 < +3,25) → sân sau → WC1 → K1"
+   },
+   {
+    "id": "C-1-RUA",
+    "sys": "xam",
+    "dia": 90,
+    "level": "trần T1",
+    "pts": [
+     [
+      0.53,
+      -4.12,
+      3.13
+     ],
+     [
+      0.55,
+      -4.6,
+      3.12
+     ],
+     [
+      0.55,
+      -9.35,
+      3.025
+     ],
+     [
+      0.58,
+      -9.62,
+      3.02
+     ]
+    ],
+    "L": 5.5,
+    "drop": 0.11,
+    "serves": [
+     "K2 (D: WC + bếp + máy giặt)",
+     "WC A (sen, lavabo)"
+    ],
+    "note": "song song C-1-XI"
+   },
+   {
+    "id": "T3D-XI",
+    "sys": "xi",
+    "dia": 110,
+    "level": "trần WC A (T2)",
+    "pts": [
+     [
+      0.43,
+      -4.55,
+      6.95
+     ],
+     [
+      0.37,
+      -4.12,
+      6.941
+     ]
+    ],
+    "serves": [
+     "bồn cầu D"
+    ],
+    "note": "ngắn, vào K2"
+   },
+   {
+    "id": "T3D-RUA",
+    "sys": "xam",
+    "dia": 90,
+    "level": "trần bếp A + WC A (T2)",
+    "pts": [
+     [
+      5.25,
+      -4.72,
+      6.74
+     ],
+     [
+      2.0,
+      -4.75,
+      6.675
+     ],
+     [
+      0.7,
+      -4.75,
+      6.649
+     ],
+     [
+      0.53,
+      -4.12,
+      6.636
+     ]
+    ],
+    "L": 5.2,
+    "drop": 0.104,
+    "serves": [
+     "chậu + máy giặt D",
+     "sen + lavabo D"
+    ],
+    "note": "dải trần +6,50 sát tường trục B trong bếp A; luồn dưới dầm D3/1 (đáy +6,85) → K2"
+   },
+   {
+    "id": "T3E-XI",
+    "sys": "xi",
+    "dia": 110,
+    "level": "trần bếp B (T2)",
+    "pts": [
+     [
+      6.31,
+      -8.6,
+      6.74
+     ],
+     [
+      6.55,
+      -9.4,
+      6.723
+     ],
+     [
+      7.1,
+      -9.63,
+      6.711
+     ]
+    ],
+    "serves": [
+     "bồn cầu E"
+    ],
+    "note": "lỗ sàn (6,31; −8,60) – phía nam dầm D7/−8,15; luồn dưới D3/2 vào K3"
+   },
+   {
+    "id": "T3E-RUA",
+    "sys": "xam",
+    "dia": 90,
+    "level": "trần bếp B (T2)",
+    "pts": [
+     [
+      4.85,
+      -8.4,
+      6.8
+     ],
+     [
+      4.85,
+      -9.4,
+      6.78
+     ],
+     [
+      6.55,
+      -9.4,
+      6.746
+     ],
+     [
+      7.27,
+      -9.45,
+      6.732
+     ],
+     [
+      7.27,
+      -9.63,
+      6.728
+     ]
+    ],
+    "L": 3.6,
+    "drop": 0.072,
+    "serves": [
+     "chậu + máy giặt E",
+     "sen + lavabo E (lavabo đi trong sàn về y ≤ −8,30 rồi mới khoan)"
+    ]
+   },
+   {
+    "id": "T3G-BEP",
+    "sys": "xam",
+    "dia": 90,
+    "level": "trần thả VP +6,60 (T2)",
+    "pts": [
+     [
+      10.55,
+      -9.55,
+      6.78
+     ],
+     [
+      7.4,
+      -9.55,
+      6.717
+     ],
+     [
+      7.27,
+      -9.63,
+      6.714
+     ]
+    ],
+    "L": 3.3,
+    "drop": 0.066,
+    "serves": [
+     "chậu + máy giặt G"
+    ],
+    "note": "xuyên tấm ALC sàn mới giữa DP5/DP6/DP7; đi dưới đáy dầm thép DP (≥ +6,875) và DS-A1; vào trần WC VP → K3"
+   },
+   {
+    "id": "T3G-XI",
+    "sys": "xi",
+    "dia": 110,
+    "level": "trần WC VP (T2)",
+    "pts": [
+     [
+      7.2,
+      -9.45,
+      6.95
+     ],
+     [
+      7.1,
+      -9.63,
+      6.946
+     ]
+    ],
+    "serves": [
+     "bồn cầu G"
+    ],
+    "note": "lỗ ngay dưới bồn cầu G qua đáy sê nô cũ; lớp lấp sê nô (≈ 0,25) cho phép tạo dốc sàn WC G mà không nâng cốt"
+   },
+   {
+    "id": "T3G-RUA",
+    "sys": "xam",
+    "dia": 90,
+    "level": "trần WC VP (T2)",
+    "pts": [
+     [
+      7.15,
+      -8.7,
+      6.82
+     ],
+     [
+      7.3,
+      -9.2,
+      6.81
+     ],
+     [
+      7.27,
+      -9.63,
+      6.801
+     ]
+    ],
+    "serves": [
+     "phễu sen G"
+    ]
+   },
+   {
+    "id": "T3G-LAV",
+    "sys": "xam",
+    "dia": 60,
+    "level": "trần WC VP (T2)",
+    "pts": [
+     [
+      7.65,
+      -9.55,
+      6.8
+     ],
+     [
+      7.27,
+      -9.6,
+      6.792
+     ]
+    ],
+    "serves": [
+     "lavabo G (ống đi trong sàn về x 7,65 – tránh dầm D5/8.1)"
+    ]
+   },
+   {
+    "id": "NGAM-XI",
+    "sys": "xi",
+    "dia": 110,
+    "level": "dưới nền T1",
+    "pts": [
+     [
+      0.45,
+      -9.66,
+      -0.4
+     ],
+     [
+      0.75,
+      -8.4,
+      -0.426
+     ],
+     [
+      0.75,
+      -8.0,
+      -0.434
+     ]
+    ],
+    "serves": [
+     "K1 → hầm tự hoại"
+    ],
+    "note": "thay D90 (thoat-12)"
+   },
+   {
+    "id": "NGAM-RUA",
+    "sys": "xam",
+    "dia": 90,
+    "level": "dưới nền T1",
+    "pts": [
+     [
+      0.58,
+      -9.66,
+      -0.35
+     ],
+     [
+      0.82,
+      -9.65,
+      -0.355
+     ],
+     [
+      2.58,
+      -9.65,
+      -0.39
+     ],
+     [
+      2.67,
+      -9.53,
+      -0.393
+     ],
+     [
+      2.67,
+      -7.22,
+      -0.439
+     ]
+    ],
+    "L": 4.46,
+    "drop": 0.089,
+    "serves": [
+     "K1 → hố ga 900×900 → D140 → mương sau"
+    ],
+    "note": "thay D60 (thoat-9); đập nền WC1 + dải bếp/hành lang"
+   }
+  ],
+  "slab_cores": {
+   "T2_slab_into_T1_ceiling": [
+    {
+     "fix": "bồn cầu A",
+     "xy": [
+      0.45,
+      -4.42
+     ],
+     "d": 110
+    },
+    {
+     "fix": "phễu sen A",
+     "xy": [
+      1.25,
+      -4.45
+     ],
+     "d": 90
+    },
+    {
+     "fix": "lavabo A (dời lỗ)",
+     "xy": [
+      1.55,
+      -4.15
+     ],
+     "d": 60
+    },
+    {
+     "fix": "chậu bếp A",
+     "xy": [
+      6.4,
+      -4.15
+     ],
+     "d": 60
+    },
+    {
+     "fix": "ống rơi K2 – xí",
+     "xy": [
+      0.37,
+      -4.12
+     ],
+     "d": 130
+    },
+    {
+     "fix": "ống rơi K2 – xám",
+     "xy": [
+      0.53,
+      -4.12
+     ],
+     "d": 110
+    },
+    {
+     "fix": "bồn cầu B",
+     "xy": [
+      1.4,
+      -9.45
+     ],
+     "d": 110
+    },
+    {
+     "fix": "phễu sen B",
+     "xy": [
+      0.6,
+      -9.42
+     ],
+     "d": 90
+    },
+    {
+     "fix": "lavabo B",
+     "xy": [
+      0.45,
+      -8.4
+     ],
+     "d": 60
+    },
+    {
+     "fix": "chậu bếp B (tấm ALC)",
+     "xy": [
+      2.9,
+      -9.6
+     ],
+     "d": 60
+    },
+    {
+     "fix": "máy giặt B (tấm ALC)",
+     "xy": [
+      4.1,
+      -9.6
+     ],
+     "d": 60
+    },
+    {
+     "fix": "bồn cầu VP",
+     "xy": [
+      7.1,
+      -8.62
+     ],
+     "d": 110
+    },
+    {
+     "fix": "phễu sen VP",
+     "xy": [
+      7.55,
+      -9.4
+     ],
+     "d": 90
+    },
+    {
+     "fix": "lavabo VP",
+     "xy": [
+      7.05,
+      -7.75
+     ],
+     "d": 60
+    },
+    {
+     "fix": "ống rơi K3 – xí",
+     "xy": [
+      7.1,
+      -9.63
+     ],
+     "d": 130
+    },
+    {
+     "fix": "ống rơi K3 – xám",
+     "xy": [
+      7.27,
+      -9.63
+     ],
+     "d": 110
+    }
+   ],
+   "T3_slab_into_T2_ceiling": [
+    {
+     "fix": "bồn cầu D",
+     "xy": [
+      0.43,
+      -4.55
+     ],
+     "d": 110
+    },
+    {
+     "fix": "phễu sen D",
+     "xy": [
+      0.55,
+      -4.05
+     ],
+     "d": 90
+    },
+    {
+     "fix": "lavabo D (dời khỏi dầm D3/1)",
+     "xy": [
+      1.55,
+      -4.7
+     ],
+     "d": 60
+    },
+    {
+     "fix": "chậu bếp D",
+     "xy": [
+      4.6,
+      -4.72
+     ],
+     "d": 60
+    },
+    {
+     "fix": "máy giặt D",
+     "xy": [
+      5.25,
+      -4.72
+     ],
+     "d": 60
+    },
+    {
+     "fix": "bồn cầu E",
+     "xy": [
+      6.31,
+      -8.6
+     ],
+     "d": 110
+    },
+    {
+     "fix": "phễu sen E",
+     "xy": [
+      5.6,
+      -9.5
+     ],
+     "d": 90
+    },
+    {
+     "fix": "lavabo E (dời về y −8,40)",
+     "xy": [
+      6.4,
+      -8.4
+     ],
+     "d": 60
+    },
+    {
+     "fix": "chậu bếp E",
+     "xy": [
+      4.85,
+      -8.4
+     ],
+     "d": 60
+    },
+    {
+     "fix": "máy giặt E",
+     "xy": [
+      4.85,
+      -9.5
+     ],
+     "d": 60
+    },
+    {
+     "fix": "chậu bếp G (tấm ALC)",
+     "xy": [
+      10.55,
+      -9.55
+     ],
+     "d": 60
+    },
+    {
+     "fix": "máy giặt G (tấm ALC)",
+     "xy": [
+      9.95,
+      -9.55
+     ],
+     "d": 60
+    },
+    {
+     "fix": "bồn cầu G (đáy sê nô)",
+     "xy": [
+      7.2,
+      -9.45
+     ],
+     "d": 110
+    },
+    {
+     "fix": "phễu sen G (đáy sê nô)",
+     "xy": [
+      7.15,
+      -8.7
+     ],
+     "d": 90
+    },
+    {
+     "fix": "lavabo G (đáy sê nô, dời về x 7,65)",
+     "xy": [
+      7.65,
+      -9.55
+     ],
+     "d": 60
+    },
+    {
+     "fix": "thông hơi K3 lên WC G",
+     "xy": [
+      7.5,
+      -9.64
+     ],
+     "d": 75
+    },
+    {
+     "fix": "cấp VP xuống",
+     "xy": [
+      7.63,
+      -9.66
+     ],
+     "d": 40
+    },
+    {
+     "fix": "ống chờ điện K-DIEN (3 × Ø50)",
+     "xy": [
+      7.06,
+      -5.36
+     ],
+     "d": 110
+    },
+    {
+     "fix": "ống lồng gas VP qua sàn hành lang (tấm ALC)",
+     "xy": [
+      8.4,
+      -4.6
+     ],
+     "d": 80
+    }
+   ],
+   "rule": "khoan rút lõi, scan thép trước; tránh dầm (T2: D1/A, D1/B, D3/1, D3/2, D5/1*, D6, D6A; T3: DM1/A, DM1/B, D3/1, D3/2, D5/1*, D5/8.1, D7/−3,7, D7/−8,15) ≥ 0,10 m; mỗi lỗ có cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ"
+  },
+  "septic_check": {
+   "existing": "Hầm tự hoại 3 ngăn xây gạch HS2023 tr.68: ngoài 1,50 × 3,20 m, lòng rộng 1,10, ngăn 1,30 + 0,65 + 0,65 m; x 0,20–1,70 × y −8,40…−5,20 dưới sân sau; ống vào/ra ø90",
+   "wet_volume_m3_est": 2.717,
+   "design_PE": 19.4,
+   "design_PE_max": 24.4,
+   "blackwater_only": {
+    "Q_m3_day": 0.776,
+    "W_liquid_1day": 0.776,
+    "W_liquid_2day": 1.552,
+    "W_sludge_pump_12mo": 1.487,
+    "W_sludge_pump_24mo": 2.974,
+    "W_total_range_m3": [
+     2.263,
+     3.039
+    ],
+    "W_total_range_m3_PEmax": [
+     2.846,
+     3.822
+    ]
+   },
+   "if_greywater_added": {
+    "Q_m3_day": 2.619,
+    "W_total_range_m3": [
+     4.998,
+     7.617
+    ]
+   },
+   "method": "W = Wn + Wc (TCVN 7957:2008 / TCVN 4474:1987): Wn = 1–2 ngày lưu nước; Wc = a·T·(100−W1)·b·c·N / ((100−W2)·1000), a 0,5 l/ng.ngđ (chỉ nước đen; 0,8 khi gộp nước xám), T 365 ngày, W1 95 %, W2 90 %, b 0,7, c 1,2",
+   "verdict": "ĐỦ (sát) nếu CHỈ nhận nước đen (xí) + hút bùn 12 tháng/lần; nước xám (tắm, rửa, bếp, máy giặt) BẮT BUỘC đi riêng ra hố ga như HS2023. Nếu mỗi căn 3 người hoặc muốn hút 2–3 năm/lần → thêm 1 bể đúc sẵn/composite ≈ 2 m³ nối tiếp (bể đúc sẵn theo TCVN 10334:2014) hoặc hút 6 tháng/lần."
+  },
+  "manhole": "Hố ga 900×900 (x 2,10–3,00 × y −7,45…−6,55) giữ; nên thêm ngăn tách mỡ hoặc bẫy mỡ dưới chậu từng bếp (5 bếp thuê).",
+  "grey_bypass": true
+ },
+ "water_supply": {
+  "source": "Nước thủy cục → đồng hồ tổng DAWACO hiện hữu (vỉa hè x ≈ 20,8; y −9,66) → bể ngầm hiện hữu dưới bếp T1 → bơm hiện hữu (sân sau) → bồn mái mới BON-1500L → BƠM TĂNG ÁP TOÀN NHÀ trên mái (chủ nhà chốt 24/11 14:57Z) → 1 ống góp có áp + 7 đồng hồ con → T1, A, B, VP, D, E, G; mất điện / bơm hỏng: bypass tự chảy (van 1 chiều).",
+  "demand": {
+   "norm_resident_l": 150,
+   "norm_office_l": 15,
+   "residents": 15,
+   "office_max": 11,
+   "Q_day_m3": 2.656,
+   "Q_day_m3_max_occupancy": 3.482,
+   "standard": "TCVN 4513:1988"
+  },
+  "roof_tank": {
+   "id": "BON-1500L",
+   "volume_m3": 1.5,
+   "pos": [
+    0.9,
+    -7.5
+   ],
+   "z": [
+    11.5,
+    13.18
+   ],
+   "ratio_of_day": 0.565,
+   "verdict": "GIỮ 1 500 L: ≈ 56 % nhu cầu ngày – với bơm tự động phao điện là đủ điều hòa, còn dự trữ ≈ 12–14 h khi mất điện/mất nước. Không tăng bồn (tải lên khung mái + móng yếu)."
+  },
+  "underground_tank": {
+   "existing": "x 3,20–5,30 × y −9,80…−8,00 (ngoài 2,1 × 1,8), lòng 1,70 × 1,40 × 1,20",
+   "gross_m3": 2.856,
+   "useful_m3": 2.38,
+   "total_storage_days": 1.461
+  },
+  "pump": {
+   "id": "BOM-CAP",
+   "pos": [
+    0.315,
+    -7.86,
+    0.15
+   ],
+   "existing": true,
+   "H_static_m": 14.3,
+   "H_friction_m": 2.083,
+   "H_required_m": 18.383,
+   "Q_m3h": 2.0,
+   "pipe": "CB PPR Ø32 qua K1 lên miệng trên bồn (+13,2)",
+   "control": "phao điện bồn mái + phao chống cạn bể ngầm",
+   "note": "kiểm tra nhãn bơm 2023: cần cột áp ≥ 20 m tại 2 m³/h; nếu thấp → thay bơm 0,5–1 HP. Nguồn bơm giữ ở tủ T1 (chủ nhà)."
+  },
+  "pressure_check": {
+   "gravity_head_m_low_full": {
+    "T3_shower_head_+9.20": [
+     2.5,
+     3.9
+    ],
+    "T3_heater_inlet_+9.00": [
+     2.7,
+     4.1
+    ],
+    "T2_shower_head_+5.60": [
+     6.1,
+     7.5
+    ],
+    "T1_shower_head_+2.00": [
+     9.7,
+     11.1
+    ]
+   },
+   "requirement": "áp lực tự do tối thiểu ≈ 3 m ở vòi sen, 2 m ở vòi chậu (TCVN 4513:1988); bình nóng lạnh + đồng hồ DN15 mất thêm 1–2,5 m",
+   "verdict": "Tự chảy: T3 không đủ (2,5–3,9 m tĩnh ở đầu sen), T2 sát 3 m → chủ nhà chốt 24/11 14:57Z: 1 bơm tăng áp trên mái cho TOÀN NHÀ. Bơm chạy (đặt 2,0 bar): sen T3 17,4–18,3 m, T2 22,2–22,7 m, T1 14,6 m (van giảm áp 1,0 bar giữ mạng T1 cũ ≤ 25 m). Mất điện: bypass tự chảy – T1 đủ, T2 sát 3 m, T3 chỉ vòi thấp.",
+   "pumped_design_flow_m": {
+    "T1_shower (qua van giảm áp 1,0 bar)": 14.64,
+    "T2_shower A/B/VP": [
+     22.68,
+     22.53,
+     22.2
+    ],
+    "T3_shower D/E/G": [
+     18.3,
+     17.53,
+     17.44
+    ]
+   },
+   "gravity_bypass_m (bồn +11,70 / +12,20)": {
+    "T1": [
+     3.47,
+     3.97
+    ],
+    "T2": [
+     2.21,
+     3.19
+    ],
+    "T3": "sen không đạt – chỉ vòi thấp"
+   }
+  },
+  "booster": {
+   "id": "BTA",
+   "pos": [
+    2.5,
+    -6.82,
+    11.4
+   ],
+   "serves": [
+    "T1",
+    "A",
+    "B",
+    "VP",
+    "D",
+    "E",
+    "G"
+   ],
+   "decision": "chủ nhà 24/11/2026 14:57Z: \"bơm tăng áp trên mái cho toàn nhà\"",
+   "spec": "bơm tăng áp biến tần áp không đổi (êm) 0,75 kW (P1 ≤ 1,1 kW), Q 5,3 m³/h, H ≥ 22 m, đặt 2,0 bar, bình tích áp 24 L, phao chống cạn trong bồn, đế khung chống rung + khớp nối mềm, hộp che cách âm; tựa cột giá bồn GB2 + chân trên DAN-08",
+   "bypass": "Ø50 + van 1 chiều lá lật từ đầu ra bồn vào ống góp: mất điện / bơm hỏng vẫn có nước tự chảy (T1 đủ, T2 sát 3 m, T3 chỉ vòi thấp)",
+   "prv": "van giảm áp 1,0 bar trên nhánh T1 sau ĐH-T1 (mạng 2023)",
+   "power": "TĐ-C/10 (công tơ CHUNG): RCBO C10 30 mA loại F/A, cáp Cu/PVC/PVC 2×4+E4 + cầu dao cách ly IP65 cạnh bơm",
+   "detail": "mep/new_cap.json (dx-cap-4…14, 162…166; calc.bom_tang_ap, calc.kiem_tra_ap_luc)"
+  },
+  "meters": {
+   "location": "CỤM ĐỒNG HỒ NƯỚC CDH trên mái cạnh bồn (ngoài giá bồn phía y −6,45, dưới mái che nhỏ) – chủ nhà đọc số; cần thang leo mái cố định (đã thiếu cho bồn, pin, dàn nóng).",
+   "header": {
+    "pos": [
+     1.35,
+     -6.45
+    ],
+    "z": 11.3,
+    "pipe": "ống ra bồn PPR Ø50 + van tổng + Y lọc → tê chia: hút bơm / bypass; 1 ống góp CÓ ÁP Ø50 (sau bơm) cho cả 7 đồng hồ"
+   },
+   "items": [
+    {
+     "id": "DH-T1",
+     "flat": "T1",
+     "size": "không bắt buộc (chủ nhà) – lắp DN25 nếu muốn tách",
+     "riser": "C-T1 Ø32 → P1 → K1"
+    },
+    {
+     "id": "DH-A",
+     "flat": "A",
+     "size": "DN25 (new_cap – giữ cho lúc mất điện tự chảy)",
+     "riser": "C-A Ø32 → P2 → S-AD → trần WC A"
+    },
+    {
+     "id": "DH-B",
+     "flat": "B",
+     "size": "DN25 (new_cap – giữ cho lúc mất điện tự chảy)",
+     "riser": "C-B Ø32 → P1 → K1 → trần WC B"
+    },
+    {
+     "id": "DH-VP",
+     "flat": "VP",
+     "size": "DN25 (new_cap – giữ cho lúc mất điện tự chảy)",
+     "riser": "C-VP Ø32 → P3 → trần WC E/G → K3 → trần WC VP"
+    },
+    {
+     "id": "DH-D",
+     "flat": "D",
+     "size": "DN20",
+     "riser": "C-D Ø25 → P2 → trần WC D"
+    },
+    {
+     "id": "DH-E",
+     "flat": "E",
+     "size": "DN20",
+     "riser": "C-E Ø25 → P3 → trần WC E"
+    },
+    {
+     "id": "DH-G",
+     "flat": "G",
+     "size": "DN20",
+     "riser": "C-G Ø25 → P3 → trần WC E → xuyên T3-W14 → trần WC G"
+    }
+   ],
+   "spec": "đồng hồ con cơ cấp B/C có kiểm định, mỗi đồng hồ: van khóa trước/sau + van 1 chiều; tùy chọn loại phát xung đọc từ xa về phòng kỹ thuật",
+   "main_valves": [
+    "van tổng ra bồn (mái)",
+    "van khóa đầu mỗi ống đứng (mái)",
+    "van khóa tổng trong mỗi căn (trần WC, có nắp thăm)",
+    "van cấp T1 tại K1 trần WC1",
+    "van giảm áp nhánh T1 sau ĐH-T1 (mái)"
+   ]
+  },
+  "risers": {
+   "CB": {
+    "dia": 32,
+    "pts": [
+     [
+      0.315,
+      -7.86,
+      0.3
+     ],
+     [
+      0.3,
+      -8.1,
+      0.3
+     ],
+     [
+      0.3,
+      -9.72,
+      0.3
+     ],
+     [
+      0.3,
+      -9.72,
+      10.95
+     ],
+     [
+      0.3,
+      -9.72,
+      11.0
+     ],
+     [
+      0.8,
+      -8.3,
+      11.0
+     ],
+     [
+      0.9,
+      -7.5,
+      11.0
+     ],
+     [
+      0.9,
+      -7.5,
+      13.2
+     ]
+    ],
+    "note": "bơm (sân sau) → K1 → P1 → miệng trên bồn"
+   },
+   "roof_runs": "ống trên mặt mái từ CDH tới P1 (3,4 m), P2 (1,8 m), P3 (≈ 6,2 m dọc mép trục A) – PPR bọc cách nhiệt + máng che UV, kẹp vào đan, không kẹp xuyên tấm ALC",
+   "pipe_material": "PPR PN10 nước lạnh, PN20 nước nóng; ống đứng căn D, E, G Ø25, căn A, B, VP Ø32 (new_cap – giữ cho lúc mất điện tự chảy), T1 Ø32, CB Ø32, ra bồn / hút / đẩy bơm / ống góp Ø50"
+  },
+  "hot_water": {
+   "decision": "Bình nóng lạnh điện riêng từng WC (đã có trong mô hình: A, B, VP, D, E, G) 20–30 L, 2,5 kW, ống nóng PPR PN20; cấp nóng chậu bếp chỉ khi bếp sát WC (B, D, E, G); A, VP chỉ nước lạnh ở chậu.",
+   "why": "rẻ, mỗi căn tự trả tiền điện trên công tơ của mình, không cần ống nóng chung/công tơ nhiệt",
+   "T1_note": "WC1 (T1) mất nguồn nóng cũ từ bình WC3 tầng 2 → phải lắp bình riêng cho WC1"
+  }
+ },
+ "electrical": {
+  "supply": {
+   "decision": "NÂNG LÊN 3 PHA 380/220 V (đơn EVN Điện lực Ngũ Hành Sơn)",
+   "why": "tổng phụ tải yêu cầu ≈ 52.0 kW × hệ số đồng thời 0.7 ≈ 36.4 kW (40.4 kVA) → 183.6 A nếu 1 pha (không cấp được), 61.4 A/pha nếu 3 pha. Hiện hữu 1 pha MCB 50 A ≈ 11 kVA.",
+   "main_breaker": "MCCB 3P 100A tại cổng (tối thiểu 80A – chọn lại theo bảng tính); nhánh T1 2P 63A; nhánh cho thuê 3P 80A; mỗi căn 2P 40A",
+   "earthing": "TT: cọc tiếp địa tại cổng R ≤ 4 Ω, dây PE tới mọi tủ; nối đẳng thế WC; chống sét đánh thẳng cho bồn/dàn nóng/pin trên mái theo TCVN 9385:2012 (tiếp địa riêng ≤ 10 Ω, liên kết)"
+  },
+  "metering": {
+   "decision": "1 công tơ EVN 3 pha tại cổng (TCT) + 7 công tơ con có kiểm định (A, B, VP, D, E, G, CHUNG) trong TĐ-KT ở phòng kỹ thuật T3; nhà chủ = tổng EVN − các công tơ con.",
+   "why": "nhà riêng lẻ 1 chủ: EVN thường chỉ ký 1 hợp đồng/1 công tơ; công tơ con của chủ nhà + giá điện cho người thuê theo hướng dẫn của Bộ Công Thương. Đặt công tơ con trong phòng kỹ thuật: 1 cáp 3 pha đi lên thay vì 7 cáp 1 pha dài 35–40 m, người thuê không vào T1.",
+   "owner_decision": "24/11/2026 14:57Z \"công tơ con ở phòng kỹ thuật\" → phương án trên là phương án CHỐT; bỏ phương án cụm công tơ ở cổng."
+  },
+  "boards": [
+   {
+    "id": "TCT",
+    "name": "Tủ công tơ + tủ tổng (ngoài trời IP54) trên trụ cổng giữa cổng chính và cửa ngõ",
+    "fl": "SITE",
+    "pos": [
+     19.85,
+     -5.55,
+     0.9
+    ],
+    "content": [
+     "công tơ EVN 3 pha (EVN niêm phong)",
+     "MCCB tổng 3P 100A Icu ≥ 10 kA (tối thiểu 80A – theo bảng tính)",
+     "chống sét lan truyền SPD 3P+N",
+     "MCB 2P 63A → TĐT-T1 (nhà chủ)",
+     "MCCB 3P 80A → TĐ-KT (tổng cho thuê)",
+     "RCBO 25A 30 mA + timer + công tơ con → ổ sạc xe ngoài trời",
+     "cọc tiếp địa R ≤ 4 Ω (TT)"
+    ],
+    "note": "EVN đọc số từ ngoài cổng; không ai phải vào nhà chủ"
+   },
+   {
+    "id": "TĐT-T1",
+    "name": "Tủ điện tổng T1 hiện hữu (nhà chủ) – giữ",
+    "fl": "T1",
+    "pos": [
+     7.176,
+     -5.256,
+     1.5
+    ],
+    "content": [
+     "giữ",
+     "thêm mạch bình nóng lạnh WC1",
+     "2 đèn sự cố T1 + nguồn thiết bị truyền tin báo cháy (nếu PC07 yêu cầu)",
+     "mạch bơm cấp lên bồn"
+    ],
+    "note": "nhận cáp mới từ TCT; bỏ tủ “TĐ tầng 2” 2023 (1,925; −4,825; +5,10)"
+   },
+   {
+    "id": "TĐ-KT",
+    "name": "Tủ tổng tầng cho thuê + 7 công tơ con (phòng kỹ thuật T3, tường tây)",
+    "fl": "T3",
+    "pos": [
+     6.82,
+     -5.75,
+     8.7
+    ],
+    "content": [
+     "MCCB 3P 80A vào",
+     "7 công tơ điện tử 1 pha có kiểm định (A, B, VP, D, E, G, CHUNG), đọc từ xa RS485/Wi-Fi (tùy chọn)",
+     "6 × MCB 2P 40A ra tủ căn",
+     "MCB 2P 32A → TĐ-C",
+     "thanh N, PE"
+    ],
+    "note": "không đặt dưới máy lạnh server; cáp vào qua tường T3-W16 trên cửa (+9,6)"
+   },
+   {
+    "id": "TĐ-C",
+    "name": "Tủ dùng chung (cạnh TĐ-KT)",
+    "fl": "T3",
+    "pos": [
+     6.82,
+     -6.45,
+     8.7
+    ],
+    "content": [
+     "đèn hành lang/sảnh T2 (cảm biến + hẹn giờ)",
+     "đèn hành lang/sảnh/ban công T3",
+     "đèn thang + chân thang",
+     "SC-T2, SC-T3, SC-THANG: đèn sự cố + EXIT, mạch riêng không qua công tắc, MCB 1P 10A",
+     "server: 2 × 16A (qua UPS)",
+     "máy lạnh server 16A",
+     "bơm tăng áp TOÀN NHÀ 0,75 kW (P1 1,1 kW): RCBO C10 30 mA loại F/A + cầu dao cách ly IP65 cạnh bơm",
+     "ổ cắm mái bảo trì RCBO 16A 30 mA",
+     "dự phòng: inverter pin mặt trời (chưa chốt), tủ báo cháy trung tâm (PA3)"
+    ]
+   },
+   {
+    "id": "DB-A",
+    "name": "Tủ điện căn A",
+    "fl": "T2",
+    "pos": [
+     7.92,
+     -2.0,
+     5.1
+    ],
+    "note": "trong căn, cạnh cửa D-T2-01 (tường x 7,97)"
+   },
+   {
+    "id": "DB-B",
+    "name": "Tủ điện căn B",
+    "fl": "T2",
+    "pos": [
+     7.97,
+     -5.65,
+     5.1
+    ],
+    "note": "trong căn, tường x 8,03 cạnh cửa D-T2-05"
+   },
+   {
+    "id": "DB-VP",
+    "name": "Tủ điện văn phòng",
+    "fl": "T2",
+    "pos": [
+     10.7,
+     -5.22,
+     5.1
+    ],
+    "note": "cạnh cửa D-VP-HL"
+   },
+   {
+    "id": "DB-D",
+    "name": "Tủ điện căn D",
+    "fl": "T3",
+    "pos": [
+     6.7,
+     -3.6,
+     8.7
+    ],
+    "note": "tường T3-W12 phía căn D, trái cửa cu_3"
+   },
+   {
+    "id": "DB-E",
+    "name": "Tủ điện căn E",
+    "fl": "T3",
+    "pos": [
+     5.35,
+     -5.12,
+     8.7
+    ],
+    "note": "tường T3-W10 phía căn E, trái cửa cu_2"
+   },
+   {
+    "id": "DB-G",
+    "name": "Tủ điện căn G",
+    "fl": "T3",
+    "pos": [
+     10.8,
+     -5.12,
+     8.7
+    ],
+    "note": "tường T3-W04, trái cửa cu_0"
+   }
+  ],
+  "flat_board_spec": "Tủ căn 8–12 module, cao +1,50, không đặt trong WC/dưới quầy bếp có máy giặt: MCB 2P 40A tổng; RCBO 30 mA cho ổ cắm + toàn bộ WC; mạch riêng: đèn 10A (1,5 mm²), ổ cắm 20A (2,5), bình NL 20A (4), bếp từ 32A (6), mỗi máy lạnh 16A (2,5), máy giặt 16A (2,5)",
+  "loads": [
+   {
+    "id": "A",
+    "name": "Căn A (T2) – 2 máy lạnh 9 000 BTU, bếp domino 2 vùng, chưa có máy giặt",
+    "items_kW": {
+     "den": 0.25,
+     "o_cam": 1.2,
+     "dieu_hoa": 1.8,
+     "binh_nong_lanh": 2.5,
+     "bep_tu": 3.0,
+     "hut_mui": 0.15,
+     "tu_lanh": 0.15,
+     "may_giat": 0.0,
+     "quat_hut_wc": 0.03
+    },
+    "P_installed_kW": 9.08,
+    "P_demand_kW": 5.2,
+    "I_A_1ph": 26.3,
+    "phase": "L2",
+    "board": "DB-A",
+    "feeder": "MCB 2P 40A tại TĐ-KT → cáp Cu/PVC 2×10 + E10 trong ống (≤ 20 m); tủ căn: MCB tổng 2P 40A + RCBO 30 mA"
+   },
+   {
+    "id": "B",
+    "name": "Căn B (T2) – 2 máy lạnh 9 000 BTU",
+    "items_kW": {
+     "den": 0.25,
+     "o_cam": 1.2,
+     "dieu_hoa": 1.8,
+     "binh_nong_lanh": 2.5,
+     "bep_tu": 3.5,
+     "hut_mui": 0.15,
+     "tu_lanh": 0.15,
+     "may_giat": 0.5,
+     "quat_hut_wc": 0.03
+    },
+    "P_installed_kW": 10.08,
+    "P_demand_kW": 5.7,
+    "I_A_1ph": 28.8,
+    "phase": "L2",
+    "board": "DB-B",
+    "feeder": "MCB 2P 40A tại TĐ-KT → cáp Cu/PVC 2×10 + E10 trong ống (≤ 20 m); tủ căn: MCB tổng 2P 40A + RCBO 30 mA"
+   },
+   {
+    "id": "VP",
+    "name": "Văn phòng (T2) – 2 cassette 18 000 BTU, 8 máy tính, pantry",
+    "items_kW": {
+     "den": 0.6,
+     "o_cam": 2.0,
+     "dieu_hoa": 3.2,
+     "binh_nong_lanh": 2.5,
+     "pantry": 1.5,
+     "quat_hut_wc": 0.03
+    },
+    "P_installed_kW": 9.83,
+    "P_demand_kW": 6.4,
+    "I_A_1ph": 32.3,
+    "phase": "L3",
+    "board": "DB-VP",
+    "feeder": "MCB 2P 40A tại TĐ-KT → cáp Cu/PVC 2×10 + E10 trong ống (≤ 20 m); tủ căn: MCB tổng 2P 40A + RCBO 30 mA"
+   },
+   {
+    "id": "D",
+    "name": "Căn D (T3) – 9 000 + 12 000 BTU (đề xuất thêm)",
+    "items_kW": {
+     "den": 0.25,
+     "o_cam": 1.2,
+     "dieu_hoa": 2.1,
+     "binh_nong_lanh": 2.5,
+     "bep_tu": 3.5,
+     "hut_mui": 0.15,
+     "tu_lanh": 0.15,
+     "may_giat": 0.5,
+     "quat_hut_wc": 0.03
+    },
+    "P_installed_kW": 10.38,
+    "P_demand_kW": 6.0,
+    "I_A_1ph": 30.3,
+    "phase": "L2",
+    "board": "DB-D",
+    "feeder": "MCB 2P 40A tại TĐ-KT → cáp Cu/PVC 2×10 + E10 trong ống (≤ 20 m); tủ căn: MCB tổng 2P 40A + RCBO 30 mA"
+   },
+   {
+    "id": "E",
+    "name": "Căn E (T3) – 9 000 + 12 000 BTU (đề xuất thêm)",
+    "items_kW": {
+     "den": 0.25,
+     "o_cam": 1.2,
+     "dieu_hoa": 2.1,
+     "binh_nong_lanh": 2.5,
+     "bep_tu": 3.5,
+     "hut_mui": 0.15,
+     "tu_lanh": 0.15,
+     "may_giat": 0.5,
+     "quat_hut_wc": 0.03
+    },
+    "P_installed_kW": 10.38,
+    "P_demand_kW": 6.0,
+    "I_A_1ph": 30.3,
+    "phase": "L3",
+    "board": "DB-E",
+    "feeder": "MCB 2P 40A tại TĐ-KT → cáp Cu/PVC 2×10 + E10 trong ống (≤ 20 m); tủ căn: MCB tổng 2P 40A + RCBO 30 mA"
+   },
+   {
+    "id": "G",
+    "name": "Căn G (T3) – 2 × 12 000 BTU (PN kính hướng tây) (đề xuất thêm)",
+    "items_kW": {
+     "den": 0.25,
+     "o_cam": 1.2,
+     "dieu_hoa": 2.4,
+     "binh_nong_lanh": 2.5,
+     "bep_tu": 3.5,
+     "hut_mui": 0.15,
+     "tu_lanh": 0.15,
+     "may_giat": 0.5,
+     "quat_hut_wc": 0.03
+    },
+    "P_installed_kW": 10.68,
+    "P_demand_kW": 6.3,
+    "I_A_1ph": 31.8,
+    "phase": "L1",
+    "board": "DB-G",
+    "feeder": "MCB 2P 40A tại TĐ-KT → cáp Cu/PVC 2×10 + E10 trong ống (≤ 20 m); tủ căn: MCB tổng 2P 40A + RCBO 30 mA"
+   },
+   {
+    "id": "CHUNG",
+    "name": "Dùng chung (TĐ-C): đèn hành lang/sảnh/thang, đèn sự cố + EXIT, server + máy lạnh server 24/7, bơm tăng áp TOÀN NHÀ (mái, 0,75 kW – P1 1,1 kW), ổ cắm mái",
+    "items_kW": {
+     "den_chung": 0.35,
+     "den_su_co_exit": 0.15,
+     "server_ups": 1.5,
+     "dieu_hoa_server": 1.0,
+     "bom_tang_ap": 1.1,
+     "o_cam_mai_bao_tri": 0.5,
+     "mang_camera": 0.1
+    },
+    "P_installed_kW": 4.7,
+    "P_demand_kW": 4.3,
+    "I_A_1ph": 21.7,
+    "phase": "L3",
+    "board": "TĐ-C",
+    "feeder": "MCB 2P 32A tại TĐ-KT → Cu 2×6 + E6"
+   },
+   {
+    "id": "SAC",
+    "name": "Sạc xe máy/xe đạp điện ngoài trời (ĐC-20) – 3 ổ, hẹn giờ",
+    "items_kW": {
+     "sac_xe": 2.4
+    },
+    "P_installed_kW": 2.4,
+    "P_demand_kW": 1.9,
+    "I_A_1ph": 9.6,
+    "phase": "L3",
+    "board": "TCT",
+    "feeder": "RCBO 1P+N 25A 30 mA + timer tại TCT (công tơ con riêng)"
+   },
+   {
+    "id": "T1",
+    "name": "Nhà chủ T1 (giữ tủ TĐT T1 hiện hữu) – 3 máy lạnh (2HP + 2×1,5HP), bếp từ, 2 bình NL (thêm bình WC1), giặt + sấy, bơm cấp, cổng",
+    "items_kW": {
+     "dieu_hoa": 4.2,
+     "bep_tu": 3.5,
+     "hut_mui": 0.2,
+     "binh_nong_lanh": 5.0,
+     "may_giat": 0.5,
+     "may_say": 2.0,
+     "tu_lanh": 0.2,
+     "den": 0.6,
+     "o_cam": 1.5,
+     "bom_cap_len_bon": 0.75,
+     "cong_tu_dong": 0.4
+    },
+    "P_installed_kW": 18.85,
+    "P_demand_kW": 10.2,
+    "I_A_1ph": 51.5,
+    "phase": "L1",
+    "board": "TĐT-T1 (hiện hữu)",
+    "feeder": "MCB 2P 63A tại TCT → Cu 2×16 + E16 (cáp vào 2×10 hiện hữu không đủ)"
+   }
+  ],
+  "totals": {
+   "sum_demand_kW": 52.0,
+   "k_dt_between_groups": 0.7,
+   "P_tt_kW": 36.4,
+   "S_tt_kVA": 40.4,
+   "I_3ph_A": 61.4,
+   "I_if_1ph_A": 183.6,
+   "phase_demand_kW": {
+    "L2": 16.9,
+    "L3": 18.6,
+    "L1": 16.5
+   },
+   "tenant_submain_demand_kW": 39.9,
+   "tenant_submain_phase_kW": {
+    "L2": 16.9,
+    "L3": 16.7,
+    "L1": 6.3
+   },
+   "tenant_submain_Imax_A": 72.6,
+   "note": "ước sơ bộ; KS điện lập bảng tính theo TCVN 9206:2012 / QCVN 12:2014 rồi chốt CB, cáp, pha",
+   "update_2411": "bơm tăng áp toàn nhà 1,1 kW (P1) thay 0,37 kW; lệch pha 12,1 %"
+  },
+  "risers_routes": [
+   {
+    "id": "E-SUB",
+    "sys": "dien",
+    "desc": "Cáp tổng cho thuê 3P Cu/XLPE 4×25 + E16: TCT → ngầm sân (HDPE Ø65, sâu 0,7) → trục ngoài R-NGOAI → máng cáp trần hành lang T3 → TĐ-KT",
+    "pts": [
+     [
+      19.85,
+      -5.55,
+      -0.9
+     ],
+     [
+      19.6,
+      -5.0,
+      -0.9
+     ],
+     [
+      15.95,
+      -4.2,
+      -0.9
+     ],
+     [
+      15.95,
+      -4.2,
+      10.4
+     ],
+     [
+      15.0,
+      -4.4,
+      10.4
+     ],
+     [
+      8.9,
+      -4.4,
+      10.4
+     ],
+     [
+      7.3,
+      -4.95,
+      10.4
+     ],
+     [
+      6.85,
+      -5.4,
+      10.4
+     ],
+     [
+      6.82,
+      -5.75,
+      10.4
+     ]
+    ]
+   },
+   {
+    "id": "E-T1",
+    "sys": "dien",
+    "desc": "Cáp nhà chủ Cu 2×16 + E16: TCT → ngầm sân → hiên → TĐT-T1 (hoặc dùng tuyến cáp hiện hữu nếu dò được)",
+    "pts": [
+     [
+      19.85,
+      -5.55,
+      -0.9
+     ],
+     [
+      12.6,
+      -4.6,
+      -0.9
+     ],
+     [
+      11.1,
+      -4.6,
+      -0.9
+     ],
+     [
+      11.1,
+      -4.6,
+      0.3
+     ],
+     [
+      7.176,
+      -5.256,
+      1.5
+     ]
+    ]
+   },
+   {
+    "id": "E-T3",
+    "sys": "dien",
+    "desc": "TĐ-KT → DB-D / DB-E (qua trần sảnh T3) và DB-G (máng hành lang)",
+    "pts": [
+     [
+      6.82,
+      -5.75,
+      9.6
+     ],
+     [
+      6.95,
+      -5.2,
+      9.6
+     ],
+     [
+      6.9,
+      -4.4,
+      9.6
+     ],
+     [
+      6.7,
+      -3.7,
+      9.6
+     ]
+    ]
+   },
+   {
+    "id": "E-T3b",
+    "sys": "dien",
+    "desc": "nhánh DB-E",
+    "pts": [
+     [
+      6.4,
+      -4.4,
+      9.6
+     ],
+     [
+      5.4,
+      -4.9,
+      9.6
+     ],
+     [
+      5.35,
+      -5.12,
+      9.6
+     ]
+    ]
+   },
+   {
+    "id": "E-T3c",
+    "sys": "dien",
+    "desc": "nhánh DB-G theo máng hành lang",
+    "pts": [
+     [
+      8.9,
+      -4.4,
+      10.3
+     ],
+     [
+      10.8,
+      -4.4,
+      10.3
+     ],
+     [
+      10.8,
+      -5.12,
+      10.3
+     ]
+    ]
+   },
+   {
+    "id": "E-T2",
+    "sys": "dien",
+    "desc": "TĐ-KT → ống chờ K-DIEN (7,06; −5,36) → trần T2: DB-B (0,9 m), DB-VP (trần VP), DB-A (trần sảnh T2 dưới dầm DM1/B)",
+    "pts": [
+     [
+      7.06,
+      -5.36,
+      6.75
+     ],
+     [
+      7.95,
+      -5.4,
+      6.75
+     ],
+     [
+      7.97,
+      -5.65,
+      6.75
+     ]
+    ]
+   },
+   {
+    "id": "E-T2b",
+    "sys": "dien",
+    "desc": "nhánh DB-VP",
+    "pts": [
+     [
+      7.95,
+      -5.4,
+      6.75
+     ],
+     [
+      10.7,
+      -5.4,
+      6.75
+     ],
+     [
+      10.7,
+      -5.22,
+      6.75
+     ]
+    ]
+   },
+   {
+    "id": "E-T2c",
+    "sys": "dien",
+    "desc": "nhánh DB-A qua trần sảnh T2",
+    "pts": [
+     [
+      7.06,
+      -5.36,
+      6.75
+     ],
+     [
+      7.85,
+      -4.9,
+      6.75
+     ],
+     [
+      7.85,
+      -2.6,
+      6.75
+     ],
+     [
+      7.92,
+      -2.0,
+      6.75
+     ]
+    ]
+   },
+   {
+    "id": "E-SAC",
+    "sys": "dien",
+    "desc": "TCT → 2–3 ổ sạc ngoài trời IP55 tại khu xe ĐC-20 (vị trí chờ chốt, ≥ 2 m từ chân thang)",
+    "pts": [
+     [
+      19.85,
+      -5.55,
+      -0.9
+     ],
+     [
+      15.6,
+      -5.6,
+      -0.9
+     ]
+    ]
+   },
+   {
+    "id": "E-BTA",
+    "sys": "dien",
+    "desc": "TĐ-C → máng hành lang → P-AC3e → ống mái Ø40 (chung cáp điều hòa) → cầu dao cách ly cạnh bơm → bơm tăng áp TOÀN NHÀ (2,50; -6,82); ổ cắm mái rẽ tại đầu thanh giá GD-CN (2,35; −5,45) [chủ nhà 24/11]",
+    "pts": [
+     [
+      6.82,
+      -6.45,
+      10.0
+     ],
+     [
+      6.95,
+      -5.2,
+      10.0
+     ],
+     [
+      6.25,
+      -4.12,
+      10.0
+     ],
+     [
+      6.25,
+      -4.12,
+      11.45
+     ],
+     [
+      6.25,
+      -4.3,
+      11.4
+     ],
+     [
+      6.1,
+      -4.58,
+      11.4
+     ],
+     [
+      5.37,
+      -4.58,
+      11.4
+     ],
+     [
+      5.37,
+      -5.1,
+      11.4
+     ],
+     [
+      2.45,
+      -5.1,
+      11.4
+     ],
+     [
+      2.45,
+      -5.85,
+      11.3
+     ],
+     [
+      2.9,
+      -6.2,
+      11.25
+     ],
+     [
+      2.9,
+      -6.7,
+      11.25
+     ],
+     [
+      2.9,
+      -6.7,
+      11.53
+     ],
+     [
+      2.9,
+      -6.7,
+      11.62
+     ],
+     [
+      2.5,
+      -6.82,
+      11.4
+     ]
+    ]
+   }
+  ],
+  "pccc": {
+   "source": "pccc/ho_so 03_thuyet_minh_PCCC (mục 10, 12, ĐC-12, ĐC-19, ĐC-20) + 04_du_toan (4.1–4.3, 9.1–9.2) + 06_ban_ve (vị trí)",
+   "emergency_lights": {
+    "count_total_dossier": 18,
+    "exit_total_dossier": 8,
+    "circuits": [
+     {
+      "id": "SC-T2",
+      "board": "TĐ-C",
+      "EL": [
+       [
+        9.8,
+        -4.55
+       ],
+       [
+        13.4,
+        -4.55
+       ],
+       [
+        15.45,
+        -6.6
+       ],
+       [
+        7.35,
+        -4.9
+       ]
+      ],
+      "EXIT": [
+       [
+        8.75,
+        -4.25
+       ],
+       [
+        15.45,
+        -4.6
+       ],
+       [
+        15.5,
+        -7.45
+       ]
+      ],
+      "z_floor": 3.6
+     },
+     {
+      "id": "SC-T3",
+      "board": "TĐ-C",
+      "EL": [
+       [
+        9.9,
+        -4.5
+       ],
+       [
+        13.5,
+        -4.5
+       ],
+       [
+        15.45,
+        -6.6
+       ],
+       [
+        7.0,
+        -4.2
+       ]
+      ],
+      "EXIT": [
+       [
+        8.75,
+        -4.3
+       ],
+       [
+        15.45,
+        -4.6
+       ],
+       [
+        15.5,
+        -7.45
+       ]
+      ],
+      "z_floor": 7.2
+     },
+     {
+      "id": "SC-THANG",
+      "board": "TĐ-C",
+      "EL": [
+       [
+        16.35,
+        -7.45
+       ],
+       [
+        18.0,
+        -7.45
+       ],
+       [
+        18.9,
+        -7.25
+       ],
+       [
+        17.4,
+        -9.6
+       ],
+       [
+        19.55,
+        -6.0
+       ]
+      ],
+      "EXIT": [
+       [
+        19.45,
+        -6.95
+       ],
+       [
+        18.0,
+        -7.3
+       ]
+      ],
+      "note": "thang hở ngoài trời: đèn chống nước IP65; chiếu tới T2/T3 + chân thang + cửa ngõ"
+     },
+     {
+      "id": "SC-T1",
+      "board": "TĐT-T1",
+      "EL": 2,
+      "note": "hành lang + cửa chính nhà chủ"
+     }
+    ],
+    "spec": "pin ≥ 120 phút (TCVN 13456:2022), mạch nguồn riêng nạp liên tục, cáp 2×1,5 + E trong ống, MCB 1P 10A riêng"
+   },
+   "fire_detection": "đầu báo khói/nhiệt không dây liên động dùng pin (21 khói + 6 nhiệt + 3 tổ hợp chuông-đèn-nút) → không đi dây; chừa ống chờ Ø20 mỗi tầng trong K-DIEN/R-NGOAI + chỗ trong TĐ-C cho tủ báo cháy trung tâm nếu PC07 áp PA3",
+   "transmitter": "thiết bị truyền tin báo cháy (FCOM) nếu bắt buộc: đặt T1 cạnh TĐT-T1, ổ cắm riêng + UPS",
+   "rules": [
+    "tách dây khu cho thuê/VP khỏi nhà chủ, thiết bị đóng cắt riêng từng căn, từng tầng, từng thiết bị công suất lớn (TCVN 13967 7.3.5)",
+    "RCBO/RCD ≤ 30 mA cho ổ cắm và toàn bộ mạch khu tắm (QCVN 12:2014 2.4.2, 2.10.2.4)",
+    "không đặt tủ trong WC, phòng tắm, khu giặt, dưới quầy bếp có máy giặt (QCVN 12 2.1.12; ĐC-19)",
+    "chèn kín chống cháy mọi lỗ cáp/ống xuyên sàn, tường (QCVN 12 2.1.9.2)",
+    "phòng server: bình CO2, không ống nước đi qua/trên trần",
+    "ổ sạc xe máy điện ngoài trời mạch riêng RCD 30 mA + MCB + hẹn giờ (ĐC-20); cấm sạc trong căn/hành lang/gầm thang"
+   ]
+  },
+  "weak_current": "internet vào phòng server theo R-NGOAI; mỗi căn 1 ổ mạng + wifi; camera hành lang/thang từ TĐ-C – chung ống chờ K-DIEN",
+  "pv_reserve": "pin mặt trời mái G (chưa chốt): chừa chỗ inverter + cầu dao DC trong phòng kỹ thuật (tường tây không còn chỗ – đặt tường nam), đấu vào TĐ-C/TCT – thiết kế riêng"
+ },
+ "aircon": {
+  "indoor": [
+   {
+    "id": "A-ML-khach",
+    "flat": "A",
+    "room": "T2-01",
+    "type": "treo tường",
+    "btu": 9000,
+    "pos": [
+     4.06,
+     -1.35,
+     5.95
+    ],
+    "existing_in_scene": true
+   },
+   {
+    "id": "A-ML-ngu",
+    "flat": "A",
+    "room": "T2-03",
+    "type": "treo tường",
+    "btu": 9000,
+    "pos": [
+     3.76,
+     -2.05,
+     5.95
+    ],
+    "existing_in_scene": true
+   },
+   {
+    "id": "B-ML-khach",
+    "flat": "B",
+    "room": "T2-05",
+    "type": "treo tường",
+    "btu": 9000,
+    "pos": [
+     4.07,
+     -6.05,
+     5.95
+    ],
+    "existing_in_scene": true
+   },
+   {
+    "id": "B-ML-ngu",
+    "flat": "B",
+    "room": "T2-07",
+    "type": "treo tường",
+    "btu": 9000,
+    "pos": [
+     1.75,
+     -7.8,
+     5.95
+    ],
+    "existing_in_scene": true
+   },
+   {
+    "id": "VP-ML-1",
+    "flat": "VP",
+    "room": "T2-09",
+    "type": "cassette âm trần (có bơm nước ngưng)",
+    "btu": 18000,
+    "pos": [
+     9.9,
+     -7.5,
+     6.58
+    ],
+    "existing_in_scene": true
+   },
+   {
+    "id": "VP-ML-2",
+    "flat": "VP",
+    "room": "T2-10",
+    "type": "cassette âm trần (có bơm nước ngưng)",
+    "btu": 12000,
+    "pos": [
+     13.5,
+     -7.5,
+     6.58
+    ],
+    "existing_in_scene": true,
+    "note": "phòng họp 14,5 m² → 12 000 đủ (mô hình đang 18 000)"
+   },
+   {
+    "id": "D-ML-ngu",
+    "flat": "D",
+    "room": "T3-03",
+    "type": "treo tường",
+    "btu": 9000,
+    "pos": [
+     3.76,
+     -1.8,
+     9.75
+    ],
+    "existing_in_scene": false
+   },
+   {
+    "id": "D-ML-khach",
+    "flat": "D",
+    "room": "T3-01",
+    "type": "treo tường",
+    "btu": 12000,
+    "pos": [
+     4.06,
+     -1.4,
+     9.75
+    ],
+    "existing_in_scene": false
+   },
+   {
+    "id": "E-ML-ngu",
+    "flat": "E",
+    "room": "T3-07",
+    "type": "treo tường",
+    "btu": 9000,
+    "pos": [
+     3.41,
+     -8.6,
+     9.75
+    ],
+    "existing_in_scene": false
+   },
+   {
+    "id": "E-ML-khach",
+    "flat": "E",
+    "room": "T3-05",
+    "type": "treo tường",
+    "btu": 12000,
+    "pos": [
+     1.8,
+     -7.15,
+     9.75
+    ],
+    "existing_in_scene": false
+   },
+   {
+    "id": "G-ML-khach",
+    "flat": "G",
+    "room": "T3-09",
+    "type": "treo tường",
+    "btu": 12000,
+    "pos": [
+     11.88,
+     -7.4,
+     9.75
+    ],
+    "existing_in_scene": false
+   },
+   {
+    "id": "G-ML-ngu",
+    "flat": "G",
+    "room": "T3-10",
+    "type": "treo tường",
+    "btu": 12000,
+    "pos": [
+     12.18,
+     -7.9,
+     9.75
+    ],
+    "existing_in_scene": false
+   },
+   {
+    "id": "SV-ML",
+    "flat": "CHUNG",
+    "room": "T3-15",
+    "type": "treo tường chạy 24/7",
+    "btu": 9000,
+    "pos": [
+     8.4,
+     -5.15,
+     9.75
+    ],
+    "existing_in_scene": false,
+    "note": "tường T3-W19 phía hành lang, không đặt trên tủ điện/tủ rack"
+   }
+  ],
+  "outdoor": [
+   {
+    "id": "CN-A",
+    "flat": "A",
+    "pos": [
+     2.9,
+     -4.8,
+     11.63
+    ],
+    "kind": "multi 1 nóng – 2 lạnh ≈ 18 000 BTU"
+   },
+   {
+    "id": "CN-D",
+    "flat": "D",
+    "pos": [
+     3.9,
+     -4.8,
+     11.63
+    ],
+    "kind": "multi 1–2 ≈ 21 000 BTU"
+   },
+   {
+    "id": "CN-VP",
+    "flat": "VP",
+    "pos": [
+     4.9,
+     -4.8,
+     11.63
+    ],
+    "kind": "multi 1–2 (cassette) ≈ 30 000 BTU – nếu không vừa ô 800 thì 2 dàn đơn, thêm ô giá"
+   },
+   {
+    "id": "CN-B",
+    "flat": "B",
+    "pos": [
+     2.9,
+     -5.4,
+     11.63
+    ],
+    "kind": "multi 1–2 ≈ 18 000 BTU"
+   },
+   {
+    "id": "CN-E",
+    "flat": "E",
+    "pos": [
+     3.9,
+     -5.4,
+     11.63
+    ],
+    "kind": "multi 1–2 ≈ 21 000 BTU"
+   },
+   {
+    "id": "CN-G",
+    "flat": "G",
+    "pos": [
+     4.9,
+     -5.4,
+     11.63
+    ],
+    "kind": "multi 1–2 ≈ 24 000 BTU"
+   },
+   {
+    "id": "CN-SV",
+    "flat": "CHUNG",
+    "pos": [
+     5.9,
+     -4.8,
+     11.63
+    ],
+    "kind": "dàn đơn 9 000 BTU – NỐI DÀI giá GD-CN 1 ô (x 5,50–6,30), đề xuất"
+   }
+  ],
+  "routes": [
+   {
+    "id": "G-A",
+    "flat": "A",
+    "desc": "dàn lạnh A (tường x 3,9) → trần A → dải trần bếp A → trần WC A → K2 → S-AD (WC D) → P2 → mặt mái → CN-A",
+    "pts": [
+     [
+      3.9,
+      -1.7,
+      6.7
+     ],
+     [
+      3.9,
+      -3.85,
+      6.7
+     ],
+     [
+      2.85,
+      -4.6,
+      6.7
+     ],
+     [
+      0.3,
+      -4.12,
+      6.7
+     ],
+     [
+      0.25,
+      -4.78,
+      10.9
+     ],
+     [
+      0.25,
+      -4.78,
+      11.2
+     ],
+     [
+      2.9,
+      -4.8,
+      11.2
+     ]
+    ]
+   },
+   {
+    "id": "G-B",
+    "flat": "B",
+    "desc": "dàn lạnh B → trần bếp B / WC B → K1 → hộp PN E → P1 → mặt mái → CN-B (kiến trúc đã ghi)",
+    "pts": [
+     [
+      4.07,
+      -6.05,
+      6.7
+     ],
+     [
+      3.9,
+      -7.95,
+      6.7
+     ],
+     [
+      1.9,
+      -9.2,
+      6.7
+     ],
+     [
+      0.4,
+      -9.7,
+      6.7
+     ],
+     [
+      0.32,
+      -9.72,
+      10.9
+     ],
+     [
+      0.32,
+      -9.72,
+      11.2
+     ],
+     [
+      2.9,
+      -5.4,
+      11.2
+     ]
+    ]
+   },
+   {
+    "id": "G-VP",
+    "flat": "VP",
+    "desc": "cassette → trần VP → trần hành lang T2 → ống lồng xuyên sàn hành lang T3 (8,40; −4,60) → máng hành lang T3 → sảnh → P-AC3 → CN-VP. (KHÔNG đi qua căn B/HG-BE như ghi chú cũ – ngắn hơn ≈ 8 m)",
+    "pts": [
+     [
+      13.5,
+      -7.5,
+      6.75
+     ],
+     [
+      13.5,
+      -5.3,
+      6.75
+     ],
+     [
+      8.4,
+      -4.6,
+      6.75
+     ],
+     [
+      8.4,
+      -4.6,
+      10.3
+     ],
+     [
+      6.2,
+      -4.45,
+      10.3
+     ],
+     [
+      6.2,
+      -4.45,
+      11.2
+     ],
+     [
+      4.9,
+      -4.8,
+      11.2
+     ]
+    ]
+   },
+   {
+    "id": "G-D",
+    "flat": "D",
+    "desc": "dưới mặt dưới mái (máng ốp) → P-AC1 → CN-D",
+    "pts": [
+     [
+      3.9,
+      -1.6,
+      10.6
+     ],
+     [
+      3.9,
+      -3.6,
+      10.6
+     ],
+     [
+      3.25,
+      -4.62,
+      10.6
+     ],
+     [
+      3.25,
+      -4.62,
+      11.2
+     ],
+     [
+      3.9,
+      -4.8,
+      11.2
+     ]
+    ]
+   },
+   {
+    "id": "G-E",
+    "flat": "E",
+    "desc": "dưới mái → P-AC2 → CN-E",
+    "pts": [
+     [
+      3.41,
+      -8.6,
+      10.6
+     ],
+     [
+      3.3,
+      -7.2,
+      10.6
+     ],
+     [
+      1.8,
+      -7.15,
+      10.6
+     ],
+     [
+      3.25,
+      -5.38,
+      10.6
+     ],
+     [
+      3.25,
+      -5.38,
+      11.2
+     ],
+     [
+      3.9,
+      -5.4,
+      11.2
+     ]
+    ]
+   },
+   {
+    "id": "G-G",
+    "flat": "G",
+    "desc": "xuyên T3-W04 → máng hành lang T3 → sảnh → P-AC3 → CN-G",
+    "pts": [
+     [
+      12.03,
+      -7.6,
+      10.3
+     ],
+     [
+      12.03,
+      -5.0,
+      10.3
+     ],
+     [
+      12.0,
+      -4.4,
+      10.3
+     ],
+     [
+      6.2,
+      -4.45,
+      10.3
+     ],
+     [
+      6.2,
+      -4.45,
+      11.2
+     ],
+     [
+      4.9,
+      -5.4,
+      11.2
+     ]
+    ]
+   },
+   {
+    "id": "G-SV",
+    "flat": "CHUNG",
+    "desc": "xuyên T3-W19 → hành lang → P-AC3 → CN-SV",
+    "pts": [
+     [
+      8.4,
+      -5.15,
+      10.3
+     ],
+     [
+      8.4,
+      -4.5,
+      10.3
+     ],
+     [
+      6.2,
+      -4.45,
+      10.3
+     ],
+     [
+      6.2,
+      -4.45,
+      11.2
+     ],
+     [
+      5.9,
+      -4.8,
+      11.2
+     ]
+    ]
+   }
+  ],
+  "condensate": {
+   "rule": "mỗi dàn lạnh xả tự chảy Ø21–27 uPVC bọc cách nhiệt, dốc ≥ 1 %, về phễu/xi phông có nút chặn mùi trong CHÍNH căn đó; không xả ra mặt tường, ranh hàng xóm; không đi qua phòng server",
+   "items": [
+    {
+     "unit": "A-ML-*",
+     "to": "xi phông chậu bếp A / phễu WC A (trong dải trần)"
+    },
+    {
+     "unit": "B-ML-khach",
+     "to": "xi phông chậu bếp/máy giặt B"
+    },
+    {
+     "unit": "B-ML-ngu",
+     "to": "phễu WC B"
+    },
+    {
+     "unit": "VP-ML-1/2 (bơm sẵn)",
+     "to": "phễu WC VP qua trần"
+    },
+    {
+     "unit": "D-ML-*",
+     "to": "xi phông chậu bếp D (đi âm tường T3-W21 xuống)"
+    },
+    {
+     "unit": "E-ML-*",
+     "to": "xi phông bếp E / phễu WC E"
+    },
+    {
+     "unit": "G-ML-*",
+     "to": "xi phông chậu bếp G"
+    },
+    {
+     "unit": "SV-ML",
+     "to": "ra hành lang → ống đứng thoát mưa DP-TRUOC-2 (16,33; −4,05) – không đi trong phòng server"
+    },
+    {
+     "unit": "ống TM-D60 cũ 2/C (6,99; −0,15)",
+     "to": "có thể dùng làm ống đứng nước ngưng cho A/D phía trục C nếu dò được chân ống"
+    }
+   ]
+  },
+  "decision": "1 dàn nóng multi (2 dàn lạnh) cho mỗi căn trên giá GD-CN như chủ nhà chốt 09/11 (6 ô); thêm 6 dàn lạnh T3 (PN + khách D, E, G); thêm 1 dàn riêng cho phòng server (CN-SV, nối dài giá 1 ô). Ống gas T3 đi dưới mái trong máng ốp, T2 đi trong K1/K2 hoặc hành lang.",
+  "roof_penetrations_note": "xuyên mái gom ở 3 chụp chống thấm P-AC1/2/3 sát giá + P1/P2 (chung trục)"
+ },
+ "rain": {
+  "intensity_assumed": "q ≈ 500 l/s·ha (0,05 l/s·m²) – giả định cho Đà Nẵng, KS lấy số liệu theo TCVN 4474 / khí tượng",
+  "roofs": [
+   {
+    "id": "R-REAR",
+    "area_m2": 70.7,
+    "Q_ls": 3.535,
+    "to": "MANG-SAU x −0,40…−0,20 (dốc 0,5 % về 2 đầu)",
+    "downpipes": [
+     {
+      "id": "DP-SAU-1",
+      "pos": [
+       -0.3,
+       -0.4
+      ],
+      "dia": 90
+     },
+     {
+      "id": "DP-SAU-2",
+      "pos": [
+       -0.3,
+       -9.6
+      ],
+      "dia": 90
+     }
+    ],
+    "discharge": "chân ống → máng/ống ngắn ra mương thoát nước phía sau (x −2,1…−0,8; y −8,4…−1,0) như các cửa xả D140 hiện hữu"
+   },
+   {
+    "id": "R-FRONT (phần x 9,2→16,2)",
+    "area_m2": 57.8,
+    "Q_ls": 2.891,
+    "to": "MANG-TRUOC x 16,20–16,45",
+    "downpipes": [
+     {
+      "id": "DP-TRUOC-1",
+      "pos": [
+       16.325,
+       -9.805
+      ],
+      "dia": 90
+     },
+     {
+      "id": "DP-TRUOC-2",
+      "pos": [
+       16.325,
+       -4.05
+      ],
+      "dia": 90
+     }
+    ],
+    "discharge": "hố thu 300×300 ở chân ống → ống ngầm Ø110 dọc ranh A → cống khu đô thị phía đường (xin đấu nối) hoặc giếng thấm"
+   },
+   {
+    "id": "R-FRONT (phần D x 6,8→9,2, y 0…−3,9)",
+    "area_m2": 9.48,
+    "Q_ls": 0.474,
+    "to": "MANG-D x 9,20–9,42",
+    "downpipes": [
+     {
+      "id": "DP-D",
+      "pos": [
+       9.31,
+       -0.3
+      ],
+      "dia": 90
+     }
+    ],
+    "discharge": "v5 dừng ở +3,60 trên mái kính PK → nối tiếp: đi dọc ranh C trên mái kính (y −0,25) ra x 11,30 rồi xuống sân vườn (không đi trong phòng khách T1)"
+   }
+  ],
+  "capacity": "Ø90 ≈ 3–4 l/s/ống với phễu thu → 2 ống/mái đủ, dư khi tắc 1 ống",
+  "old_TM": [
+   {
+    "id": "TM 1*/A (0,372; −9,858)",
+    "fate": "trong K1, mái cũ thành sàn T3 → hết nhận mưa: bịt hoặc dùng làm ống nước ngưng"
+   },
+   {
+    "id": "TM 2/A (6,993; −9,862)",
+    "fate": "trong K3 → tháo, dùng lại lỗ sàn/sê nô cho ống rơi G"
+   },
+   {
+    "id": "TM 2/C (6,993; −0,152)",
+    "fate": "góc khách A/khách D → ống nước ngưng (tùy chọn)"
+   },
+   {
+    "id": "TM 4/A (15,161; −9,904)",
+    "fate": "GIỮ: phễu thu lối đi T2 trước VP + ống Ø60 từ phễu ban công T3 (T3-12) đổ vào"
+   },
+   {
+    "id": "TM 4/B (14,927; −5,314)",
+    "fate": "nay nằm trong phòng họp VP → bịt phễu sàn"
+   }
+  ],
+  "open_areas": "hành lang T3 + ban công T3 (sàn ALC) dốc 1 % về phễu ở ban công (x ≈ 15,7; y ≈ −9,7) → TM 4/A; hành lang T2 dốc về phễu cũ 4/A"
+ },
+ "roof_penetrations": [
+  {
+   "id": "P1",
+   "xy": [
+    0.32,
+    -9.72
+   ],
+   "over": "hộp K1 (góc PN E)",
+   "carries": [
+    "TH Ø90",
+    "CB Ø32",
+    "C-T1 Ø32",
+    "C-B Ø25",
+    "gas B"
+   ],
+   "clear": "giữa đan DAN-10 (y −9,40) và DAN-11 (y −10,0)"
+  },
+  {
+   "id": "P2",
+   "xy": [
+    0.25,
+    -4.78
+   ],
+   "over": "hộp S-AD (WC D)",
+   "carries": [
+    "thông hơi K2 Ø60",
+    "C-A Ø25",
+    "C-D Ø25",
+    "gas A"
+   ],
+   "clear": "giữa DAN-05 (y −3,90) và DAN-06 (y −5,00), cách DN-1*b"
+  },
+  {
+   "id": "P3",
+   "xy": [
+    6.25,
+    -9.65
+   ],
+   "over": "trần WC E",
+   "carries": [
+    "thông hơi K3 Ø60 (lệch từ WC G qua T3-W14)",
+    "C-E Ø25",
+    "C-G Ø25",
+    "C-VP Ø25"
+   ],
+   "clear": "giữa DAN-10/21 (y −9,40) và DAN-11/22 (y −10,0); cách nóc DN-2b (x 6,80) 0,55"
+  },
+  {
+   "id": "P-AC1",
+   "xy": [
+    3.25,
+    -4.62
+   ],
+   "over": "bếp D",
+   "carries": [
+    "gas D"
+   ],
+   "clear": "cạnh giá GD-CN, tránh XG1 (x 3,50)"
+  },
+  {
+   "id": "P-AC2",
+   "xy": [
+    3.25,
+    -5.38
+   ],
+   "over": "khách E",
+   "carries": [
+    "gas E"
+   ],
+   "clear": "cạnh giá GD-CN"
+  },
+  {
+   "id": "P-AC3",
+   "xy": [
+    6.2,
+    -4.45
+   ],
+   "over": "sảnh T3 (khu chung)",
+   "carries": [
+    "gas G, VP, server",
+    "cáp bơm tăng áp + ổ cắm mái"
+   ],
+   "clear": "giữa DAN-05/06, cách nóc 0,60"
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "Q1",
+   "to": "chủ nhà",
+   "q": "T3 cũng về trục WC1: ống rơi của D qua hộp HG-AD trong WC A, của E + G qua hộp 2/A trong WC văn phòng, rồi đi ngang trần T1 về K1. Đồng ý? (Phương án khác: ống đứng riêng từ 2/A xuống đất ở góc phòng ăn T1 – chủ nhà chưa nói gì về T3.)",
+   "status": "da_chot",
+   "answer": "ĐÃ CHỐT 24/11/2026 12:43Z – chủ nhà: \"tầng 3 xuống theo tầng 2\" → T3 về trục WC1 (K1) qua K2/K3 như đề xuất."
+  },
+  {
+   "id": "Q2",
+   "to": "chủ nhà",
+   "q": "Trần thả +2,80 ở WC1, bếp T1, dải hành lang sảnh trong, giặt–sấy, sân sau và dải 0,7 m sát tường trục 2 trong phòng ăn T1 (ống WC VP). Hoặc nâng sàn WC VP 0,15 m để phòng ăn chỉ còn hộp góc 2/A.",
+   "status": "da_chot",
+   "answer": "ĐÃ CHỐT 24/11/2026 14:57Z – chủ nhà: \"đập nền wc ok\" → trần thả +2,80 ở WC1, bếp T1, dải hành lang, giặt–sấy, sân sau, dải phòng ăn GIỮ (đã báo chủ nhà là bắt buộc với phương án 1 trục WC1, chủ nhà không phản đối → coi như chấp nhận); không nâng sàn WC VP."
+  },
+  {
+   "id": "Q3",
+   "to": "chủ nhà",
+   "q": "Hộp K1 lớn hơn: 0,60 × 0,30 ở góc khu sen WC1, 0,45 × 0,30 ở WC B, 0,43 × 0,28 ở góc PN E."
+  },
+  {
+   "id": "Q4",
+   "to": "chủ nhà + thợ",
+   "q": "Đập nền WC1 + dải bếp/hành lang T1 để thay ống ngầm (xí Ø110 ≈ 1,9 m, xám Ø90 ≈ 4,6 m) và mở hầm tự hoại kiểm tra kích thước thật.",
+   "status": "da_chot",
+   "answer": "ĐÃ CHỐT 24/11/2026 14:57Z – chủ nhà: \"đập nền wc ok\" → đập nền WC1 + dải bếp/hành lang T1 để thay ống ngầm; mở nắp hầm tự hoại đo thực tế khi đập."
+  },
+  {
+   "id": "Q5",
+   "to": "EVN",
+   "q": "Cấp 3 pha; đo đếm khu cho thuê bằng công tơ EVN riêng từng căn hay công tơ con trong TĐ-KT?",
+   "status": "da_chot",
+   "answer": "ĐÃ CHỐT 24/11/2026 14:57Z – chủ nhà: \"công tơ con ở phòng kỹ thuật\" → 1 công tơ EVN 3 pha + 7 công tơ con trong TĐ-KT phòng kỹ thuật T3; phương án cụm công tơ ở cổng đã bỏ. Phần xin cấp 3 pha chuyển sang Q13."
+  },
+  {
+   "id": "Q6",
+   "to": "chủ nhà",
+   "q": "Công tơ con đặt trong phòng kỹ thuật T3 (đề xuất) hay gom ở cổng? Đồng hồ nước con đặt trên mái cạnh bồn (cần thang leo mái cố định).",
+   "status": "da_chot",
+   "answer": "ĐÃ CHỐT 24/11/2026 14:57Z – chủ nhà: \"công tơ con ở phòng kỹ thuật\" → công tơ điện con trong TĐ-KT phòng kỹ thuật T3 (không gom ở cổng). Đồng hồ nước con: chủ nhà chưa trả lời riêng – giữ cụm CDH trên mái cạnh bồn + bơm tăng áp toàn nhà (Q7); thang leo mái cố định vẫn cần (new_cap Q-C1)."
+  },
+  {
+   "id": "Q7",
+   "to": "chủ nhà",
+   "q": "Bơm tăng áp T3 trên giá bồn (trên PN E) – chấp nhận tiếng ồn nhỏ hay muốn bơm loại biến tần êm?",
+   "status": "da_chot",
+   "answer": "ĐÃ CHỐT 24/11/2026 14:57Z – chủ nhà: \"bơm tăng áp trên mái cho toàn nhà\" → 1 cụm bơm tăng áp trên mái cạnh bồn cấp cả 7 nhánh (T1, A, B, VP, D, E, G); loại biến tần áp không đổi (êm) 0,75 kW, đặt 2,0 bar, đế chống rung + khớp mềm + hộp che cách âm; bypass tự chảy khi mất điện; van giảm áp nhánh T1."
+  },
+  {
+   "id": "Q8",
+   "to": "chủ nhà",
+   "q": "Điều hòa multi 1 nóng – 2 lạnh mỗi căn (6 dàn nóng như đã chốt) + thêm 6 dàn lạnh T3 + 1 dàn nóng server (nối dài giá). Công suất ghi trong bảng đúng ý?"
+  },
+  {
+   "id": "Q9",
+   "to": "chủ nhà + phường",
+   "q": "Ống xả mưa mái sau DP-SAU-1/2 ốp mặt ngoài tường hậu (lấn ranh x 0 như diềm/máng mái) xả ra mương sau; điểm xả mưa sân trước vào cống khu đô thị.",
+   "status": "da_chot",
+   "answer": "ĐÃ CHỐT 24/11/2026 14:57Z – chủ nhà: \"ok\" → DP-SAU-1/2 bắt mặt ngoài tường hậu, xả ra mương sau. Phần điểm xả mưa sân trước chuyển sang Q14.",
+   "con_lai": "phần \"phường\": ống DP-SAU-1/2 nằm ngoài ranh x 0 (như diềm/máng mái) – xác nhận khi xin phép sửa chữa; chủ nhà chỉ chốt phần của mình"
+  },
+  {
+   "id": "Q10",
+   "to": "KS kết cấu",
+   "q": "Duyệt danh sách lỗ khoan sàn T2/T3 cũ (Ø60–Ø140), lỗ tấm ALC (bếp B, bếp G), 6 lỗ xuyên mái ALC; đo đáy sê nô (WC G)."
+  },
+  {
+   "id": "Q11",
+   "to": "chủ nhà",
+   "q": "WC1 (T1) mất nước nóng từ bình WC3 cũ → lắp bình riêng cho WC1."
+  },
+  {
+   "id": "Q12",
+   "to": "chủ nhà",
+   "q": "Pin mặt trời (chưa chốt) – vị trí inverter (phòng kỹ thuật, tường nam) và đấu nối."
+  },
+  {
+   "id": "Q13",
+   "to": "EVN",
+   "q": "Xin cấp 3 pha ≈ 40–45 kVA (S_tt ≈ 40,4 kVA) – Điện lực Ngũ Hành Sơn đồng ý? (tách từ Q5)"
+  },
+  {
+   "id": "Q14",
+   "to": "chủ nhà + phường",
+   "q": "Điểm xả mưa sân trước: đấu vào cống khu đô thị (xin đấu nối) hay giếng thấm? (tách từ Q9)"
+  }
+ ],
+ "assumptions": [
+  "Mỗi căn 2 người (tối đa 3); VP ≤ 11 người ban ngày (tương đương 0,4 người/ngày cho bể tự hoại); T1 5 người.",
+  "Tiêu chuẩn nước 150 l/người.ngđ (ở), 15 l/người.ca (VP) – TCVN 4513:1988.",
+  "Kích thước hầm tự hoại, bể ngầm, ống ngầm lấy theo hồ sơ thi công 2023 (mep/thoat.json, cap.json) – phải dò, mở nắp đo thực tế.",
+  "Đáy sê nô cũ ≈ +6,95 (giả định trong mô hình).",
+  "Phụ tải căn: đèn 0,25, ổ cắm 1,2, 2 máy lạnh 1,8–2,4, bình NL 2,5, bếp từ 3–3,5, máy giặt 0,5 kW; hệ số như bảng; đồng thời giữa các nhóm 0,7.",
+  "Mưa q ≈ 500 l/s·ha.",
+  "Không có tòa nhà nào khác dùng chung hầm/ống; đường ống thủy cục/EVN phía đường như hiện hữu.",
+  "Số người: giữ 2 người/căn (tối đa 3) – câu trả lời \"ok\" 24/11 14:57Z của chủ nhà chưa rõ 2 hay 3, đang hỏi lại (cho_chu_nha_xac_nhan); hầm tự hoại 2,7 m³ hiện hữu + hút bùn 12 tháng/lần; không thiết kế bể thêm."
+ ],
+ "owner_decisions": [
+  {
+   "id": "CN-2411-1059",
+   "date": "2026-11-24",
+   "time": "10:59Z",
+   "quote": "tất cả tầng 2 là xuống trục chỗ nvs 1 luôn",
+   "quote_note": "nguyên văn theo drainage.owner_decision của khái niệm; tóm tắt: toàn bộ thoát nước T2 xuống trục chỗ WC1 (góc 1*/A)",
+   "question": "Thoát nước T2 (A, B, VP) đi về đâu?",
+   "meaning": "Mọi ống thoát T2 về 1 trục K1 ở góc 1*/A (WC1) – đã làm trong đề xuất.",
+   "status": "da_chot",
+   "applied_here": "drainage (K1 duy nhất xuống đất) – đã có",
+   "questions": []
+  },
+  {
+   "id": "CN-2411-1243",
+   "date": "2026-11-24",
+   "time": "12:43Z",
+   "quote": "tầng 3 xuống theo tầng 2",
+   "question": "T3 (D, E, G) cũng về trục WC1 hay ống đứng riêng ở góc 2/A?",
+   "meaning": "Thoát T3 cũng về trục WC1 (K1) qua ống rơi K2/K3, đi ngang trần T1 – đã làm (Q1 / TN-Q1 đã chốt).",
+   "status": "da_chot",
+   "applied_here": "drainage (K2/K3 → trần T1 → K1) – Q1 đã chốt",
+   "questions": [
+    "Q1"
+   ]
+  },
+  {
+   "id": "CN-2411-1457-1",
+   "date": "2026-11-24",
+   "time": "14:57Z",
+   "quote": "đập nền wc ok",
+   "question": "(1) Đập nền WC1 + dải bếp/hành lang T1 để thay ống ngầm? (kèm: trần thả T1 +2,80 bắt buộc với phương án 1 trục)",
+   "meaning": "Đồng ý đập nền WC1 + dải bếp/hành lang T1 để thay ống ngầm (xí Ø110, xám Ø90) và mở hầm tự hoại đo thực tế. Trần thả T1 +2,80 (WC1, bếp, hành lang, giặt–sấy, sân sau, dải phòng ăn) GIỮ – đã báo chủ nhà là bắt buộc với phương án 1 trục WC1, chủ nhà không phản đối → coi như chấp nhận.",
+   "status": "da_chot",
+   "applied_here": "Q2, Q4 chốt",
+   "questions": [
+    "Q2",
+    "Q4"
+   ]
+  },
+  {
+   "id": "CN-2411-1457-2",
+   "date": "2026-11-24",
+   "time": "14:57Z",
+   "quote": "ok",
+   "question": "(2) Mỗi căn 2 hay 3 người? (3 người → thêm bể ≈ 2 m³ hoặc hút bùn 6 tháng/lần)",
+   "meaning": "CHƯA RÕ chủ nhà chọn 2 hay 3 người – đã hỏi lại. Giữ đề xuất hiện tại: 2 người/căn, hầm tự hoại 2,7 m³ hiện hữu, hút bùn 12 tháng/lần; KHÔNG thiết kế bể thêm cho tới khi chủ nhà xác nhận.",
+   "status": "cho_chu_nha_xac_nhan",
+   "applied_here": "giữ occupancy 2 người/căn (assumptions)",
+   "questions": []
+  },
+  {
+   "id": "CN-2411-1457-3",
+   "date": "2026-11-24",
+   "time": "14:57Z",
+   "quote": "công tơ con ở phòng kỹ thuật",
+   "question": "(3) Công tơ điện con đặt trong phòng kỹ thuật T3 (phương án A) hay cụm công tơ ở cổng (phương án B)?",
+   "meaning": "Phương án A: 1 công tơ EVN 3 pha tại cổng (TCT) + 7 công tơ con (A, B, VP, D, E, G, CHUNG) trong tủ TĐ-KT phòng kỹ thuật T3. Bỏ hẳn phương án cụm công tơ ở cổng (không còn là lựa chọn).",
+   "status": "da_chot",
+   "applied_here": "electrical.metering: bỏ option_B; Q5, Q6 chốt",
+   "questions": [
+    "Q5",
+    "Q6"
+   ]
+  },
+  {
+   "id": "CN-2411-1457-4",
+   "date": "2026-11-24",
+   "time": "14:57Z",
+   "quote": "bơm tăng áp trên mái cho toàn nhà",
+   "question": "(4) Bơm tăng áp chỉ cho T3 (D, E, G) hay cho cả nhà; đặt ở đâu?",
+   "meaning": "1 cụm bơm tăng áp trên mái cạnh bồn cấp cả 7 nhánh đồng hồ (T1, A, B, VP, D, E, G) qua 1 ống góp có áp; giữ ống bypass tự chảy (van 1 chiều) để mất điện / bơm hỏng vẫn có nước. Thay phương án cũ (bơm chỉ cho D, E, G; T1, A, B, VP tự chảy).",
+   "status": "da_chot",
+   "applied_here": "water_supply.source / pressure_check / booster / meters cập nhật (chi tiết new_cap); electrical loads CHUNG + totals; Q7 chốt",
+   "questions": [
+    "Q7"
+   ]
+  },
+  {
+   "id": "CN-2411-1457-5",
+   "date": "2026-11-24",
+   "time": "14:57Z",
+   "quote": "ok",
+   "question": "(5) Dời 3 dàn nóng điều hòa T1 của chủ nhà xuống tường lam sân sau (new_dh dx-dh-118…121)?",
+   "meaning": "Đồng ý dời 3 dàn nóng T1 cũ xuống giá treo trên tường lam sân sau như đề xuất (dx-dh-118…121); mạch nguồn T1 giữ.",
+   "status": "da_chot",
+   "applied_here": "aircon: theo new_dh dx-dh-118…121",
+   "questions": []
+  },
+  {
+   "id": "CN-2411-1457-6",
+   "date": "2026-11-24",
+   "time": "14:57Z",
+   "quote": "ok",
+   "question": "(6) Ống xả mưa mái sau DP-SAU-1/2 bắt mặt ngoài tường hậu, xả ra mương sau?",
+   "meaning": "Đồng ý DP-SAU-1/2 bắt ở mặt ngoài tường hậu (ngoài ranh x 0 như diềm/máng mái), xả ra mương sau.",
+   "status": "da_chot",
+   "applied_here": "rain DP-SAU-1/2; Q9 chốt",
+   "questions": [
+    "Q9"
+   ]
+  }
+ ],
+ "dx_owner2411_patch": {
+  "script": "mep/tools/dx_owner2411_patch.py",
+  "nguon": "mep/backup/new_concept.before-owner2411.json",
+  "sha1_noi_dung": "99a6fa4a8294a379b19765f46d187628460fdf7e",
+  "ghi_chu": "sha1 của nội dung (trừ khóa này và calc.self_check) lúc script ghi – script chỉ ghi đè khi file còn nguyên như vậy hoặc còn bằng bản backup"
+ }
+}

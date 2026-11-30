@@ -1,0 +1,45 @@
+# Python / Node
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# temp + partial writes from the patch scripts (*.tmp → os.replace)
+*.tmp
+*.tmp/
+*.check.json
+*.check.tmp
+
+# build stages (wc5_build.sh writes wc5/stage, wc5/stage.tmp; WC5_STAGE=<dir> for tests)
+wc5/stage/
+wc5/stage.tmp/
+wc5/stage*/
+stage/
+stage.tmp/
+
+# secrets of the password server (serve_site_auth.py reads them; never commit)
+.site_auth
+.site_secret
+**/.site_auth
+**/.site_secret
+api_key.txt
+
+# owner inbox (photos, drawings, api key) – lives outside this repo
+inbox/
+
+# Blender files + renders, screenshots, big dumps
+*.blend
+*.blend1
+_shots*/
+shot_*.png
+renders/
+shots/
+shots3d/
+
+# backups written by the tools (wc5_promote.sh → web3d/mep/backup/; keep the folder only)
+web3d/mep/backup/*
+!web3d/mep/backup/.gitkeep
+*.before-*
+
+# OS
+.DS_Store

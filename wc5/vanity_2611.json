@@ -1,0 +1,19 @@
+{
+ "meta": {
+  "source": "Telegram 26/11/2026 01:19Z chủ nhà: \"đổi 1 nvs dùng bộ này kt 80x47 và 1 cái khác 60x47\" + ảnh inbox/photo_2470.jpg",
+  "product": "Tủ lavabo treo chậu sứ liền + tủ gương (theo ảnh): thân và 2 cánh xám kem mờ, rãnh tay nắm đen trên đầu cánh, mặt chậu sứ trắng dày ≈ 60, bo tròn góc trước bên phải; tủ gương: cửa gương bên trái, kệ hở 2 tầng bên phải",
+  "choice": "Chủ nhà chưa chỉ WC nào → chọn D cho bộ 80×47 (tường lavabo dài nhất 2,15 m, trống trước 890) và E cho bộ 60×47 (bộ 80 ở E chỉ còn 30 mm tới tường cửa). Đổi WC: sửa mục \"wcs\" rồi chạy wc5_build.sh + wc5_promote.sh",
+  "replaces": "bàn đá BĐ-019T + lavabo H871 + gương tròn GS-12 của combo FOTARI ở WC đó; vòi lavabo của combo giữ (lắp lỗ vòi trên mặt chậu)",
+  "assumed": "cao thân tủ ≈ 500, tủ gương ≈ rộng bằng tủ × cao 700 × sâu 130 – ước theo ảnh, chờ shop gửi kích thước"
+ },
+ "defaults": {"top_rel": 0.85, "h": 0.5, "hand": "R", "faucet_v": 0.055, "faucet_h": 0.17,
+              "mirror": {"h": 0.7, "d": 0.13, "bottom_rel": 1.15}},
+ "wcs": {
+  "D": {"size": "80×47", "w": 0.8, "d": 0.47, "face": "S", "s": [1.15, 1.95],
+        "wall_txt": "tường T3-W10 (ALC 100, chung D|E) – nở hoá chất từ phía WC D, phía đông bắt thêm vào cột thép C5",
+        "waste": {"trap": "floor", "xy": [1.55, -4.70], "txt": "xi phông trong tủ, ống xả khoét đáy tủ đi thẳng xuống lõi LK3-03 (tâm chậu x 1,55 = đúng trên lõi, như bố trí 25/11)"}},
+  "E": {"size": "60×47", "w": 0.6, "d": 0.47, "face": "R", "s": [-8.06, -7.46],
+        "wall_txt": "tường T3-W15 (ALC 100, sau là phòng server) – bu lông xuyên + bản đệm phía server, tránh tủ điện TĐ-C",
+        "waste": {"trap": "box", "xy": [6.60, -7.76], "txt": "xi phông trong tủ ra lưng tủ, xuống hộp ốp chân tường 100×100 tới lõi LK3-09 dời (như bố trí 25/11)"}}
+ }
+}

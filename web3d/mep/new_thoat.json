@@ -1,0 +1,8056 @@
+{
+ "system": "thoat",
+ "status": "de_xuat",
+ "date": "2026-11-24",
+ "basis": "site/scene.json (mặc định) + hiện trạng 2023",
+ "concept": "mep/new_concept.json (K1 duy nhất xuống đất; K2/K3 là ống rơi T3 dừng ở trần T1)",
+ "generator": "3d/work/web3d/mep/tools/dx_thoat_build.py",
+ "conventions": {
+  "z_ong_ngang": "đáy ngoài ống (BOP), như new_concept.json; dòng chảy từ điểm đầu → điểm cuối",
+  "riser": "[[x,y,z0],[x,y,z1]]",
+  "fl": "tầng của thiết bị được phục vụ (quy ước HS2023); ống trong trần tầng dưới ghi rõ trong label/note; ngầm = T1; mái = MAI; ngoài nhà = SITE",
+  "ref": "mã ngắn trên bản vẽ kiểm tra (check/dx_thoat_*.png)",
+  "connects_to": "id dx-thoat-*, id HS2023 (thoat-*), hoặc ref thiết bị trong scene.furniture / khái niệm"
+ },
+ "assumptions": [
+  "Theo khái niệm của trưởng nhóm MEP (new_concept.json): một điểm xuống đất K1 (1*/A); K2 (HG-AD, WC A) và K3 (WC VP) chỉ là ống rơi của T3, dừng ở trần T1 rồi đi ngang về K1; tách nước đen → hầm tự hoại, nước xám → hố ga như HS2023.",
+  "Cao độ: sàn T2 +3,60 / T3 +7,20 là cao độ hoàn thiện, WC không nâng sàn; sàn tắm cán dốc 20–50 mm. Xi phông lavabo/chậu ≈ sàn + 0,45; bồn cầu, phễu, máy giặt xả tại sàn.",
+  "Đáy sê nô cũ (dưới WC G, WC VP) theo mô hình: mặt dưới +6,85, mặt trong +6,95, lớp lấp 0,25 → ống ngang của G nằm DƯỚI +6,85 trong trần WC VP (khái niệm để +6,95).",
+  "Vị trí ống đứng trong K1 tinh chỉnh: S1 (0,42; −9,645), G1 (0,62; −9,555) thay cho (0,45; −9,66)/(0,58; −9,62) của khái niệm, vì ống góp xí C-A-XI cũ cắt ngang ống xám.",
+  "Vị trí hầm tự hoại, hố ga, mương, ống ngầm, TM cũ lấy theo HS2023 (thoat.json) – phải dò, mở nắp đo thực tế trước khi đục.",
+  "Ống uPVC thoát nước loại dày (≥ PN6), nối keo, chếch 45° + Y ở mọi chỗ đổi hướng; ống trần treo kẹp ≤ 1,0 m; mỗi lỗ sàn có cổ chống thấm + vữa không co ngót (chèn vật liệu chống cháy nếu PC07 yêu cầu).",
+  "Lưu lượng tính theo đương lượng EN 12056-2 (tham khảo) + TCVN 4474; mưa q ≈ 500 l/s·ha (khái niệm); mỗi căn 2 người (tối đa 3), VP ≤ 11 người.",
+  "Thông hơi: chọn Ø90 (K1) / Ø60 (K2, K3) như khái niệm; ống xám thông hơi qua nhánh Ø60 nối vào ống thông hơi xí. Nhánh bếp A dài → van AAV.",
+  "Nước ngưng điều hòa đưa vào hệ thoát này (khái niệm: về xi phông trong chính căn đó); dàn lạnh T3 + server theo vị trí khái niệm (chưa có trong scene). Bình nóng lạnh: van an toàn xả về phễu sàn WC (không vẽ).",
+  "Lỗ xuyên mái dùng chung P1/P2/P3 của khái niệm cho ống thông hơi; tuyến ngầm sân trước chỉ minh hoạ (dò móng trụ thang, tường rào, cáp điện ngầm trước khi đào)."
+ ],
+ "deviations_from_concept": [
+  "K1: đổi vị trí S1/G1 và cho C-A-XI đi phía nam G1 (y −9,725) – khái niệm cho C-A-XI đi xuyên qua ống xám (0,58; −9,62).",
+  "Lõi chậu bếp B, máy giặt B dời từ y −9,60 về y −9,42: chỗ cũ nằm ngay trên ống xí C-A-XI; chỗ mới rơi thẳng vào C-A-RUA.",
+  "BR-BEP-A Ø60: khái niệm dốc 2 % (< 2,5 % tối thiểu) → 2,5 %, hạ điểm nối vào C-A-RUA; đỉnh ống qua dầm D1/B +3,21 < +3,25.",
+  "T3E-XI và T3E-RUA của khái niệm chung điểm (6,55; −9,40) cùng cao độ → tách: XI-E dọc x 6,31 / y −9,63; T3E-RUA dọc y −9,30 chui dưới XI-E, vào G3 từ phía bắc.",
+  "T3G-XI/T3G-RUA/T3G-LAV của khái niệm ở +6,79…+6,95 nằm trong đáy sê nô → hạ toàn bộ ống ngang G xuống dưới +6,85 trong trần WC VP; chỉ đoạn rơi xuyên đáy sê nô.",
+  "Thông hơi K2 không có lõi sàn T3 trong danh sách khái niệm → thêm LK3-06 (0,28; −4,83) trong hộp S-AD: chỉ cách mặt dầm D5/1* 0,04 m.",
+  "Đầu thông hơi P3: khái niệm ghi ≈ +11,9, mặt mái tại P3 là +11,32 → đầu ống ≥ +12,02.",
+  "DP-SAU-1 dời y −0,40 → −0,22 (trước ô thoáng S5a T1); DP-TRUOC-1 dời y −9,805 → −9,90 (cắt chiếu rẻ quạt thang sắt).",
+  "Phễu ban công T3 dời (15,7; −9,7) → (15,60; −9,55) (ngay trên console CS-A); thêm phễu hành lang T3 → DP-TRUOC-2.",
+  "Ống mưa ngầm sân trước: thay 1 tuyến \"dọc ranh A\" bằng 2 tuyến FM-1 (cửa ngõ) và FM-2 (cổng chính) để không cắt cáp ngầm 3 pha E-SUB.",
+  "Nước ngưng A, D: khái niệm ghi \"chậu bếp / trong dải trần\" → không tự chảy được; đổi về xi phông lavabo A, D qua tường (trên lanh tô cửa).",
+  "Nhánh xí WC VP phải nối vào thân S3 ngay trên cút chân ống (+3,28 so với cút +3,11…+3,22) vì C-A-RUA chặn đường vào C-A-XI."
+ ],
+ "phoi_hop_he_khac": [
+  "Gas điều hòa A (khái niệm G-A, +6,70 qua trần bếp A/WC A tới (0,30; −4,12)) trùng cao độ ống T3D-RUA (+6,64…+6,74) và đâm vào 2 ống rơi K2 (0,37/0,53; −4,12): đề nghị hệ ĐH đi gas A ở +6,90…+7,05 sát dầm D5/1* (x 0,20–0,25) rồi lên S-AD.",
+  "Hộp S-AD (WC D) lòng thật chỉ x 0,20–0,33 (tường chắn mái cũ T3-P01 chiếm x 0–0,20) × y −4,86…−4,70 để khoan sàn (cách dầm DM1/B): không đủ cho TH2 Ø60 + cấp A Ø25 + cấp D + cặp ống gas A. Đề nghị nới S-AD tới x 0,40 (dời bồn cầu D sang phải ≈ 0,07) hoặc cho cấp/gas đi lỗ riêng.",
+  "Hộp K1 T2/T3: TH1 Ø90 đặt ở (0,42; −9,645) chiếm x 0,375–0,465 × y −9,69…−9,60; ống bơm CB (khái niệm (0,30; −9,72)), cấp T1, cấp B, gas B đặt dải x 0,15–0,37. Gas B khái niệm (0,40; −9,70) trùng TH1 → dời về x ≤ 0,33. Bình nóng lạnh WC B phải dời ≈ 0,1 m.",
+  "Nước ngưng B-khách (bơm mini) đi chung tuyến gas B (khái niệm G-B) trên trần bếp B ở +6,70.",
+  "Cáp ngầm 3 pha E-SUB (TCT → R-NGOAI): ống mưa FM-2/HT-2 đặt phía bắc tuyến cáp, FM-1 phía nam – không cắt nhau.",
+  "[soát 24/11] Nước ngưng: hệ ĐH là bản vẽ chính (dàn lạnh đã dời so với khái niệm); new_thoat bỏ 13 ống NN-* trùng, chỉ giữ điểm nhận / điểm đầu dàn. Hệ ĐH nối đầu ống A, B, D, G đúng tâm xi phông (đang lệch 0,12–0,33 m)."
+ ],
+ "calc": {
+  "phuong_phap": "Lưu lượng: phương pháp đương lượng thoát nước EN 12056-2 (hệ I, K = 0,5 nhà ở) dùng để kiểm; KS M&E đối chiếu TCVN 4474:1987 (q_th = q_c + q_dc,max, q_dc,max bồn cầu 1,4–1,6 l/s). Sức chuyển ống ngang: Manning n = 0,010 (uPVC), đầy 1/2.",
+  "luu_luong_xi_l_s": {
+   "K1-S1 (A,B,VP,D,E,G)": {
+    "tong_DU": 15.0,
+    "q_l_s": 2.5
+   },
+   "K2-S2 (D)": {
+    "tong_DU": 2.5,
+    "q_l_s": 2.5
+   },
+   "K3-S3 (E,G,VP)": {
+    "tong_DU": 7.5,
+    "q_l_s": 2.5
+   },
+   "C-A-XI (B,VP,E,G)": {
+    "tong_DU": 10.0,
+    "q_l_s": 2.5
+   },
+   "C-1-XI (A,D)": {
+    "tong_DU": 5.0,
+    "q_l_s": 2.5
+   }
+  },
+  "luu_luong_xam_l_s": {
+   "K1-G1 (6 căn)": {
+    "tong_DU": 13.8,
+    "q_l_s": 1.86
+   },
+   "K2-G2 (D)": {
+    "tong_DU": 2.7,
+    "q_l_s": 0.82
+   },
+   "K3-G3 (E,G,VP)": {
+    "tong_DU": 6.5,
+    "q_l_s": 1.27
+   },
+   "C-A-RUA (A bếp,B,VP,E,G)": {
+    "tong_DU": 9.2,
+    "q_l_s": 1.52
+   },
+   "C-1-RUA (A WC, D)": {
+    "tong_DU": 4.6,
+    "q_l_s": 1.07
+   }
+  },
+  "suc_chuyen_ong_dung_l_s": {
+   "Ø110 (DN100) nối 45°": "4,3 (TCVN 4474 – theo khái niệm) / 5,2 (EN 12056-2 bảng 11, chếch)",
+   "Ø110 nối 90°": "3,2",
+   "Ø90 (DN80) nối 45°": "≈ 2,6 (EN 12056-2)",
+   "Ø60 (DN50)": "≈ 0,7 – D60 cũ không đủ cho 6 căn"
+  },
+  "suc_chuyen_ong_ngang_day_nua_l_s": {
+   "Ø110 i=2%": 5.22,
+   "Ø110 i=1,2%": 4.04,
+   "Ø90 i=2%": 3.0,
+   "Ø90 i=1,5%": 2.6,
+   "Ø60 i=2,5%": 1.13,
+   "Ø110 ngầm i=2%": 5.22
+  },
+  "ket_luan_kich_thuoc": [
+   "S1 Ø110: q ≈ 2,5 l/s < 4,3 l/s – đạt; TP1 D90 cũ phải thay.",
+   "G1 Ø90: q ≈ 1,86 l/s < 2,6 l/s – đạt; TB1 D60 cũ phải thay.",
+   "C-A-XI Ø110 i 2 %: q ≈ 2,5 l/s < 5,22 l/s – đạt.",
+   "C-A-RUA Ø90 i 2 %: q ≈ 1,52 l/s < 3,0 l/s – đạt.",
+   "Ngầm Ø110 / Ø90 i 2 %: 5,22 / 3,0 l/s – đạt.",
+   "Nhánh 1 thiết bị: lavabo, sen, chậu, máy giặt Ø60 (lavabo đoạn trên sàn Ø42); bồn cầu Ø110 (TCVN 4474 bảng 1: xí d100, thiết bị rửa d40–50)."
+  ],
+  "do_doc": {
+   "quy_dinh_TCVN_4474": "tối thiểu: d100 (Ø110) 1,2 %; d75 (Ø90) 1,5 %; d50 (Ø60) 2,5 %; nước ngưng ≥ 1 %",
+   "dung": "Ø110 2 %; Ø90 2 %; Ø60 2,5–3 %; Ø27/Ø21 nước ngưng 1 %; máng xối 0,5 %",
+   "cao_do_ong_gop_tran_T1": {
+    "C-A-XI": "đáy +3,112 → +2,977, dài ngang 6,75 m",
+    "C-A-RUA": "đáy +3,060 → +2,923, dài ngang 6,83 m",
+    "C-1-XI": "đáy +3,120 → +3,009, dài ngang 5,54 m",
+    "C-1-RUA": "đáy +3,129 → +3,020, dài ngang 5,45 m",
+    "BR-BEP-A": "đáy +3,180 → +3,047, dài ngang 5,33 m",
+    "XI-VP": "đáy +3,299 → +3,278, dài ngang 1,01 m",
+    "RUA-VP-LAV": "đáy +3,286 → +3,235, dài ngang 2,03 m"
+   },
+   "cao_do_ong_gop_tran_T2": {
+    "T3D-RUA": "đáy +6,740 → +6,636, dài ngang 5,20 m",
+    "T3E-RUA": "đáy +6,635 → +6,560, dài ngang 3,73 m",
+    "T3G-BEP": "đáy +6,766 → +6,700, dài ngang 3,30 m",
+    "XI-E": "đáy +6,736 → +6,700, dài ngang 1,82 m",
+    "XI-D": "đáy +6,960 → +6,950, dài ngang 0,45 m",
+    "XI-G": "đáy +6,730 → +6,705, dài ngang 0,21 m"
+   },
+   "cao_do_ngam": {
+    "NGAM-XI": "đáy -0,406 → -0,440 (cổ hầm −0,44 / cổ hố ga −0,45)",
+    "NGAM-RUA": "đáy -0,351 → -0,440 (cổ hầm −0,44 / cổ hố ga −0,45)"
+   }
+  },
+  "khong_gian_tran": {
+   "T1": "đáy dầm T2 +3,25, mặt dưới sàn +3,50; ống góp đáy +2,92…+3,13 → đỉnh ≤ +3,22 khi qua dầm (dư ≥ 0,03); trần thả +2,80 chỉ ở vùng dịch vụ.",
+   "T2": "đáy dầm cũ +6,85, đáy sê nô +6,85 (WC VP), đáy dầm thép ≥ +6,90; ống T3 đáy +6,56…+6,84 → đỉnh ≤ +6,85; trần thả +6,50 (WC A, bếp A, bếp B, WC VP), trần VP +6,60."
+  },
+  "thong_hoi": {
+   "TH1": "Ø90, đầu ống +11,68 (mặt mái +10,97)",
+   "TH2": "Ø60, lên tại (0,34; −4,735), đầu ống +11,675 (mặt mái ≈ +10,97) [soát 24/11]",
+   "TH3": "Ø60, đoạn ngang trên trần WC G/E +10,12, đầu ống +12,02 (mặt mái tại P3 +11,32) [soát 24/11]",
+   "ghi_chu": "TCVN 4474 thường lấy ống thông hơi bằng ống đứng; Ø90 cho K1 (≈ 67 % tiết diện Ø110) là chọn của khái niệm vì hộp K1 T3 hẹp – nếu KS yêu cầu Ø110 thì hộp K1 T3 rộng thêm ≈ 3 cm. Ống xám G1/G2/G3 thông hơi bằng nhánh Ø60 nối vào TH1/TH2/TH3."
+  },
+  "ham_tu_hoai": {
+   "the_tich_uot_m3": 2.717,
+   "nguoi_tuong_duong": 19.4,
+   "chi_nuoc_den_m3": [
+    2.263,
+    3.039
+   ],
+   "neu_gop_nuoc_xam_m3": [
+    4.998,
+    7.617
+   ],
+   "moi_can_3_nguoi_m3": [
+    2.846,
+    3.822
+   ],
+   "cong_thuc": "W = Wn + Wc (TCVN 7957:2008 / TCVN 4474:1987): Wn = 1–2 ngày lưu nước; Wc = a·T·(100−W1)·b·c·N / ((100−W2)·1000), a 0,5 l/ng.ngđ (chỉ nước đen; 0,8 khi gộp nước xám), T 365 ngày, W1 95 %, W2 90 %, b 0,7, c 1,2",
+   "ket_luan": "Hầm 2,7 m³ đủ (sát) cho nước đen + hút bùn 12 tháng/lần; nước xám BẮT BUỘC đi riêng ra hố ga (G1 → NGAM-RUA). Mỗi căn 3 người → 2,8–3,8 m³: thêm bể 2 m³ hoặc hút 6 tháng/lần (sân sau không còn chỗ đặt bể – xem câu hỏi)."
+  },
+  "mua": {
+   "cuong_do": "q ≈ 500 l/s·ha (giả định của khái niệm cho Đà Nẵng)",
+   "mai_sau": {
+    "F_m2": 70.7,
+    "Q_l_s": 3.54,
+    "ong": "2 × Ø90",
+    "Q_moi_ong": 1.77
+   },
+   "mai_truoc": {
+    "F_m2": 57.8,
+    "Q_l_s": 2.89,
+    "ong": "2 × Ø90",
+    "Q_moi_ong": 1.45
+   },
+   "mai_D": {
+    "F_m2": 9.48,
+    "Q_l_s": 0.47,
+    "ong": "1 × Ø90"
+   },
+   "ban_cong_hanh_lang_T3": {
+    "F_m2": 12.1,
+    "ghi_chu": "mái che phía trên, chỉ nước hắt → 2 phễu Ø60"
+   },
+   "suc_chuyen_ong_dung_Ø90_l_s": 6.7,
+   "suc_chuyen_may_200x250_i0,5%_l_s": 25.0,
+   "ket_luan": "Mỗi ống Ø90 nhận ≤ 1,77 l/s (×1,5 vẫn ≤ 2,66) ≪ 6,7 l/s; máng (nước sâu 0,15) ≈ 25,0 l/s – dư; 2 ống/mái để còn 1 khi tắc."
+  },
+  "nuoc_ngung": "[soát 24/11] Ống nước ngưng do hệ ĐH vẽ (new_dh.json dx-dh-64…89, dàn lạnh đã dời); hệ thoát chỉ giữ điểm nhận (dx-thoat-190/192/194/196/198/200/202 = cổ phụ xi phông lavabo A, B, VP, D, E, chậu bếp G, phễu hở DP-TRUOC-2) và điểm đầu dàn. 9 000–18 000 BTU ≈ 1–2,2 L/h/dàn → Ø21 nhánh, Ø27 trục căn, dốc ≥ 1 %; luôn qua xi phông có nước (không nối thẳng ống thoát không bẫy).",
+  "self_check": {
+   "script": "mep/tools/dx_thoat_check.py",
+   "ket_qua": {
+    "A_va_cham_ket_cau_cua": [],
+    "B_qua_thiet_bi": [
+     "K1-G1 ↔ WC1-sen",
+     "K1-S1 ↔ WC1-sen",
+     "K3-G3 ↔ VP-vung-tam",
+     "K3-S3 ↔ VP-vung-tam",
+     "RUA-A-LAV ↔ A-vung-tam",
+     "RUA-A-LAV-S ↔ A-vung-tam",
+     "RUA-E-LAV ↔ E-bon-cau",
+     "RUA-E-LAV-S ↔ E-bon-cau",
+     "TH1 ↔ B-vung-tam",
+     "TH1 ↔ B-binh-nong",
+     "TH2 ↔ D-binh-nong"
+    ],
+    "C_ong_chong_ong": [],
+    "D_cham_he_khac": [
+     "K2-G2 ↔ gas G-A (khái niệm)",
+     "K2-S2 ↔ gas G-A (khái niệm)",
+     "T3D-RUA ↔ gas G-A (khái niệm)",
+     "TH1 ↔ gas G-B (khái niệm)",
+     "TH2 ↔ gas G-A (khái niệm)",
+     "XI-D ↔ gas G-A (khái niệm)"
+    ],
+    "E_xuyen_san": [],
+    "F_xuyen_mai": [],
+    "G_phong_ngu_server": [],
+    "H_do_doc": [],
+    "I_thiet_bi": {
+     "can_noi": 40,
+     "da_noi": 40,
+     "thieu": []
+    },
+    "J_ong_dung": {
+     "K1-S1": {
+      "xy": [
+       0.42,
+       -9.645
+      ],
+      "z": [
+       -0.41,
+       3.12
+      ],
+      "tang": [
+       "T1: ['T1-07 WC1']"
+      ]
+     },
+     "K1-G1": {
+      "xy": [
+       0.62,
+       -9.555
+      ],
+      "z": [
+       -0.35,
+       3.08
+      ],
+      "tang": [
+       "T1: ['T1-07 WC1']"
+      ]
+     },
+     "K2-S2": {
+      "xy": [
+       0.37,
+       -4.12
+      ],
+      "z": [
+       3.12,
+       6.95
+      ],
+      "tang": [
+       "T1: ['T1-09 Giặt – sấy']",
+       "T2: ['ngoài nhà / trong tường']"
+      ]
+     },
+     "K2-G2": {
+      "xy": [
+       0.53,
+       -4.12
+      ],
+      "z": [
+       3.13,
+       6.8
+      ],
+      "tang": [
+       "T1: ['T1-09 Giặt – sấy']",
+       "T2: ['T2-04 WC']"
+      ]
+     },
+     "K3-S3": {
+      "xy": [
+       7.1,
+       -9.63
+      ],
+      "z": [
+       3.11,
+       6.8
+      ],
+      "tang": [
+       "T1: ['T1-03 Phòng ăn']",
+       "T2: ['T2-11 WC']"
+      ]
+     },
+     "K3-G3": {
+      "xy": [
+       7.27,
+       -9.63
+      ],
+      "z": [
+       3.06,
+       6.78
+      ],
+      "tang": [
+       "T1: ['T1-03 Phòng ăn']",
+       "T2: ['T2-11 WC']"
+      ]
+     },
+     "TH1": {
+      "xy": [
+       0.42,
+       -9.645
+      ],
+      "z": [
+       3.12,
+       11.68
+      ],
+      "tang": [
+       "T1: ['T1-07 WC1']",
+       "T2: ['T2-08 WC']",
+       "T3: ['T3-07 Phòng ngủ E']"
+      ]
+     },
+     "TH2": {
+      "xy": [
+       0.34,
+       -4.735
+      ],
+      "z": [
+       7.0,
+       11.68
+      ],
+      "tang": [
+       "T2: ['T2-04 WC']",
+       "T3: ['T3-04 WC D']"
+      ]
+     },
+     "TH3": {
+      "xy": [
+       6.25,
+       -9.65
+      ],
+      "z": [
+       10.13,
+       12.02
+      ],
+      "tang": [
+       "T3: ['T3-08 WC E']"
+      ]
+     },
+     "DP-SAU-1": {
+      "xy": [
+       -0.3,
+       -0.22
+      ],
+      "z": [
+       -0.25,
+       10.53
+      ],
+      "tang": [
+       "T1: ['ngoài nhà / trong tường']",
+       "T2: ['ngoài nhà / trong tường']",
+       "T3: ['ngoài nhà / trong tường']"
+      ]
+     },
+     "DP-SAU-2": {
+      "xy": [
+       -0.3,
+       -9.6
+      ],
+      "z": [
+       -0.25,
+       10.53
+      ],
+      "tang": [
+       "T1: ['ngoài nhà / trong tường']",
+       "T2: ['ngoài nhà / trong tường']",
+       "T3: ['ngoài nhà / trong tường']"
+      ]
+     },
+     "DP-TRUOC-1": {
+      "xy": [
+       16.325,
+       -9.9
+      ],
+      "z": [
+       -0.35,
+       10.49
+      ],
+      "tang": [
+       "T1: ['T1-11 Sân vườn']",
+       "T2: ['ngoài nhà / trong tường']",
+       "T3: ['ngoài nhà / trong tường']"
+      ]
+     },
+     "DP-TRUOC-2": {
+      "xy": [
+       16.325,
+       -4.05
+      ],
+      "z": [
+       -0.35,
+       10.49
+      ],
+      "tang": [
+       "T1: ['T1-11 Sân vườn']",
+       "T2: ['ngoài nhà / trong tường']",
+       "T3: ['ngoài nhà / trong tường']"
+      ]
+     },
+     "DP-D": {
+      "xy": [
+       9.31,
+       -0.3
+      ],
+      "z": [
+       3.75,
+       10.86
+      ],
+      "tang": [
+       "T2: ['ngoài nhà / trong tường']",
+       "T3: ['ngoài nhà / trong tường']"
+      ]
+     },
+     "DPF-D": {
+      "xy": [
+       11.3,
+       -0.12
+      ],
+      "z": [
+       -0.35,
+       3.65
+      ],
+      "tang": [
+       "T1: ['T1-11 Sân vườn']"
+      ]
+     },
+     "RUA-BC-T3": {
+      "xy": [
+       15.2,
+       -9.86
+      ],
+      "z": [
+       3.65,
+       6.8
+      ],
+      "tang": [
+       "T2: ['T2-14 Lối đi trước văn p']"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "standards": [
+  "TCVN 4474:1987 Thoát nước bên trong – tiêu chuẩn thiết kế (cỡ ống, độ dốc, thông hơi ≥ 0,7 m trên mái, thông tắc, lưu lượng mưa)",
+  "TCVN 4513:1988 Cấp nước bên trong (lưu lượng q_c dùng trong q_th = q_c + q_dc,max)",
+  "TCVN 7957:2008 Thoát nước – mạng lưới và công trình bên ngoài (bể tự hoại, công thức thể tích)",
+  "TCVN 10334:2014 Bể tự hoại bê tông cốt thép đúc sẵn (khi bổ sung bể)",
+  "QCVN 06:2022/BXD An toàn cháy – chèn kín lỗ xuyên sàn/tường ngăn cháy",
+  "Nghị định 80/2014/NĐ-CP về thoát nước và xử lý nước thải (đấu nối hộ thoát nước, bể tự hoại)",
+  "EN 12056-2/-3:2000 (tham khảo – đương lượng DU, sức chuyển ống đứng/ống mưa)"
+ ],
+ "open_questions": [
+  {
+   "id": "TN-Q1",
+   "to": "Chủ nhà",
+   "q": "T3 về cùng trục WC1 (K1): ống căn D rơi qua hộp HG-AD trong WC A, ống E + G rơi qua hộp K3 trong WC VP, rồi đi ngang trần T1 về K1 – đồng ý? (Nếu không: thêm 1 ống đứng riêng từ góc 2/A xuống đất ở góc phòng ăn T1 → hầm tự hoại/hố ga – phải đục nền phòng ăn, bếp.)",
+   "status": "da_chot",
+   "answer": "ĐÃ CHỐT 24/11/2026 12:43Z – chủ nhà: \"tầng 3 xuống theo tầng 2\" → T3 về trục WC1 (K1) qua K2/K3 như đề xuất."
+  },
+  {
+   "id": "TN-Q2",
+   "to": "Chủ nhà",
+   "q": "Trần thả +2,80 ở WC1, dải bếp T1, dải hành lang, giặt–sấy, dải sân sau, dải 0,7 m trong phòng ăn sát tường trục 2 – đồng ý?",
+   "status": "da_chot",
+   "answer": "ĐÃ CHỐT 24/11/2026 14:57Z – chủ nhà: \"đập nền wc ok\" → trần thả +2,80 (WC1, dải bếp, hành lang, giặt–sấy, sân sau, dải phòng ăn) GIỮ – đã báo chủ nhà là bắt buộc với phương án 1 trục WC1, coi như chấp nhận."
+  },
+  {
+   "id": "TN-Q3",
+   "to": "Chủ nhà + KS M&E",
+   "q": "Nhánh xí WC VP nối vào thân ống rơi K3 ngay trên cút chân (+3,28): chấp nhận, hay nâng sàn WC VP 0,15 m để nối xa chân ống?"
+  },
+  {
+   "id": "TN-Q4",
+   "to": "KS kết cấu",
+   "q": "Lõi khoan thông hơi K2 (0,28; −4,83) chỉ cách mặt dầm D5/1* 0,04 m; cùng chỗ còn ống cấp A/D, gas A đi qua S-AD. Cho khoan không? Nếu không → van thông hơi AAV DN50 ở đầu K2 (trần WC A), bỏ ống TH2 lên mái."
+  },
+  {
+   "id": "TN-Q5",
+   "to": "KS kết cấu",
+   "q": "Duyệt 38 lõi khoan sàn (lo_khoan_san: 18 sàn T2, 20 sàn T3), trong đó 6 lỗ trên tấm ALC và 4 lỗ xuyên đáy sê nô (đo chiều dày đáy sê nô, lớp lấp 0,25 giả định)."
+  },
+  {
+   "id": "TN-Q6",
+   "to": "Chủ nhà",
+   "q": "Đập nền WC1 + dải bếp/hành lang T1 để thay 2 ống ngầm (Ø110 ≈ 1,7 m, Ø90 ≈ 4,4 m); ống thoát sàn WC1 cũ (thoat-8) cắt ngang tuyến xí mới phải đặt lại. Đồng ý? Mở nắp hầm tự hoại đo thực tế.",
+   "status": "da_chot",
+   "answer": "ĐÃ CHỐT 24/11/2026 14:57Z – chủ nhà: \"đập nền wc ok\" → đập nền WC1 + dải bếp/hành lang T1 để thay 2 ống ngầm (Ø110, Ø90), đặt lại ống thoát sàn WC1; mở nắp hầm tự hoại đo thực tế."
+  },
+  {
+   "id": "TN-Q7",
+   "to": "Chủ nhà",
+   "q": "Hầm tự hoại 2,7 m³ chỉ đủ khi mỗi căn 2 người + hút bùn 12 tháng. Nếu cho 3 người/căn: hút 6 tháng/lần hay làm thêm bể 2 m³ (sân sau không còn chỗ – có thể đặt ngoài tường hậu nếu phường cho)?",
+   "status": "cho_chu_nha_xac_nhan",
+   "answer": "CHỜ CHỦ NHÀ XÁC NHẬN 24/11/2026 14:57Z – chủ nhà: \"ok\" → chưa rõ 2 hay 3 người/căn – đã hỏi lại. Giữ thiết kế 2 người/căn + hầm 2,7 m³ hiện hữu + hút bùn 12 tháng/lần; KHÔNG thiết kế bể thêm cho tới khi chủ nhà xác nhận."
+  },
+  {
+   "id": "TN-Q8",
+   "to": "Chủ nhà + phường",
+   "q": "Ống mưa mái sau DP-SAU-1/2 ốp ngoài tường hậu (ngoài ranh x 0) xả ra mương sau; mưa sân trước: 2 điểm đấu nối cống khu đô thị (dưới cửa ngõ y −6,75 và cổng chính y −3,85) hay làm giếng thấm?",
+   "status": "da_chot",
+   "answer": "ĐÃ CHỐT 24/11/2026 14:57Z – chủ nhà: \"ok\" → DP-SAU-1/2 bắt mặt ngoài tường hậu, xả ra mương sau. Phần mưa sân trước chuyển sang TN-Q17.",
+   "con_lai": "phần \"phường\": ống ngoài ranh x 0 – xác nhận khi xin phép sửa chữa; cao độ đất ngoài tường hậu vẫn phải đo (TN-Q15)"
+  },
+  {
+   "id": "TN-Q9",
+   "to": "Chủ nhà",
+   "q": "Dời DP-TRUOC-1 về y −9,90 (sát ranh A, ngoài thang sắt) và DP-SAU-1 về y −0,22 – được không?",
+   "ghi_chu": "24/11: chủ nhà đã đồng ý DP-SAU-1/2 ngoài tường hậu (TN-Q8); vị trí y −0,22 của DP-SAU-1 và DP-TRUOC-1 vẫn chờ."
+  },
+  {
+   "id": "TN-Q10",
+   "to": "Chủ nhà",
+   "q": "Vách kính phòng họp VP (T2-W23): phần kính trên trần thả (+6,60…+6,87) thay bằng tấm bịt để luồn ống nước ngưng cassette – hoặc bơm nước ngưng riêng về phễu cũ thoat-33?"
+  },
+  {
+   "id": "TN-Q11",
+   "to": "Chủ nhà",
+   "q": "Lavabo A: ống Ø42 đi trong lớp cán sàn WC A (≥ 50 mm) chui dưới chân vách kính tắm về lỗ (1,55; −4,15); lavabo E: hộp ốp chân tường 80×80 dọc tường x 6,62 – chấp nhận?"
+  },
+  {
+   "id": "TN-Q12",
+   "to": "Chủ nhà",
+   "q": "Đặt bẫy mỡ dưới 5 chậu bếp cho thuê (A, B, D, E, G) và van thông hơi AAV dưới chậu A?"
+  },
+  {
+   "id": "TN-Q13",
+   "to": "Chủ nhà",
+   "q": "Thêm phễu thu hành lang T3 (15,55; −4,45) xả vào DP-TRUOC-2 để không phải cán sàn ALC chênh ≈ 0,13 m về 1 phễu ở ban công?"
+  },
+  {
+   "id": "TN-Q14",
+   "to": "Chủ nhà",
+   "q": "Bình nóng lạnh WC B dời ≈ 0,1 m cho ống thông hơi TH1 (Ø90) đi qua hộp K1 T2 (khái niệm Q3)."
+  },
+  {
+   "id": "TN-Q15",
+   "to": "Thợ / KS M&E",
+   "q": "Dò chân ống TM 4/A (thoat-37) và đường nối phễu lối đi thoat-32 → TM 4/B; dò cao độ đất ngoài tường hậu và đáy mương sau."
+  },
+  {
+   "id": "TN-Q16",
+   "to": "PC07 / KS M&E",
+   "q": "Có yêu cầu vòng chặn cháy (fire collar) cho ống uPVC Ø90–Ø110 xuyên sàn giữa các căn không?"
+  },
+  {
+   "id": "TN-Q17",
+   "to": "Chủ nhà + phường",
+   "q": "Mưa sân trước: 2 điểm đấu nối cống khu đô thị (dưới cửa ngõ y −6,75 và cổng chính y −3,85) hay làm giếng thấm? (tách từ TN-Q8)"
+  }
+ ],
+ "items": [
+  {
+   "id": "dx-thoat-1",
+   "ref": "K1-S1",
+   "kind": "riser",
+   "type": "ong_thoat_xi",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.42,
+     -9.645,
+     -0.406
+    ],
+    [
+     0.42,
+     -9.645,
+     3.12
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống đứng xí S1 (K1) uPVC Ø110 – THAY TP1 D90",
+   "connects_to": [
+    "thoat-38",
+    "dx-thoat-7",
+    "dx-thoat-9",
+    "dx-thoat-55",
+    "dx-thoat-45"
+   ],
+   "circuit": null,
+   "note": "Trục K1 góc 1*/A trong hộp WC1 (T1). Nhận C-A-XI (bồn cầu B, VP, E, G) và C-1-XI (bồn cầu A, D) ở trần T1 rồi xuống −0,41 → ống ngầm → hầm tự hoại. Thay ống TP1 D90 cũ (thoat-38): 6 bồn cầu ≈ 2,5 l/s, D90 cũ không đủ. Vị trí tinh chỉnh từ (0,42; −9,68) của khái niệm. [soát ướt 24/11] Đỉnh S1: C-A-XI và C-1-XI vào ống đứng gần cùng cao độ (+2,98/+3,01) từ 2 phía đối nhau → dùng chạc Y kép Ø110 (2 nhánh 45° đối xứng), không dùng 2 chạc rời. [soát ướt 24/11] connects_to thoat-38/39/40 (HS2023) = ống bị THAY, vị trí mới lệch 0,19–0,44 m; điểm nối thật với hiện trạng là hầm tự hoại / hố ga qua NGAM-XI / NGAM-RUA mới.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-2",
+   "ref": "K1-G1",
+   "kind": "riser",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.62,
+     -9.555,
+     -0.351
+    ],
+    [
+     0.62,
+     -9.555,
+     3.08
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống đứng nước xám G1 (K1) uPVC Ø90 – THAY TB1 D60",
+   "connects_to": [
+    "thoat-39",
+    "dx-thoat-8",
+    "dx-thoat-10",
+    "dx-thoat-56",
+    "dx-thoat-46"
+   ],
+   "circuit": null,
+   "note": "Nhận C-A-RUA + C-1-RUA (tắm, lavabo, bếp, máy giặt của A, B, VP, D, E, G) → ống ngầm → hố ga (KHÔNG vào hầm tự hoại). Đặt phía đông-bắc S1 để ống góp xí C-A-XI đi phía nam qua được (khái niệm cũ: C-A-XI cắt ngang ống xám). [soát ướt 24/11] connects_to thoat-38/39/40 (HS2023) = ống bị THAY, vị trí mới lệch 0,19–0,44 m; điểm nối thật với hiện trạng là hầm tự hoại / hố ga qua NGAM-XI / NGAM-RUA mới.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-3",
+   "ref": "K2-S2",
+   "kind": "riser",
+   "type": "ong_thoat_xi",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.37,
+     -4.12,
+     3.12
+    ],
+    [
+     0.37,
+     -4.12,
+     6.95
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống rơi xí K2 uPVC Ø110 (căn D)",
+   "connects_to": [
+    "dx-thoat-24",
+    "dx-thoat-9",
+    "dx-thoat-47",
+    "dx-thoat-59"
+   ],
+   "circuit": null,
+   "note": "Trong hộp HG-AD (WC A, T2) 0,45 × 0,25; đầu trên +6,95 (trần WC A) nhận bồn cầu D; chân +3,12 (trần giặt–sấy T1) rẽ 2 chếch 45° thành C-1-XI. Không xuống đất.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-4",
+   "ref": "K2-G2",
+   "kind": "riser",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.53,
+     -4.12,
+     3.129
+    ],
+    [
+     0.53,
+     -4.12,
+     6.8
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống rơi nước xám K2 uPVC Ø90 (căn D)",
+   "connects_to": [
+    "dx-thoat-26",
+    "dx-thoat-25",
+    "dx-thoat-10",
+    "dx-thoat-48",
+    "dx-thoat-60"
+   ],
+   "circuit": null,
+   "note": "Đầu trên nhận phễu sen D (rơi thẳng) + ống góp T3D-RUA (bếp, máy giặt, lavabo D); chân +3,13 thành C-1-RUA.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-5",
+   "ref": "K3-S3",
+   "kind": "riser",
+   "type": "ong_thoat_xi",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     7.1,
+     -9.63,
+     3.112
+    ],
+    [
+     7.1,
+     -9.63,
+     6.8
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống rơi xí K3 uPVC Ø110 (căn E, G + nhánh VP)",
+   "connects_to": [
+    "dx-thoat-31",
+    "dx-thoat-38",
+    "dx-thoat-21",
+    "dx-thoat-7",
+    "dx-thoat-49",
+    "dx-thoat-61"
+   ],
+   "circuit": null,
+   "note": "Hộp K3 0,50 × 0,32 góc khu tắm WC VP (chỗ ống C1 + TM 2/A cũ). Đầu +6,80 ngay dưới đáy sê nô cũ (+6,85); chân +3,11 rẽ thành C-A-XI. Nhánh xí WC VP nối Y 45° vào thân ống ở +3,28 (sát chân ống – xem câu hỏi). [soát ướt 24/11] Đỉnh S3: XI-E (+6,70) và XI-G (+6,705) vào cùng cao độ từ 2 phía + thông hơi TH3 ra ngang ở +6,78 → chạc Y kép Ø110 + tê thông hơi Ø110×60 đặt ngay dưới đáy sê nô (khoảng trống +6,50…+6,85 = 0,35 m – vừa đủ, KS M&E kiểm chiều cao phụ kiện).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-6",
+   "ref": "K3-G3",
+   "kind": "riser",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     7.27,
+     -9.63,
+     3.06
+    ],
+    [
+     7.27,
+     -9.63,
+     6.78
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống rơi nước xám K3 uPVC Ø90 (căn E, G + VP)",
+   "connects_to": [
+    "dx-thoat-32",
+    "dx-thoat-40",
+    "dx-thoat-22",
+    "dx-thoat-8",
+    "dx-thoat-50",
+    "dx-thoat-62"
+   ],
+   "circuit": null,
+   "note": "Nhận T3E-RUA (E + sen G) từ phía bắc, T3G-BEP (bếp, máy giặt, lavabo G) từ phía đông; chân +3,06 thành C-A-RUA.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-7",
+   "ref": "C-A-XI",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     7.1,
+     -9.63,
+     3.112
+    ],
+    [
+     6.55,
+     -9.62,
+     3.101
+    ],
+    [
+     2.0,
+     -9.62,
+     3.01
+    ],
+    [
+     1.0,
+     -9.62,
+     2.99
+    ],
+    [
+     0.85,
+     -9.725,
+     2.986
+    ],
+    [
+     0.5,
+     -9.725,
+     2.979
+    ],
+    [
+     0.42,
+     -9.645,
+     2.977
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống góp xí C-A uPVC Ø110 i=2% (trần T1)",
+   "connects_to": [
+    "dx-thoat-5",
+    "dx-thoat-16",
+    "dx-thoat-1"
+   ],
+   "circuit": null,
+   "note": "Trần thả +2,80 dải sát tường trục A: phòng ăn (x 6,88–7,60) → luồn dưới dầm D3/2 → trần bếp T1 → luồn dưới D3/1 → WC1; đoạn cuối lệch về y −9,725 để đi phía nam ống xám G1 rồi vào S1. Đỉnh ống dưới đáy dầm +3,25 ở mọi chỗ qua dầm.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-8",
+   "ref": "C-A-RUA",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     7.27,
+     -9.63,
+     3.06
+    ],
+    [
+     7.2,
+     -9.42,
+     3.055
+    ],
+    [
+     6.55,
+     -9.42,
+     3.042
+    ],
+    [
+     2.0,
+     -9.42,
+     2.951
+    ],
+    [
+     0.9,
+     -9.42,
+     2.929
+    ],
+    [
+     0.62,
+     -9.555,
+     2.923
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống góp nước xám C-A uPVC Ø90 i=2% (trần T1)",
+   "connects_to": [
+    "dx-thoat-6",
+    "dx-thoat-11",
+    "dx-thoat-19",
+    "dx-thoat-20",
+    "dx-thoat-2"
+   ],
+   "circuit": null,
+   "note": "Song song C-A-XI, cách 0,20 m (y −9,42); nhận nhánh bếp A, chậu + máy giặt B rơi thẳng từ trên; cuối vào G1 từ phía đông.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-9",
+   "ref": "C-1-XI",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.37,
+     -4.12,
+     3.12
+    ],
+    [
+     0.33,
+     -4.6,
+     3.11
+    ],
+    [
+     0.33,
+     -9.4,
+     3.014
+    ],
+    [
+     0.42,
+     -9.645,
+     3.009
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống góp xí C-1* uPVC Ø110 i=2% (trần T1)",
+   "connects_to": [
+    "dx-thoat-3",
+    "dx-thoat-12",
+    "dx-thoat-1"
+   ],
+   "circuit": null,
+   "note": "Dọc tường trục 1* (x 0,33): trần giặt–sấy → luồn dưới dầm D1/B → dải trần sân sau → WC1 → S1.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-10",
+   "ref": "C-1-RUA",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.53,
+     -4.12,
+     3.129
+    ],
+    [
+     0.55,
+     -4.6,
+     3.119
+    ],
+    [
+     0.55,
+     -9.35,
+     3.024
+    ],
+    [
+     0.62,
+     -9.555,
+     3.02
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống góp nước xám C-1* uPVC Ø90 i=2% (trần T1)",
+   "connects_to": [
+    "dx-thoat-4",
+    "dx-thoat-13",
+    "dx-thoat-17",
+    "dx-thoat-18",
+    "dx-thoat-2"
+   ],
+   "circuit": null,
+   "note": "Song song C-1-XI (x 0,55).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-11",
+   "ref": "BR-BEP-A",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     6.4,
+     -4.15,
+     3.6
+    ],
+    [
+     6.4,
+     -4.15,
+     3.181
+    ],
+    [
+     6.55,
+     -4.3,
+     3.175
+    ],
+    [
+     6.55,
+     -9.42,
+     3.047
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Nhánh bếp A uPVC Ø60 i=2,5% (trần hành lang T1)",
+   "connects_to": [
+    "A-chau",
+    "dx-thoat-86",
+    "dx-thoat-54",
+    "dx-thoat-8"
+   ],
+   "circuit": null,
+   "note": "Khái niệm ghi 2 % < 2,5 % tối thiểu cho Ø60 → dùng 2,5 % và hạ điểm nối vào C-A-RUA (đáy +3,05) để đỉnh ống vẫn dưới dầm D1/B (+3,21 < +3,25). Nhánh dài 5,3 m → van thông hơi AAV dưới chậu A. [soát ướt 24/11] Đoạn chuyển hướng đầu nâng 1 mm → dốc 2,8 % (trước 2,36 %).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     6.4,
+     -4.15,
+     3.6
+    ],
+    [
+     6.4,
+     -4.15,
+     3.18
+    ],
+    [
+     6.55,
+     -4.3,
+     3.175
+    ],
+    [
+     6.55,
+     -9.42,
+     3.047
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-12",
+   "ref": "XI-A",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.45,
+     -4.42,
+     3.6
+    ],
+    [
+     0.45,
+     -4.42,
+     3.26
+    ],
+    [
+     0.346,
+     -4.411,
+     3.144
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống xả bồn cầu A uPVC Ø110",
+   "connects_to": [
+    "A-bon-cau",
+    "dx-thoat-9"
+   ],
+   "circuit": null,
+   "note": "Lõi khoan sàn T2 (0,45; −4,42) ngay dưới bồn cầu; chếch 45° vào đỉnh C-1-XI trên trần giặt–sấy. [soát ướt 24/11] XI-A nối vào C-1-XI chỉ cách chân ống rơi K2 ≈ 0,3 m (vùng áp dư khi bồn cầu D xả) → KS M&E cân nhắc dời điểm nối ≥ 0,75 m hạ lưu (y ≈ −4,85, đi trên C-1-RUA) hoặc dùng ống thông hơi nhánh.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-13",
+   "ref": "RUA-A-SEN",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     1.25,
+     -4.45,
+     3.6
+    ],
+    [
+     1.25,
+     -4.45,
+     3.237
+    ],
+    [
+     1.1,
+     -4.55,
+     3.2325
+    ],
+    [
+     0.65,
+     -4.55,
+     3.22
+    ],
+    [
+     0.548,
+     -4.55,
+     3.15
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống thoát phễu sen A uPVC Ø60 i=3%",
+   "connects_to": [
+    "A-vung-tam",
+    "dx-thoat-70",
+    "dx-thoat-15",
+    "dx-thoat-10"
+   ],
+   "circuit": null,
+   "note": "Phễu (1,25; −4,45) khoan sàn → trần giặt–sấy → C-1-RUA. Nhận cả lavabo A. [soát ướt 24/11] Nâng 1,5 mm → các đoạn ≥ 2,5 % (trước 2,44 %).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     1.25,
+     -4.45,
+     3.6
+    ],
+    [
+     1.25,
+     -4.45,
+     3.236
+    ],
+    [
+     1.1,
+     -4.55,
+     3.231
+    ],
+    [
+     0.65,
+     -4.55,
+     3.22
+    ],
+    [
+     0.548,
+     -4.55,
+     3.15
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-14",
+   "ref": "RUA-A-LAV-S",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     2.07,
+     -3.95,
+     4.05
+    ],
+    [
+     2.07,
+     -3.95,
+     3.7
+    ],
+    [
+     2.07,
+     -3.84,
+     3.69
+    ],
+    [
+     1.55,
+     -3.84,
+     3.665
+    ],
+    [
+     1.55,
+     -3.9,
+     3.64
+    ],
+    [
+     1.55,
+     -4.06,
+     3.615
+    ]
+   ],
+   "d_mm": 42,
+   "label": "Ống lavabo A Ø42 trong rãnh tường T2-W07a + 0,16 m trong lớp cán sàn tắm",
+   "connects_to": [
+    "A-lavabo",
+    "dx-thoat-80",
+    "dx-thoat-15"
+   ],
+   "circuit": null,
+   "note": "Lavabo A nằm trên PN3 T1 → lõi khoan dời về (1,55; −4,15) (khái niệm); ống Ø42 đi trong lớp cán dốc sàn WC (dày ≥ 50) chui dưới chân vách kính T2-G04. [soát ướt 24/11] Đi trong rãnh tường T2-W07a (y −3,84, sau mép vách kính) tới x 1,55 rồi xuống lõi (1,55; −4,06): không còn chui dưới chân vách kính T2-G04; đoạn trong lớp cán sàn khu tắm chỉ 0,16 m (trước 0,56 m chéo qua chân kính).",
+   "uncertain": true,
+   "pts_truoc_soat": [
+    [
+     2.07,
+     -3.95,
+     4.05
+    ],
+    [
+     2.07,
+     -3.95,
+     3.625
+    ],
+    [
+     1.55,
+     -4.15,
+     3.61
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-15",
+   "ref": "RUA-A-LAV",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     1.55,
+     -4.06,
+     3.615
+    ],
+    [
+     1.55,
+     -4.06,
+     3.3
+    ],
+    [
+     1.1,
+     -4.55,
+     3.241
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống lavabo A uPVC Ø60 (trần giặt–sấy)",
+   "connects_to": [
+    "dx-thoat-14",
+    "dx-thoat-13"
+   ],
+   "circuit": null,
+   "note": "Không đi trên trần PN3 (x ≥ 1,82). [soát ướt 24/11] Theo lõi mới (1,55; −4,06).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     1.55,
+     -4.15,
+     3.61
+    ],
+    [
+     1.55,
+     -4.15,
+     3.3
+    ],
+    [
+     1.1,
+     -4.55,
+     3.241
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-16",
+   "ref": "XI-B",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     1.4,
+     -9.45,
+     3.6
+    ],
+    [
+     1.4,
+     -9.45,
+     3.1
+    ],
+    [
+     1.4,
+     -9.62,
+     3.028
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống xả bồn cầu B uPVC Ø110",
+   "connects_to": [
+    "B-bon-cau",
+    "dx-thoat-7"
+   ],
+   "circuit": null,
+   "note": "Rơi tới +3,10 (trên đỉnh C-A-RUA +3,03) rồi chếch 45° vào đỉnh C-A-XI trên trần WC1.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-17",
+   "ref": "RUA-B-SEN",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.6,
+     -9.42,
+     3.6
+    ],
+    [
+     0.6,
+     -9.42,
+     3.2
+    ],
+    [
+     0.577,
+     -9.428,
+     3.052
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống thoát phễu sen B uPVC Ø60",
+   "connects_to": [
+    "B-vung-tam",
+    "dx-thoat-71",
+    "dx-thoat-10"
+   ],
+   "circuit": null,
+   "note": "Phễu ngoài hộp K1 (cách 0,13); rơi thẳng vào đỉnh C-1-RUA.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-18",
+   "ref": "RUA-B-LAV",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.45,
+     -8.4,
+     4.05
+    ],
+    [
+     0.45,
+     -8.4,
+     3.22
+    ],
+    [
+     0.55,
+     -8.4,
+     3.073
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống lavabo B uPVC Ø60",
+   "connects_to": [
+    "B-lavabo",
+    "dx-thoat-81",
+    "dx-thoat-10"
+   ],
+   "circuit": null,
+   "note": "Lõi ngay dưới lavabo; ống đi giữa C-1-XI và C-1-RUA rồi chếch vào C-1-RUA.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-19",
+   "ref": "RUA-B-BEP",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     2.9,
+     -9.55,
+     4.05
+    ],
+    [
+     2.9,
+     -9.42,
+     3.62
+    ],
+    [
+     2.9,
+     -9.42,
+     2.999
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống chậu bếp B uPVC Ø60 (qua tấm ALC lấp ô thang)",
+   "connects_to": [
+    "B-chau",
+    "dx-thoat-87",
+    "dx-thoat-8"
+   ],
+   "circuit": null,
+   "note": "Lõi dời từ (2,90; −9,60) của khái niệm về y −9,42: chỗ cũ nằm ngay trên ống xí C-A-XI; chỗ mới rơi thẳng vào C-A-RUA. Khoan tấm ALC theo NSX, tránh OT2/OT3.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-20",
+   "ref": "RUA-B-MG",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     4.1,
+     -9.42,
+     3.6
+    ],
+    [
+     4.1,
+     -9.42,
+     3.023
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống phễu máy giặt B uPVC Ø60 (qua tấm ALC)",
+   "connects_to": [
+    "B-may-giat",
+    "dx-thoat-76",
+    "dx-thoat-8"
+   ],
+   "circuit": null,
+   "note": "Lõi dời về y −9,42 như chậu B.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-21",
+   "ref": "XI-VP",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.1,
+     -8.62,
+     3.6
+    ],
+    [
+     7.1,
+     -8.62,
+     3.299
+    ],
+    [
+     7.1,
+     -9.56,
+     3.28
+    ],
+    [
+     7.1,
+     -9.63,
+     3.278
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống xả bồn cầu VP uPVC Ø110 i=2% (hộp trần phòng ăn)",
+   "connects_to": [
+    "VP-bon-cau",
+    "dx-thoat-5"
+   ],
+   "circuit": null,
+   "note": "Qua TRÊN C-A-RUA (+3,28 > đỉnh +3,14) rồi Y 45° vào thân S3 ở +3,28 – sát chân ống (cút chân +3,11…+3,22).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-22",
+   "ref": "RUA-VP-LAV",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.05,
+     -7.75,
+     4.05
+    ],
+    [
+     7.05,
+     -7.75,
+     3.2875
+    ],
+    [
+     7.36,
+     -8.05,
+     3.276
+    ],
+    [
+     7.36,
+     -9.4,
+     3.2415
+    ],
+    [
+     7.27,
+     -9.63,
+     3.235
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống lavabo VP uPVC Ø60 i=2,5% (hộp trần phòng ăn)",
+   "connects_to": [
+    "VP-lavabo",
+    "dx-thoat-82",
+    "dx-thoat-23",
+    "dx-thoat-6"
+   ],
+   "circuit": null,
+   "note": "Dải trần 0,7 m sát tường trục 2 trong phòng ăn T1; vào G3 phía trên C-A-RUA. [soát ướt 24/11] Nâng 1–2 mm → các đoạn ≥ 2,5 % (trước 2,43 %).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     7.05,
+     -7.75,
+     4.05
+    ],
+    [
+     7.05,
+     -7.75,
+     3.286
+    ],
+    [
+     7.36,
+     -8.05,
+     3.275
+    ],
+    [
+     7.36,
+     -9.4,
+     3.241
+    ],
+    [
+     7.27,
+     -9.63,
+     3.235
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-23",
+   "ref": "RUA-VP-SEN",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.55,
+     -9.4,
+     3.6
+    ],
+    [
+     7.55,
+     -9.4,
+     3.27
+    ],
+    [
+     7.36,
+     -9.4,
+     3.251
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống thoát phễu sen VP uPVC Ø60",
+   "connects_to": [
+    "VP-vung-tam",
+    "dx-thoat-72",
+    "dx-thoat-22"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-24",
+   "ref": "XI-D",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.56,
+     -4.645,
+     7.2
+    ],
+    [
+     0.56,
+     -4.645,
+     6.96
+    ],
+    [
+     0.45,
+     -4.3,
+     6.955
+    ],
+    [
+     0.37,
+     -4.12,
+     6.95
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống xả bồn cầu D uPVC Ø110 (trần WC A)",
+   "connects_to": [
+    "D-bon-cau",
+    "dx-thoat-3"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi sàn mái cũ (0,56; −4,645); không nâng sàn WC D. [soát ướt 24/11] Lỗ xả bồn cầu D dời (0,43; −4,55) → (0,56; −4,645) = trục bồn cầu D (x 0,38–0,74 → tâm 0,56), tâm xả 305 mm từ mặt tường T3-W10; chỗ cũ lệch tâm 0,13 m (phải dùng cút lệch tâm).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.43,
+     -4.55,
+     7.2
+    ],
+    [
+     0.43,
+     -4.55,
+     6.96
+    ],
+    [
+     0.45,
+     -4.3,
+     6.955
+    ],
+    [
+     0.37,
+     -4.12,
+     6.95
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-25",
+   "ref": "RUA-D-SEN",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.55,
+     -4.05,
+     7.2
+    ],
+    [
+     0.55,
+     -4.05,
+     6.86
+    ],
+    [
+     0.53,
+     -4.12,
+     6.8
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống thoát phễu sen D uPVC Ø60",
+   "connects_to": [
+    "D-tam",
+    "dx-thoat-73",
+    "dx-thoat-4"
+   ],
+   "circuit": null,
+   "note": "Rơi thẳng vào đỉnh ống xám G2 trong hộp HG-AD.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-26",
+   "ref": "T3D-RUA",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     5.25,
+     -4.72,
+     6.74
+    ],
+    [
+     4.6,
+     -4.72,
+     6.727
+    ],
+    [
+     2.0,
+     -4.75,
+     6.675
+    ],
+    [
+     1.55,
+     -4.75,
+     6.666
+    ],
+    [
+     0.7,
+     -4.75,
+     6.649
+    ],
+    [
+     0.53,
+     -4.12,
+     6.636
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống góp nước xám căn D uPVC Ø90 i=2% (trần thả +6,50 bếp A + WC A)",
+   "connects_to": [
+    "dx-thoat-27",
+    "dx-thoat-28",
+    "dx-thoat-30",
+    "dx-thoat-4"
+   ],
+   "circuit": null,
+   "note": "Dải trần sát tường trục B trong bếp A; luồn dưới dầm D3/1 (đỉnh ống +6,77 < +6,85).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-27",
+   "ref": "RUA-D-MG",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     5.25,
+     -4.72,
+     7.2
+    ],
+    [
+     5.25,
+     -4.72,
+     6.74
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống phễu máy giặt D uPVC Ø60",
+   "connects_to": [
+    "D-may-giat",
+    "dx-thoat-77",
+    "dx-thoat-26"
+   ],
+   "circuit": null,
+   "note": "Đầu ống góp T3D-RUA; có đầu thông tắc.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-28",
+   "ref": "RUA-D-BEP",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     4.6,
+     -4.64,
+     7.65
+    ],
+    [
+     4.6,
+     -4.72,
+     7.25
+    ],
+    [
+     4.6,
+     -4.72,
+     6.757
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống chậu bếp D uPVC Ø60",
+   "connects_to": [
+    "D-chau-rua",
+    "dx-thoat-88",
+    "dx-thoat-26"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-29",
+   "ref": "RUA-D-LAV-S",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     1.88,
+     -4.75,
+     7.65
+    ],
+    [
+     1.88,
+     -4.75,
+     7.26
+    ],
+    [
+     1.55,
+     -4.7,
+     7.25
+    ]
+   ],
+   "d_mm": 42,
+   "label": "Ống lavabo D Ø42 trong tủ lavabo",
+   "connects_to": [
+    "D-lavabo",
+    "dx-thoat-83",
+    "dx-thoat-30"
+   ],
+   "circuit": null,
+   "note": "Lõi dời về x 1,55 để tránh dầm D3/1 (x 1,70–1,90).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-30",
+   "ref": "RUA-D-LAV",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     1.55,
+     -4.7,
+     7.25
+    ],
+    [
+     1.55,
+     -4.7,
+     6.8
+    ],
+    [
+     1.55,
+     -4.75,
+     6.696
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống lavabo D uPVC Ø60 (trần WC A)",
+   "connects_to": [
+    "dx-thoat-29",
+    "dx-thoat-26"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-31",
+   "ref": "XI-E",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.31,
+     -8.6,
+     7.2
+    ],
+    [
+     6.31,
+     -8.6,
+     6.736
+    ],
+    [
+     6.31,
+     -9.63,
+     6.716
+    ],
+    [
+     7.1,
+     -9.63,
+     6.7
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống xả bồn cầu E uPVC Ø110 i=2% (trần bếp B)",
+   "connects_to": [
+    "E-bon-cau",
+    "dx-thoat-5"
+   ],
+   "circuit": null,
+   "note": "Lõi (6,31; −8,60) phía nam dầm D7/−8,15; đi dọc x 6,31 rồi dọc y −9,63 luồn dưới dầm D3/2 (đỉnh +6,82 < +6,85) vào S3. Khái niệm cho XI-E và ống xám E chung điểm (6,55; −9,40) → tách tuyến.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-32",
+   "ref": "T3E-RUA",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     4.85,
+     -8.4,
+     6.635
+    ],
+    [
+     4.85,
+     -9.3,
+     6.617
+    ],
+    [
+     7.33,
+     -9.3,
+     6.567
+    ],
+    [
+     7.33,
+     -9.56,
+     6.562
+    ],
+    [
+     7.27,
+     -9.63,
+     6.56
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống góp nước xám căn E uPVC Ø90 i=2% (trần thả bếp B → trần WC VP)",
+   "connects_to": [
+    "dx-thoat-33",
+    "dx-thoat-34",
+    "dx-thoat-35",
+    "dx-thoat-37",
+    "dx-thoat-39",
+    "dx-thoat-6"
+   ],
+   "circuit": null,
+   "note": "Dọc y −9,30, chui DƯỚI ống xí XI-E tại x 6,31 (đỉnh +6,68 < đáy +6,72), dưới dầm D3/2, vào trần WC VP rồi vào G3 từ phía bắc. Đáy cuối +6,56 > trần thả +6,50.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-33",
+   "ref": "RUA-E-BEP",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     4.88,
+     -8.35,
+     7.65
+    ],
+    [
+     4.85,
+     -8.4,
+     7.25
+    ],
+    [
+     4.85,
+     -8.4,
+     6.635
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống chậu bếp E uPVC Ø60",
+   "connects_to": [
+    "E-chau",
+    "dx-thoat-89",
+    "dx-thoat-32"
+   ],
+   "circuit": null,
+   "note": "Đầu ống góp, có đầu thông tắc.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-34",
+   "ref": "RUA-E-MG",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     4.85,
+     -9.5,
+     7.2
+    ],
+    [
+     4.85,
+     -9.5,
+     6.72
+    ],
+    [
+     4.85,
+     -9.3,
+     6.647
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống phễu máy giặt E uPVC Ø60",
+   "connects_to": [
+    "E-may-giat",
+    "dx-thoat-78",
+    "dx-thoat-32"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-35",
+   "ref": "RUA-E-SEN",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     5.6,
+     -9.5,
+     7.2
+    ],
+    [
+     5.6,
+     -9.5,
+     6.72
+    ],
+    [
+     5.6,
+     -9.3,
+     6.632
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống thoát phễu sen E uPVC Ø60",
+   "connects_to": [
+    "E-tam",
+    "dx-thoat-74",
+    "dx-thoat-32"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-36",
+   "ref": "RUA-E-LAV-S",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.43,
+     -7.75,
+     7.65
+    ],
+    [
+     6.43,
+     -7.75,
+     7.28
+    ],
+    [
+     6.62,
+     -7.8,
+     7.275
+    ],
+    [
+     6.62,
+     -8.3,
+     7.262
+    ],
+    [
+     6.4,
+     -8.4,
+     7.255
+    ]
+   ],
+   "d_mm": 42,
+   "label": "Ống lavabo E Ø42 hộp ốp chân tường",
+   "connects_to": [
+    "E-lavabo",
+    "dx-thoat-84",
+    "dx-thoat-37"
+   ],
+   "circuit": null,
+   "note": "Lavabo E nằm phía bắc dầm D7/−8,15 (trên khách B) → lõi dời về (6,40; −8,40) (khái niệm); ống đi hộp ốp gạch chân tường x 6,62, sát mép bồn cầu E.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-thoat-37",
+   "ref": "RUA-E-LAV",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.4,
+     -8.4,
+     7.255
+    ],
+    [
+     6.4,
+     -8.4,
+     6.666
+    ],
+    [
+     6.47,
+     -8.5,
+     6.662
+    ],
+    [
+     6.47,
+     -9.2,
+     6.644
+    ],
+    [
+     6.47,
+     -9.3,
+     6.614
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống lavabo E uPVC Ø60 (trần bếp B)",
+   "connects_to": [
+    "dx-thoat-36",
+    "dx-thoat-32"
+   ],
+   "circuit": null,
+   "note": "Song song XI-E (x 6,47 / 6,31). [soát ướt 24/11] Nâng 1 mm → 3,3 % (trước 2,46 %).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     6.4,
+     -8.4,
+     7.255
+    ],
+    [
+     6.4,
+     -8.4,
+     6.665
+    ],
+    [
+     6.47,
+     -8.5,
+     6.662
+    ],
+    [
+     6.47,
+     -9.2,
+     6.644
+    ],
+    [
+     6.47,
+     -9.3,
+     6.614
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-38",
+   "ref": "XI-G",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.2,
+     -9.45,
+     7.2
+    ],
+    [
+     7.2,
+     -9.45,
+     6.73
+    ],
+    [
+     7.1,
+     -9.63,
+     6.705
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống xả bồn cầu G uPVC Ø110 (xuyên đáy sê nô)",
+   "connects_to": [
+    "G-bon-cau",
+    "dx-thoat-5"
+   ],
+   "circuit": null,
+   "note": "Khoan đáy sê nô cũ ngay dưới bồn cầu G; đoạn ngang nằm DƯỚI đáy sê nô (+6,85) trong trần WC VP – khái niệm để +6,95 (trong lớp đáy sê nô).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-39",
+   "ref": "RUA-G-SEN",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.15,
+     -8.7,
+     7.2
+    ],
+    [
+     7.15,
+     -8.7,
+     6.636
+    ],
+    [
+     7.33,
+     -8.88,
+     6.628
+    ],
+    [
+     7.33,
+     -9.25,
+     6.617
+    ],
+    [
+     7.33,
+     -9.3,
+     6.597
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống thoát phễu sen G uPVC Ø60 i=3% (trần WC VP)",
+   "connects_to": [
+    "G-tam",
+    "dx-thoat-75",
+    "dx-thoat-32"
+   ],
+   "circuit": null,
+   "note": "Xuyên đáy sê nô; nối Y vào T3E-RUA tại (7,33; −9,30).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-40",
+   "ref": "T3G-BEP",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     10.55,
+     -9.55,
+     6.766
+    ],
+    [
+     9.95,
+     -9.55,
+     6.754
+    ],
+    [
+     7.4,
+     -9.55,
+     6.703
+    ],
+    [
+     7.27,
+     -9.63,
+     6.7
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống góp bếp + máy giặt G uPVC Ø90 i=2% (trần VP +6,60)",
+   "connects_to": [
+    "dx-thoat-41",
+    "dx-thoat-42",
+    "dx-thoat-44",
+    "dx-thoat-6"
+   ],
+   "circuit": null,
+   "note": "Dưới đáy dầm thép DP1…DP7 (≥ +6,90) và dầm BT D5/8,1 (+6,85): đỉnh ống ≤ +6,86 → +6,80; xuyên vách ALC T2-W16b phía trên cửa.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-41",
+   "ref": "RUA-G-BEP",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     10.6,
+     -9.53,
+     7.65
+    ],
+    [
+     10.55,
+     -9.55,
+     7.25
+    ],
+    [
+     10.55,
+     -9.55,
+     6.766
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống chậu bếp G uPVC Ø60 (qua tấm ALC)",
+   "connects_to": [
+    "G-chau-rua",
+    "dx-thoat-90",
+    "dx-thoat-40"
+   ],
+   "circuit": null,
+   "note": "Lõi giữa DP6 (x 10,30) và DP7 (x 10,85); đầu ống góp.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-42",
+   "ref": "RUA-G-MG",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     9.95,
+     -9.55,
+     7.2
+    ],
+    [
+     9.95,
+     -9.55,
+     6.784
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống phễu máy giặt G uPVC Ø60 (qua tấm ALC)",
+   "connects_to": [
+    "G-may-giat",
+    "dx-thoat-79",
+    "dx-thoat-40"
+   ],
+   "circuit": null,
+   "note": "Lõi giữa DP5 (x 9,75) và DP6 (x 10,30).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-43",
+   "ref": "RUA-G-LAV-S",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     8.0,
+     -9.62,
+     7.65
+    ],
+    [
+     8.0,
+     -9.62,
+     7.3
+    ],
+    [
+     7.75,
+     -9.62,
+     7.29
+    ],
+    [
+     7.65,
+     -9.55,
+     7.05
+    ]
+   ],
+   "d_mm": 42,
+   "label": "Ống lavabo G Ø42 (tủ lavabo → lớp lấp sê nô)",
+   "connects_to": [
+    "G-lavabo",
+    "dx-thoat-85",
+    "dx-thoat-44"
+   ],
+   "circuit": null,
+   "note": "Lavabo G nằm trên dầm D5/8,1 → lõi dời về x 7,65 (khái niệm); đoạn ngang trong tủ lavabo rồi xuống lớp lấp sê nô.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-44",
+   "ref": "RUA-G-LAV",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.65,
+     -9.55,
+     7.05
+    ],
+    [
+     7.65,
+     -9.55,
+     6.8
+    ],
+    [
+     7.65,
+     -9.55,
+     6.738
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống lavabo G uPVC Ø60 (xuyên đáy sê nô)",
+   "connects_to": [
+    "dx-thoat-43",
+    "dx-thoat-40"
+   ],
+   "circuit": null,
+   "note": "Rơi thẳng vào đỉnh T3G-BEP.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-45",
+   "ref": "TH1",
+   "kind": "pipe",
+   "type": "ong_thong_hoi",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.42,
+     -9.645,
+     3.12
+    ],
+    [
+     0.42,
+     -9.645,
+     11.675
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống thông hơi TH1 uPVC Ø90 lên mái (P1) – THAY TH D42",
+   "connects_to": [
+    "thoat-40",
+    "dx-thoat-1",
+    "dx-thoat-46",
+    "P1",
+    "dx-thoat-51"
+   ],
+   "circuit": null,
+   "note": "Nối đỉnh S1 (+3,12), đi thẳng qua hộp K1 WC B (T2) và góc PN E (T3), xuyên mái tại (0,42; −9,645) – cạnh lỗ P1 (0,32; −9,72), gộp chung 1 bệ chống thấm P1 ≈ 0,35 × 0,25 (khái niệm cho TH, CB, cấp T1/B, gas B cùng qua P1: ống CB khái niệm ở (0,30; −9,72) – cách TH1 0,14). Đầu ống +11,68 (≥ 0,7 m trên mặt mái). Trong hộp K1 T2/T3, TH1 chiếm x 0,375–0,465 × y −9,69…−9,60: ống khô (CB, cấp, gas B) đặt ở dải x 0,15–0,37. Lõi sàn T2/T3 tại (0,42; −9,645): cách mặt dầm D1/A 0,10, D5/1* 0,17. Bình nóng lạnh B phải dời ≈ 0,1 m (khái niệm Q3). [soát ướt 24/11] Ống cấp C-B (hệ cấp) trước đặt (0,44; −9,64) nằm trong TH1 → đã dời (0,38; −9,52). Gas B hệ ĐH (0,40; −9,645) vẫn trùng TH1 – hệ ĐH phải dời. Ở T3 TH1 mép x 0,465 > mép bàn treo PN E x 0,45: hộp K1 T3 tới x 0,48 (cắt ngắn bàn 3 cm). [soát ướt 24/11] connects_to thoat-38/39/40 (HS2023) = ống bị THAY, vị trí mới lệch 0,19–0,44 m; điểm nối thật với hiện trạng là hầm tự hoại / hố ga qua NGAM-XI / NGAM-RUA mới.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-46",
+   "ref": "TH1b",
+   "kind": "pipe",
+   "type": "ong_thong_hoi",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.62,
+     -9.555,
+     3.08
+    ],
+    [
+     0.62,
+     -9.555,
+     3.2
+    ],
+    [
+     0.42,
+     -9.645,
+     3.27
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Nhánh thông hơi ống xám G1 → TH1 Ø60",
+   "connects_to": [
+    "dx-thoat-2",
+    "dx-thoat-45"
+   ],
+   "circuit": null,
+   "note": "Trong hộp K1 trần WC1, trên các ống góp.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-47",
+   "ref": "TH2",
+   "kind": "pipe",
+   "type": "ong_thong_hoi",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.37,
+     -4.12,
+     6.95
+    ],
+    [
+     0.28,
+     -4.22,
+     6.99
+    ],
+    [
+     0.28,
+     -4.7,
+     6.995
+    ],
+    [
+     0.34,
+     -4.735,
+     7.0
+    ],
+    [
+     0.34,
+     -4.735,
+     11.675
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống thông hơi TH2 uPVC Ø60 (K2) lên mái (P2)",
+   "connects_to": [
+    "dx-thoat-3",
+    "dx-thoat-48",
+    "P2",
+    "dx-thoat-52"
+   ],
+   "circuit": null,
+   "note": "Đầu S2 → trần WC A dọc x 0,28 → lõi sàn mái cũ (0,28; −4,83) vào hộp S-AD (WC D) → P2.  [soát ướt 24/11] TH2 lên tại (0,34; −4,735) thay (0,28; −4,83): lõi cũ chỉ cách dầm D5/1* 0,04 (< 0,10) và chồng lõi ống cấp C-A; lõi mới cách D5/1* 0,10, DM1/B 0,23; đi thẳng lên mái (bỏ đoạn lệch +10,55…+10,70), đầu ống +11,675 (mặt mái ≈ +10,97 → 0,70).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.37,
+     -4.12,
+     6.95
+    ],
+    [
+     0.28,
+     -4.22,
+     6.99
+    ],
+    [
+     0.28,
+     -4.83,
+     7.0
+    ],
+    [
+     0.28,
+     -4.83,
+     10.55
+    ],
+    [
+     0.25,
+     -4.78,
+     10.7
+    ],
+    [
+     0.25,
+     -4.78,
+     11.665
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-48",
+   "ref": "TH2b",
+   "kind": "pipe",
+   "type": "ong_thong_hoi",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.53,
+     -4.18,
+     6.78
+    ],
+    [
+     0.53,
+     -4.4,
+     6.8
+    ],
+    [
+     0.3,
+     -4.4,
+     6.83
+    ],
+    [
+     0.28,
+     -4.4,
+     6.995
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Nhánh thông hơi ống xám G2 → TH2 Ø60",
+   "connects_to": [
+    "dx-thoat-4",
+    "dx-thoat-47"
+   ],
+   "circuit": null,
+   "note": "Chui dưới ống xả bồn cầu D (đáy +6,95).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-49",
+   "ref": "TH3",
+   "kind": "pipe",
+   "type": "ong_thong_hoi",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.1,
+     -9.68,
+     6.775
+    ],
+    [
+     7.1,
+     -9.735,
+     6.775
+    ],
+    [
+     7.5,
+     -9.735,
+     6.779
+    ],
+    [
+     7.5,
+     -9.64,
+     6.78
+    ],
+    [
+     7.5,
+     -9.64,
+     10.12
+    ],
+    [
+     6.25,
+     -9.65,
+     10.132
+    ],
+    [
+     6.25,
+     -9.65,
+     12.018
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống thông hơi TH3 uPVC Ø60 (K3) lên mái (P3)",
+   "connects_to": [
+    "dx-thoat-5",
+    "dx-thoat-50",
+    "P3",
+    "dx-thoat-53"
+   ],
+   "circuit": null,
+   "note": "Đầu S3 bị đáy sê nô chặn phía trên → nhánh ra ngang phía nam (+6,78) rồi lên tại lõi khái niệm (7,50; −9,64) trong hộp WC G, trên trần WC G (+10,12, trên lớp ống cấp +10,00/+10,06) sang WC E, lên lỗ P3; đầu ống +12,02 (mặt mái tại P3 ≈ +11,32; khái niệm ghi ≈ +11,9 là thấp). [soát ướt 24/11] Đoạn ngang trên trần WC G/E nâng +10,00 → +10,12: cũ cắt 3 ống cấp G (nhánh bồn cầu +10,00, bình NL +10,00, ống nóng +10,06); dốc ngược về S3 1 %.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     7.1,
+     -9.68,
+     6.775
+    ],
+    [
+     7.1,
+     -9.735,
+     6.775
+    ],
+    [
+     7.5,
+     -9.735,
+     6.779
+    ],
+    [
+     7.5,
+     -9.64,
+     6.78
+    ],
+    [
+     7.5,
+     -9.64,
+     10.0
+    ],
+    [
+     6.25,
+     -9.65,
+     10.012
+    ],
+    [
+     6.25,
+     -9.65,
+     12.018
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-50",
+   "ref": "TH3b",
+   "kind": "pipe",
+   "type": "ong_thong_hoi",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     7.27,
+     -9.68,
+     6.77
+    ],
+    [
+     7.27,
+     -9.735,
+     6.777
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Nhánh thông hơi ống xám G3 → TH3 Ø60",
+   "connects_to": [
+    "dx-thoat-6",
+    "dx-thoat-49"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-51",
+   "ref": "DT-1",
+   "kind": "point",
+   "type": "dau_thong_hoi",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.42,
+     -9.645,
+     11.675
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Chụp thông hơi P1 (+11,68)",
+   "connects_to": [
+    "dx-thoat-45",
+    "P1"
+   ],
+   "circuit": null,
+   "note": "Chụp chắn mưa + lưới chắn côn trùng; ống lồng + chụp chống thấm qua tấm ALC.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-52",
+   "ref": "DT-2",
+   "kind": "point",
+   "type": "dau_thong_hoi",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.34,
+     -4.735,
+     11.675
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Chụp thông hơi P2 (+11,66)",
+   "connects_to": [
+    "dx-thoat-47",
+    "P2"
+   ],
+   "circuit": null,
+   "note": "Chụp chắn mưa + lưới chắn côn trùng; ống lồng + chụp chống thấm qua tấm ALC. [soát ướt 24/11] Đầu thông hơi TH2 theo vị trí mới, +11,675 (≥ 0,70 trên mặt mái).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.25,
+     -4.78,
+     11.665
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-53",
+   "ref": "DT-3",
+   "kind": "point",
+   "type": "dau_thong_hoi",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     6.25,
+     -9.65,
+     12.018
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Chụp thông hơi P3 (+12,02)",
+   "connects_to": [
+    "dx-thoat-49",
+    "P3"
+   ],
+   "circuit": null,
+   "note": "Chụp chắn mưa + lưới chắn côn trùng; ống lồng + chụp chống thấm qua tấm ALC.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-54",
+   "ref": "AAV-A",
+   "kind": "point",
+   "type": "van_thong_hoi",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     6.3,
+     -4.05,
+     4.3
+    ]
+   ],
+   "d_mm": 40,
+   "label": "Van thông hơi AAV DN40 dưới chậu bếp A",
+   "connects_to": [
+    "dx-thoat-11",
+    "A-chau"
+   ],
+   "circuit": null,
+   "note": "Nhánh bếp A dài 5,3 m không có thông hơi riêng → van một chiều trong tủ bếp, chống hút cạn xi phông.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-55",
+   "ref": "NGAM-XI",
+   "kind": "pipe",
+   "type": "ong_thoat_xi",
+   "fl": "T1",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.42,
+     -9.645,
+     -0.406
+    ],
+    [
+     0.75,
+     -8.4,
+     -0.432
+    ],
+    [
+     0.75,
+     -8.0,
+     -0.44
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống xí ngầm uPVC Ø110 i=2% → hầm tự hoại – THAY thoat-12",
+   "connects_to": [
+    "dx-thoat-1",
+    "thoat-12",
+    "thoat-19"
+   ],
+   "circuit": null,
+   "note": "Đập nền WC1 (≈ 1,7 m); mở rộng cổ vào hầm ø90 → ø110. Cắt ngang ống thoát sàn WC1 cũ (thoat-8) → đặt lại thoat-8 chui trên/nối sang NGAM-RUA.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-56",
+   "ref": "NGAM-RUA",
+   "kind": "pipe",
+   "type": "ong_thoat_rua",
+   "fl": "T1",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.62,
+     -9.555,
+     -0.351
+    ],
+    [
+     0.85,
+     -9.65,
+     -0.356
+    ],
+    [
+     2.58,
+     -9.65,
+     -0.391
+    ],
+    [
+     2.67,
+     -9.53,
+     -0.394
+    ],
+    [
+     2.67,
+     -7.22,
+     -0.44
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống nước xám ngầm uPVC Ø90 i=2% → hố ga – THAY thoat-9",
+   "connects_to": [
+    "dx-thoat-2",
+    "thoat-9",
+    "thoat-20"
+   ],
+   "circuit": null,
+   "note": "Cùng tuyến D60 cũ (thoat-9): dưới nền WC1 + dải bếp/hành lang x 2,6–2,7 → hố ga 900×900 → D140 (thoat-13) → mương sau. KHÔNG vào hầm tự hoại.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-57",
+   "ref": "CO-S1",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T1",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.42,
+     -9.645,
+     0.4
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Cửa thông tắc chân S1 (+0,40)",
+   "connects_to": [
+    "dx-thoat-1"
+   ],
+   "circuit": null,
+   "note": "Có nắp thăm 300×300 trên vách hộp K1 trong WC1.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-58",
+   "ref": "CO-G1",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T1",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.62,
+     -9.555,
+     0.4
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Cửa thông tắc chân G1 (+0,40)",
+   "connects_to": [
+    "dx-thoat-2"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-59",
+   "ref": "CO-S2",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T1",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.37,
+     -4.12,
+     3.2
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Thông tắc chân ống rơi K2 xí (trần giặt–sấy)",
+   "connects_to": [
+    "dx-thoat-3",
+    "dx-thoat-148"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-60",
+   "ref": "CO-G2",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T1",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.53,
+     -4.12,
+     3.2
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Thông tắc chân ống rơi K2 xám",
+   "connects_to": [
+    "dx-thoat-4",
+    "dx-thoat-148"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-61",
+   "ref": "CO-S3",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T1",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     7.1,
+     -9.63,
+     3.2
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Thông tắc chân ống rơi K3 xí (hộp trần phòng ăn)",
+   "connects_to": [
+    "dx-thoat-5",
+    "dx-thoat-149"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-62",
+   "ref": "CO-G3",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T1",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     7.27,
+     -9.63,
+     3.16
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Thông tắc chân ống rơi K3 xám",
+   "connects_to": [
+    "dx-thoat-6",
+    "dx-thoat-149"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-63",
+   "ref": "CO-BEPA",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     6.55,
+     -4.3,
+     3.205
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Đầu thông tắc nhánh bếp A",
+   "connects_to": [
+    "dx-thoat-11",
+    "dx-thoat-151"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-64",
+   "ref": "CO-CA",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     2.0,
+     -9.52,
+     3.1
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Lỗ kiểm tra giữa ống góp C-A (trần bếp T1)",
+   "connects_to": [
+    "dx-thoat-7",
+    "dx-thoat-8",
+    "dx-thoat-150"
+   ],
+   "circuit": null,
+   "note": "Ống góp dài 6,7 m: thêm 1 nắp kiểm tra/Y thông tắc giữa tuyến trên mỗi ống.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-65",
+   "ref": "CO-D",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     5.25,
+     -4.72,
+     6.8
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Đầu thông tắc ống góp T3D-RUA",
+   "connects_to": [
+    "dx-thoat-26",
+    "dx-thoat-153"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-66",
+   "ref": "CO-E",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     4.85,
+     -8.4,
+     6.68
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Đầu thông tắc ống góp T3E-RUA",
+   "connects_to": [
+    "dx-thoat-32",
+    "dx-thoat-154"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-67",
+   "ref": "CO-G",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     10.55,
+     -9.55,
+     6.84
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Đầu thông tắc ống góp T3G-BEP",
+   "connects_to": [
+    "dx-thoat-40",
+    "dx-thoat-156"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-68",
+   "ref": "CO-S2T",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.37,
+     -4.12,
+     7.0
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Nút thông tắc đỉnh S2 (trần WC A)",
+   "connects_to": [
+    "dx-thoat-3",
+    "dx-thoat-152"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-69",
+   "ref": "CO-S3T",
+   "kind": "point",
+   "type": "lo_thong_tac",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     7.1,
+     -9.63,
+     6.8
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Nút thông tắc đỉnh S3 (trần WC VP)",
+   "connects_to": [
+    "dx-thoat-5",
+    "dx-thoat-155"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-70",
+   "ref": "PT-A",
+   "kind": "point",
+   "type": "phieu_thu_san",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     1.25,
+     -4.45,
+     3.6
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu sàn tắm A Ø60 (lõi chống mùi)",
+   "connects_to": [
+    "A-vung-tam"
+   ],
+   "circuit": null,
+   "note": "Phễu inox có lõi chống mùi, bẫy nước ≥ 50 mm; sàn tắm cán dốc 1–2 % về phễu, chống thấm cổ ống.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-71",
+   "ref": "PT-B",
+   "kind": "point",
+   "type": "phieu_thu_san",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.6,
+     -9.42,
+     3.6
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu sàn tắm B Ø60",
+   "connects_to": [
+    "B-vung-tam"
+   ],
+   "circuit": null,
+   "note": "Phễu inox có lõi chống mùi, bẫy nước ≥ 50 mm; sàn tắm cán dốc 1–2 % về phễu, chống thấm cổ ống.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-72",
+   "ref": "PT-VP",
+   "kind": "point",
+   "type": "phieu_thu_san",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.55,
+     -9.4,
+     3.6
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu sàn tắm VP Ø60",
+   "connects_to": [
+    "VP-vung-tam"
+   ],
+   "circuit": null,
+   "note": "Phễu inox có lõi chống mùi, bẫy nước ≥ 50 mm; sàn tắm cán dốc 1–2 % về phễu, chống thấm cổ ống.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-73",
+   "ref": "PT-D",
+   "kind": "point",
+   "type": "phieu_thu_san",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.55,
+     -4.05,
+     7.2
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu sàn tắm D Ø60",
+   "connects_to": [
+    "D-tam"
+   ],
+   "circuit": null,
+   "note": "Phễu inox có lõi chống mùi, bẫy nước ≥ 50 mm; sàn tắm cán dốc 1–2 % về phễu, chống thấm cổ ống.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-74",
+   "ref": "PT-E",
+   "kind": "point",
+   "type": "phieu_thu_san",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     5.6,
+     -9.5,
+     7.2
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu sàn tắm E Ø60",
+   "connects_to": [
+    "E-tam"
+   ],
+   "circuit": null,
+   "note": "Phễu inox có lõi chống mùi, bẫy nước ≥ 50 mm; sàn tắm cán dốc 1–2 % về phễu, chống thấm cổ ống.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-75",
+   "ref": "PT-G",
+   "kind": "point",
+   "type": "phieu_thu_san",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.15,
+     -8.7,
+     7.2
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu sàn tắm G Ø60",
+   "connects_to": [
+    "G-tam"
+   ],
+   "circuit": null,
+   "note": "Phễu inox có lõi chống mùi, bẫy nước ≥ 50 mm; sàn tắm cán dốc 1–2 % về phễu, chống thấm cổ ống.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-76",
+   "ref": "PM-B",
+   "kind": "point",
+   "type": "phieu_thu_may_giat",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     4.1,
+     -9.42,
+     3.6
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu máy giặt B Ø60 (khay đế có phễu)",
+   "connects_to": [
+    "B-may-giat"
+   ],
+   "circuit": null,
+   "note": "Ống xả máy giặt cắm vào phễu có cổ nhận ống mềm; khay đế inox hứng nước rò. Vị trí lõi theo khái niệm, thợ chỉnh theo khay.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-77",
+   "ref": "PM-D",
+   "kind": "point",
+   "type": "phieu_thu_may_giat",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     5.25,
+     -4.72,
+     7.2
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu máy giặt D Ø60 (khay đế có phễu)",
+   "connects_to": [
+    "D-may-giat"
+   ],
+   "circuit": null,
+   "note": "Ống xả máy giặt cắm vào phễu có cổ nhận ống mềm; khay đế inox hứng nước rò. Vị trí lõi theo khái niệm, thợ chỉnh theo khay.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-78",
+   "ref": "PM-E",
+   "kind": "point",
+   "type": "phieu_thu_may_giat",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     4.85,
+     -9.5,
+     7.2
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu máy giặt E Ø60 (khay đế có phễu)",
+   "connects_to": [
+    "E-may-giat"
+   ],
+   "circuit": null,
+   "note": "Ống xả máy giặt cắm vào phễu có cổ nhận ống mềm; khay đế inox hứng nước rò. Vị trí lõi theo khái niệm, thợ chỉnh theo khay.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-79",
+   "ref": "PM-G",
+   "kind": "point",
+   "type": "phieu_thu_may_giat",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     9.95,
+     -9.55,
+     7.2
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu máy giặt G Ø60 (khay đế có phễu)",
+   "connects_to": [
+    "G-may-giat"
+   ],
+   "circuit": null,
+   "note": "Ống xả máy giặt cắm vào phễu có cổ nhận ống mềm; khay đế inox hứng nước rò. Vị trí lõi theo khái niệm, thợ chỉnh theo khay.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-80",
+   "ref": "XP-A-LAV",
+   "kind": "point",
+   "type": "xi_phong",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     2.07,
+     -3.95,
+     4.05
+    ]
+   ],
+   "d_mm": 42,
+   "label": "Xi phông lavabo A (có cổ nhận nước ngưng)",
+   "connects_to": [
+    "A-lavabo",
+    "dx-dh-66"
+   ],
+   "circuit": null,
+   "note": "Xi phông chữ P có nhánh phụ Ø21 nhận ống nước ngưng điều hòa (nếu có). [soát ướt 24/11] Cổ phụ Ø21/Ø27 nhận ống nước ngưng dx-dh-66 (hệ ĐH), có nút nước chặn mùi.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-81",
+   "ref": "XP-B-LAV",
+   "kind": "point",
+   "type": "xi_phong",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.45,
+     -8.4,
+     4.05
+    ]
+   ],
+   "d_mm": 42,
+   "label": "Xi phông lavabo B (có cổ nhận nước ngưng)",
+   "connects_to": [
+    "B-lavabo",
+    "dx-dh-70"
+   ],
+   "circuit": null,
+   "note": "Xi phông chữ P có nhánh phụ Ø21 nhận ống nước ngưng điều hòa (nếu có). [soát ướt 24/11] Cổ phụ Ø21/Ø27 nhận ống nước ngưng dx-dh-70 (hệ ĐH), có nút nước chặn mùi.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-82",
+   "ref": "XP-VP-LAV",
+   "kind": "point",
+   "type": "xi_phong",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.05,
+     -7.75,
+     4.05
+    ]
+   ],
+   "d_mm": 42,
+   "label": "Xi phông lavabo VP (có cổ nhận nước ngưng)",
+   "connects_to": [
+    "VP-lavabo",
+    "dx-dh-74"
+   ],
+   "circuit": null,
+   "note": "Xi phông chữ P có nhánh phụ Ø21 nhận ống nước ngưng điều hòa (nếu có). [soát ướt 24/11] Cổ phụ Ø21/Ø27 nhận ống nước ngưng dx-dh-74 (hệ ĐH), có nút nước chặn mùi.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-83",
+   "ref": "XP-D-LAV",
+   "kind": "point",
+   "type": "xi_phong",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     1.88,
+     -4.75,
+     7.65
+    ]
+   ],
+   "d_mm": 42,
+   "label": "Xi phông lavabo D (có cổ nhận nước ngưng)",
+   "connects_to": [
+    "D-lavabo",
+    "dx-dh-78"
+   ],
+   "circuit": null,
+   "note": "Xi phông chữ P có nhánh phụ Ø21 nhận ống nước ngưng điều hòa (nếu có). [soát ướt 24/11] Cổ phụ Ø21/Ø27 nhận ống nước ngưng dx-dh-78 (hệ ĐH), có nút nước chặn mùi.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-84",
+   "ref": "XP-E-LAV",
+   "kind": "point",
+   "type": "xi_phong",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.43,
+     -7.75,
+     7.65
+    ]
+   ],
+   "d_mm": 42,
+   "label": "Xi phông lavabo E (có cổ nhận nước ngưng)",
+   "connects_to": [
+    "E-lavabo",
+    "dx-dh-82"
+   ],
+   "circuit": null,
+   "note": "Xi phông chữ P có nhánh phụ Ø21 nhận ống nước ngưng điều hòa (nếu có). [soát ướt 24/11] Cổ phụ Ø21/Ø27 nhận ống nước ngưng dx-dh-82 (hệ ĐH), có nút nước chặn mùi.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-85",
+   "ref": "XP-G-LAV",
+   "kind": "point",
+   "type": "xi_phong",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     8.0,
+     -9.62,
+     7.65
+    ]
+   ],
+   "d_mm": 42,
+   "label": "Xi phông lavabo G (có cổ nhận nước ngưng)",
+   "connects_to": [
+    "G-lavabo"
+   ],
+   "circuit": null,
+   "note": "Xi phông chữ P có nhánh phụ Ø21 nhận ống nước ngưng điều hòa (nếu có).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-86",
+   "ref": "BM-A",
+   "kind": "point",
+   "type": "bay_mo",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     6.35,
+     -4.05,
+     4.05
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Bẫy mỡ dưới chậu bếp A (+ xi phông)",
+   "connects_to": [
+    "A-chau"
+   ],
+   "circuit": null,
+   "note": "5 bếp cho thuê đổ chung ống xám về hố ga: bẫy mỡ nhỏ dưới chậu (≈ 10–15 L) để chống tắc ống góp trần T1.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-87",
+   "ref": "BM-B",
+   "kind": "point",
+   "type": "bay_mo",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     2.9,
+     -9.55,
+     4.05
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Bẫy mỡ dưới chậu bếp B (+ xi phông)",
+   "connects_to": [
+    "B-chau"
+   ],
+   "circuit": null,
+   "note": "5 bếp cho thuê đổ chung ống xám về hố ga: bẫy mỡ nhỏ dưới chậu (≈ 10–15 L) để chống tắc ống góp trần T1.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-88",
+   "ref": "BM-D",
+   "kind": "point",
+   "type": "bay_mo",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     4.6,
+     -4.64,
+     7.65
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Bẫy mỡ dưới chậu bếp D (+ xi phông)",
+   "connects_to": [
+    "D-chau-rua"
+   ],
+   "circuit": null,
+   "note": "5 bếp cho thuê đổ chung ống xám về hố ga: bẫy mỡ nhỏ dưới chậu (≈ 10–15 L) để chống tắc ống góp trần T1.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-89",
+   "ref": "BM-E",
+   "kind": "point",
+   "type": "bay_mo",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     4.88,
+     -8.35,
+     7.65
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Bẫy mỡ dưới chậu bếp E (+ xi phông)",
+   "connects_to": [
+    "E-chau"
+   ],
+   "circuit": null,
+   "note": "5 bếp cho thuê đổ chung ống xám về hố ga: bẫy mỡ nhỏ dưới chậu (≈ 10–15 L) để chống tắc ống góp trần T1.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-90",
+   "ref": "BM-G",
+   "kind": "point",
+   "type": "bay_mo",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     10.6,
+     -9.53,
+     7.65
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Bẫy mỡ dưới chậu bếp G (+ xi phông)",
+   "connects_to": [
+    "G-chau-rua",
+    "dx-dh-86"
+   ],
+   "circuit": null,
+   "note": "5 bếp cho thuê đổ chung ống xám về hố ga: bẫy mỡ nhỏ dưới chậu (≈ 10–15 L) để chống tắc ống góp trần T1. [soát ướt 24/11] Cổ phụ Ø21/Ø27 nhận ống nước ngưng dx-dh-86 (hệ ĐH), có nút nước chặn mùi.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-91",
+   "ref": "LK2-01",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.45,
+     -4.42,
+     3.55
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Lõi khoan sàn Ø110 – bồn cầu A",
+   "connects_to": [
+    "dx-thoat-12"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-92",
+   "ref": "LK2-02",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     1.25,
+     -4.45,
+     3.55
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Lõi khoan sàn Ø90 – phễu sen A",
+   "connects_to": [
+    "dx-thoat-13"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-93",
+   "ref": "LK2-03",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     1.55,
+     -4.06,
+     3.55
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – lavabo A (dời lỗ)",
+   "connects_to": [
+    "dx-thoat-15"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ. [soát ướt 24/11] Lõi dời (1,55; −4,15) → (1,55; −4,06): vẫn trên giặt–sấy T1 (mép lõi cách tường T1 y −4,0 0,02), cách dầm D3/1 0,11.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     1.55,
+     -4.15,
+     3.55
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-94",
+   "ref": "LK2-04",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     6.4,
+     -4.15,
+     3.55
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – chậu bếp A",
+   "connects_to": [
+    "dx-thoat-11"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-95",
+   "ref": "LK2-05",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.37,
+     -4.12,
+     3.55
+    ]
+   ],
+   "d_mm": 130,
+   "label": "Lõi khoan sàn Ø130 – ống rơi K2 – xí",
+   "connects_to": [
+    "dx-thoat-3"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-96",
+   "ref": "LK2-06",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.53,
+     -4.12,
+     3.55
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Lõi khoan sàn Ø110 – ống rơi K2 – xám",
+   "connects_to": [
+    "dx-thoat-4"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-97",
+   "ref": "LK2-07",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     1.4,
+     -9.45,
+     3.55
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Lõi khoan sàn Ø110 – bồn cầu B",
+   "connects_to": [
+    "dx-thoat-16"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-98",
+   "ref": "LK2-08",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.6,
+     -9.42,
+     3.55
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Lõi khoan sàn Ø90 – phễu sen B",
+   "connects_to": [
+    "dx-thoat-17"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-99",
+   "ref": "LK2-09",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.45,
+     -8.4,
+     3.55
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – lavabo B",
+   "connects_to": [
+    "dx-thoat-18"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-100",
+   "ref": "LK2-10",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     2.9,
+     -9.42,
+     3.55
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – chậu bếp B (tấm ALC, dời về y −9,42)",
+   "connects_to": [
+    "dx-thoat-19"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ. Sàn ALC: khoan theo hướng dẫn NSX, không cắt mép tấm.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-101",
+   "ref": "LK2-11",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     4.1,
+     -9.42,
+     3.55
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – máy giặt B (tấm ALC, dời về y −9,42)",
+   "connects_to": [
+    "dx-thoat-20"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ. Sàn ALC: khoan theo hướng dẫn NSX, không cắt mép tấm.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-102",
+   "ref": "LK2-12",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.1,
+     -8.62,
+     3.55
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Lõi khoan sàn Ø110 – bồn cầu VP",
+   "connects_to": [
+    "dx-thoat-21"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-103",
+   "ref": "LK2-13",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.55,
+     -9.4,
+     3.55
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Lõi khoan sàn Ø90 – phễu sen VP",
+   "connects_to": [
+    "dx-thoat-23"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-104",
+   "ref": "LK2-14",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.05,
+     -7.75,
+     3.55
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – lavabo VP",
+   "connects_to": [
+    "dx-thoat-22"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-105",
+   "ref": "LK2-15",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     7.1,
+     -9.63,
+     3.55
+    ]
+   ],
+   "d_mm": 130,
+   "label": "Lõi khoan sàn Ø130 – ống rơi K3 – xí",
+   "connects_to": [
+    "dx-thoat-5"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-106",
+   "ref": "LK2-16",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     7.27,
+     -9.63,
+     3.55
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Lõi khoan sàn Ø110 – ống rơi K3 – xám",
+   "connects_to": [
+    "dx-thoat-6"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-107",
+   "ref": "LK2-17",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.42,
+     -9.645,
+     3.55
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Lõi khoan sàn Ø110 – thông hơi TH1 (mở rộng lỗ hộp gen cũ)",
+   "connects_to": [
+    "dx-thoat-45"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-108",
+   "ref": "LK2-18",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     15.4,
+     -9.8,
+     3.55
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Lõi khoan sàn Ø90 – phễu lối đi T2 → TM 4/A",
+   "connects_to": [
+    "dx-thoat-188"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-109",
+   "ref": "LK3-01",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.56,
+     -4.645,
+     7.15
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Lõi khoan sàn Ø110 – bồn cầu D",
+   "connects_to": [
+    "dx-thoat-24"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ. [soát ướt 24/11] Lõi Ø110 theo tâm bồn cầu D.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.43,
+     -4.55,
+     7.15
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-110",
+   "ref": "LK3-02",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.55,
+     -4.05,
+     7.15
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Lõi khoan sàn Ø90 – phễu sen D",
+   "connects_to": [
+    "dx-thoat-25"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-111",
+   "ref": "LK3-03",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     1.55,
+     -4.7,
+     7.15
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – lavabo D (dời khỏi dầm D3/1)",
+   "connects_to": [
+    "dx-thoat-30"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-112",
+   "ref": "LK3-04",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     4.6,
+     -4.72,
+     7.15
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – chậu bếp D",
+   "connects_to": [
+    "dx-thoat-28"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-113",
+   "ref": "LK3-05",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     5.25,
+     -4.72,
+     7.15
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – máy giặt D",
+   "connects_to": [
+    "dx-thoat-27"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-114",
+   "ref": "LK3-06",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.34,
+     -4.735,
+     7.15
+    ]
+   ],
+   "d_mm": 75,
+   "label": "Lõi khoan sàn Ø75 – thông hơi TH2 (hộp S-AD)",
+   "connects_to": [
+    "dx-thoat-47"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ. [soát ướt 24/11] Lõi Ø75 dời (0,34; −4,735): mép lõi cách dầm D5/1* 0,10, cách lõi C-A 0,04.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.28,
+     -4.83,
+     7.15
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-115",
+   "ref": "LK3-07",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.31,
+     -8.6,
+     7.15
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Lõi khoan sàn Ø110 – bồn cầu E",
+   "connects_to": [
+    "dx-thoat-31"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-116",
+   "ref": "LK3-08",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     5.6,
+     -9.5,
+     7.15
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Lõi khoan sàn Ø90 – phễu sen E",
+   "connects_to": [
+    "dx-thoat-35"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-117",
+   "ref": "LK3-09",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.4,
+     -8.4,
+     7.15
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – lavabo E (dời về y −8,40)",
+   "connects_to": [
+    "dx-thoat-37"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-118",
+   "ref": "LK3-10",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     4.85,
+     -8.4,
+     7.15
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – chậu bếp E",
+   "connects_to": [
+    "dx-thoat-33"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-119",
+   "ref": "LK3-11",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     4.85,
+     -9.5,
+     7.15
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – máy giặt E",
+   "connects_to": [
+    "dx-thoat-34"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-120",
+   "ref": "LK3-12",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     10.55,
+     -9.55,
+     7.15
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – chậu bếp G (tấm ALC)",
+   "connects_to": [
+    "dx-thoat-41"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ. Sàn ALC: khoan theo hướng dẫn NSX, không cắt mép tấm.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-121",
+   "ref": "LK3-13",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     9.95,
+     -9.55,
+     7.15
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – máy giặt G (tấm ALC)",
+   "connects_to": [
+    "dx-thoat-42"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ. Sàn ALC: khoan theo hướng dẫn NSX, không cắt mép tấm.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-122",
+   "ref": "LK3-14",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.2,
+     -9.45,
+     7.15
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Lõi khoan sàn Ø110 – bồn cầu G (đáy sê nô)",
+   "connects_to": [
+    "dx-thoat-38"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-123",
+   "ref": "LK3-15",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.15,
+     -8.7,
+     7.15
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Lõi khoan sàn Ø90 – phễu sen G (đáy sê nô)",
+   "connects_to": [
+    "dx-thoat-39"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-124",
+   "ref": "LK3-16",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.65,
+     -9.55,
+     7.15
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – lavabo G (đáy sê nô, dời về x 7,65)",
+   "connects_to": [
+    "dx-thoat-44"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-125",
+   "ref": "LK3-17",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.5,
+     -9.64,
+     7.15
+    ]
+   ],
+   "d_mm": 75,
+   "label": "Lõi khoan sàn Ø75 – thông hơi TH3 (đáy sê nô)",
+   "connects_to": [
+    "dx-thoat-49"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-126",
+   "ref": "LK3-18",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.42,
+     -9.645,
+     7.15
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Lõi khoan sàn Ø110 – thông hơi TH1 (mở rộng lỗ hộp gen cũ)",
+   "connects_to": [
+    "dx-thoat-45"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-127",
+   "ref": "LK3-19",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     15.6,
+     -9.55,
+     7.15
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – phễu ban công T3 (tấm ALC)",
+   "connects_to": [
+    "dx-thoat-184"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ. Sàn ALC: khoan theo hướng dẫn NSX, không cắt mép tấm.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-128",
+   "ref": "LK3-20",
+   "kind": "point",
+   "type": "lo_khoan_san",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     15.55,
+     -4.45,
+     7.15
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Lõi khoan sàn Ø60 – phễu hành lang T3 (tấm ALC)",
+   "connects_to": [
+    "dx-thoat-186"
+   ],
+   "circuit": null,
+   "note": "Khoan rút lõi (scan thép trước), cổ ống chống thấm + vữa không co ngót; KS kết cấu duyệt danh sách lỗ. Sàn ALC: khoan theo hướng dẫn NSX, không cắt mép tấm.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-129",
+   "ref": "HG-K1-T1",
+   "kind": "box",
+   "type": "hop_gen",
+   "fl": "T1",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.15,
+     -9.8,
+     0.0
+    ],
+    [
+     0.75,
+     -9.5,
+     3.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Hộp gen K1 T1 0,60×0,30 (WC1)",
+   "connects_to": [
+    "thoat-42",
+    "dx-thoat-1",
+    "dx-thoat-2"
+   ],
+   "circuit": null,
+   "note": "Mở rộng hộp T1-E19 cũ; dùng chung ống bơm CB, cấp T1 (hệ cấp). Hộp dùng chung với hệ cấp nước / gas (khái niệm).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-130",
+   "ref": "HG-K1-T2",
+   "kind": "box",
+   "type": "hop_gen",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.15,
+     -9.85,
+     3.6
+    ],
+    [
+     0.6,
+     -9.55,
+     7.1
+    ]
+   ],
+   "d_mm": null,
+   "label": "Hộp gen K1 T2 0,45×0,30 (WC B)",
+   "connects_to": [
+    "thoat-43",
+    "dx-thoat-45"
+   ],
+   "circuit": null,
+   "note": "HG-BE mở rộng; chỉ ống thông hơi TH1 + ống khô (CB, cấp, gas B). Bình nóng lạnh B dời ≈ 0,1 m. Hộp dùng chung với hệ cấp nước / gas (khái niệm).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-131",
+   "ref": "HG-K1-T3",
+   "kind": "box",
+   "type": "hop_gen",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     0.125,
+     -9.875,
+     7.2
+    ],
+    [
+     0.48,
+     -9.49,
+     10.85
+    ]
+   ],
+   "d_mm": null,
+   "label": "Hộp gen K1 T3 0,36×0,39 (góc PN E)",
+   "connects_to": [
+    "dx-thoat-45"
+   ],
+   "circuit": null,
+   "note": "Chỉ ống khô + thông hơi TH1; không có ống thoát nước. Chứa: TH1 Ø90 (0,42; −9,645), CB Ø32 (0,235; −9,70), C-T1 Ø32 (0,25; −9,84), C-B Ø32 (0,38; −9,52); gas B (hệ ĐH) chưa có chỗ – xem review. [soát ướt 24/11] Hộp K1 T3 đổi x 0,125–0,55 × y −9,875…−9,60 → x 0,125–0,48 × y −9,875…−9,49: bàn treo PN E (x 0,45–0,99, chủ nhà chốt PN-9) – hộp cũ ăn 0,10 vào bàn, nay 0,03 (cắt ngắn bàn 3 cm); nới về phía y+ trên bục gỗ \"hộp ống\" (y −9,65…−9,40) để chứa C-B (0,38; −9,52).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.125,
+     -9.875,
+     7.2
+    ],
+    [
+     0.55,
+     -9.6,
+     10.85
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-132",
+   "ref": "HG-K2-T2",
+   "kind": "box",
+   "type": "hop_gen",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.15,
+     -4.24,
+     3.6
+    ],
+    [
+     0.6,
+     -3.99,
+     7.1
+    ]
+   ],
+   "d_mm": null,
+   "label": "Hộp gen K2 (HG-AD) 0,45×0,25 (WC A)",
+   "connects_to": [
+    "dx-thoat-3",
+    "dx-thoat-4"
+   ],
+   "circuit": null,
+   "note": " Hộp dùng chung với hệ cấp nước / gas (khái niệm).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-133",
+   "ref": "HG-K2-T3",
+   "kind": "box",
+   "type": "hop_gen",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.125,
+     -4.95,
+     7.2
+    ],
+    [
+     0.38,
+     -4.7,
+     10.85
+    ]
+   ],
+   "d_mm": null,
+   "label": "Hộp S-AD 0,25×0,25 (WC D)",
+   "connects_to": [
+    "dx-thoat-47"
+   ],
+   "circuit": null,
+   "note": "Chứa TH2 Ø60 (0,34; −4,735) + C-A Ø32 (0,34; −4,83); gas A đã chuyển sang khu chung (hệ ĐH); C-D chỉ ở trên trần WC D. Mép hộp x 0,38 = mép bồn cầu D (x 0,38): dời bồn cầu D 0,02–0,03 hoặc dùng hộp ốp mỏng. [soát ướt 24/11] bình nóng lạnh D (x 0,33–0,79) phải dời +0,07 (x 0,40–0,86) – chạm TH2/C-A.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.125,
+     -4.95,
+     7.2
+    ],
+    [
+     0.33,
+     -4.7,
+     10.85
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-134",
+   "ref": "HG-K3-T1",
+   "kind": "box",
+   "type": "hop_gen",
+   "fl": "T1",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     6.9,
+     -9.8,
+     2.8
+    ],
+    [
+     7.4,
+     -9.48,
+     3.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Hộp trần K3 (góc phòng ăn T1)",
+   "connects_to": [
+    "dx-thoat-5",
+    "dx-thoat-6"
+   ],
+   "circuit": null,
+   "note": "Chỉ hộp trần, chân ống rơi rẽ ngang. Hộp dùng chung với hệ cấp nước / gas (khái niệm).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-135",
+   "ref": "HG-K3-T2",
+   "kind": "box",
+   "type": "hop_gen",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     6.9,
+     -9.8,
+     3.6
+    ],
+    [
+     7.4,
+     -9.48,
+     6.85
+    ]
+   ],
+   "d_mm": null,
+   "label": "Hộp gen K3 0,50×0,32 (WC VP)",
+   "connects_to": [
+    "dx-thoat-5",
+    "dx-thoat-6"
+   ],
+   "circuit": null,
+   "note": "Chỗ ống C1 + TM 2/A cũ. Hộp dùng chung với hệ cấp nước / gas (khái niệm).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-136",
+   "ref": "HG-K3-T3",
+   "kind": "box",
+   "type": "hop_gen",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.44,
+     -9.875,
+     7.2
+    ],
+    [
+     7.68,
+     -9.58,
+     9.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Hộp K3 T3 0,24×0,30 (WC G)",
+   "connects_to": [
+    "dx-thoat-49"
+   ],
+   "circuit": null,
+   "note": "Thông hơi TH3 + cấp VP. Hộp dùng chung với hệ cấp nước / gas (khái niệm).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-137",
+   "ref": "TT-T1-WC1",
+   "kind": "box",
+   "type": "tran_tha",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.15,
+     -9.8,
+     2.78
+    ],
+    [
+     2.77,
+     -8.2,
+     2.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Trần thả +2,80 WC1",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Vùng trần thả che ống thoát (theo khái niệm). Không có ống thoát nào trên trần phòng ngủ T1 (PN1, PN2, PN3) và T2 (PN A, PN B).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-138",
+   "ref": "TT-T1-BEP",
+   "kind": "box",
+   "type": "tran_tha",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     2.87,
+     -9.8,
+     2.78
+    ],
+    [
+     6.88,
+     -9.15,
+     2.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Trần thả +2,80 dải bếp T1",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Vùng trần thả che ống thoát (theo khái niệm). Không có ống thoát nào trên trần phòng ngủ T1 (PN1, PN2, PN3) và T2 (PN A, PN B).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-139",
+   "ref": "TT-T1-HL",
+   "kind": "box",
+   "type": "tran_tha",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     6.4,
+     -8.2,
+     2.78
+    ],
+    [
+     6.85,
+     -4.0,
+     2.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Trần thả +2,80 dải hành lang",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Vùng trần thả che ống thoát (theo khái niệm). Không có ống thoát nào trên trần phòng ngủ T1 (PN1, PN2, PN3) và T2 (PN A, PN B).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-140",
+   "ref": "TT-T1-GS",
+   "kind": "box",
+   "type": "tran_tha",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.15,
+     -5.0,
+     2.78
+    ],
+    [
+     1.72,
+     -4.0,
+     2.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Trần thả +2,80 giặt–sấy",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Vùng trần thả che ống thoát (theo khái niệm). Không có ống thoát nào trên trần phòng ngủ T1 (PN1, PN2, PN3) và T2 (PN A, PN B).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-141",
+   "ref": "TT-T1-SS",
+   "kind": "box",
+   "type": "tran_tha",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.15,
+     -8.1,
+     2.78
+    ],
+    [
+     0.8,
+     -5.0,
+     2.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Trần thả +2,80 dải sân sau",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Vùng trần thả che ống thoát (theo khái niệm). Không có ống thoát nào trên trần phòng ngủ T1 (PN1, PN2, PN3) và T2 (PN A, PN B).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-142",
+   "ref": "TT-T1-PA",
+   "kind": "box",
+   "type": "tran_tha",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     6.875,
+     -9.8,
+     2.78
+    ],
+    [
+     7.6,
+     -7.4,
+     2.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Trần thả +2,80 dải phòng ăn sát trục 2",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Vùng trần thả che ống thoát (theo khái niệm). Không có ống thoát nào trên trần phòng ngủ T1 (PN1, PN2, PN3) và T2 (PN A, PN B).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-143",
+   "ref": "TT-T2-WCA",
+   "kind": "box",
+   "type": "tran_tha",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.15,
+     -5.0,
+     6.48
+    ],
+    [
+     2.75,
+     -3.89,
+     6.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Trần thả +6,50 WC A",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Vùng trần thả che ống thoát (theo khái niệm). Không có ống thoát nào trên trần phòng ngủ T1 (PN1, PN2, PN3) và T2 (PN A, PN B).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-144",
+   "ref": "TT-T2-BEPA",
+   "kind": "box",
+   "type": "tran_tha",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     2.85,
+     -4.97,
+     6.48
+    ],
+    [
+     6.67,
+     -4.55,
+     6.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Trần thả +6,50 dải bếp A",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Vùng trần thả che ống thoát (theo khái niệm). Không có ống thoát nào trên trần phòng ngủ T1 (PN1, PN2, PN3) và T2 (PN A, PN B).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-145",
+   "ref": "TT-T2-BEPB",
+   "kind": "box",
+   "type": "tran_tha",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     3.6,
+     -9.8,
+     6.48
+    ],
+    [
+     6.7,
+     -8.3,
+     6.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Trần thả +6,50 bếp B",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Vùng trần thả che ống thoát (theo khái niệm). Không có ống thoát nào trên trần phòng ngủ T1 (PN1, PN2, PN3) và T2 (PN A, PN B).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-146",
+   "ref": "TT-T2-WCVP",
+   "kind": "box",
+   "type": "tran_tha",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     6.8,
+     -9.85,
+     6.48
+    ],
+    [
+     8.03,
+     -7.35,
+     6.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Trần thả +6,50 WC VP",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Vùng trần thả che ống thoát (theo khái niệm). Không có ống thoát nào trên trần phòng ngủ T1 (PN1, PN2, PN3) và T2 (PN A, PN B).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-147",
+   "ref": "NT-T1-WC1",
+   "kind": "box",
+   "type": "nap_tham_tran",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.725,
+     -9.575,
+     2.77
+    ],
+    [
+     1.175,
+     -9.125,
+     2.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Nắp thăm trần 450×450 WC1 (chân K1, cuối C-A/C-1)",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Nắp thăm 450×450 để thông tắc / kiểm tra mối nối.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-148",
+   "ref": "NT-T1-GS",
+   "kind": "box",
+   "type": "nap_tham_tran",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.475,
+     -4.575,
+     2.77
+    ],
+    [
+     0.925,
+     -4.125,
+     2.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Nắp thăm trần giặt–sấy (chân K2)",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Nắp thăm 450×450 để thông tắc / kiểm tra mối nối.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-149",
+   "ref": "NT-T1-PA",
+   "kind": "box",
+   "type": "nap_tham_tran",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     6.975,
+     -9.375,
+     2.77
+    ],
+    [
+     7.425,
+     -8.925,
+     2.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Nắp thăm trần phòng ăn (chân K3)",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Nắp thăm 450×450 để thông tắc / kiểm tra mối nối.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-150",
+   "ref": "NT-T1-BEP",
+   "kind": "box",
+   "type": "nap_tham_tran",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     1.975,
+     -9.725,
+     2.77
+    ],
+    [
+     2.425,
+     -9.275,
+     2.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Nắp thăm trần bếp T1 (giữa C-A)",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Nắp thăm 450×450 để thông tắc / kiểm tra mối nối.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-151",
+   "ref": "NT-T1-HL",
+   "kind": "box",
+   "type": "nap_tham_tran",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     6.395,
+     -4.675,
+     2.77
+    ],
+    [
+     6.845,
+     -4.225,
+     2.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Nắp thăm trần hành lang (đầu nhánh bếp A)",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Nắp thăm 450×450 để thông tắc / kiểm tra mối nối.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-152",
+   "ref": "NT-T2-WCA",
+   "kind": "box",
+   "type": "nap_tham_tran",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.425,
+     -4.575,
+     6.47
+    ],
+    [
+     0.875,
+     -4.125,
+     6.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Nắp thăm trần WC A (đầu K2)",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Nắp thăm 450×450 để thông tắc / kiểm tra mối nối.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-153",
+   "ref": "NT-T2-BEPA",
+   "kind": "box",
+   "type": "nap_tham_tran",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     4.875,
+     -4.985,
+     6.47
+    ],
+    [
+     5.325,
+     -4.535,
+     6.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Nắp thăm trần bếp A (đầu T3D-RUA)",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Nắp thăm 450×450 để thông tắc / kiểm tra mối nối.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-154",
+   "ref": "NT-T2-BEPB",
+   "kind": "box",
+   "type": "nap_tham_tran",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     4.675,
+     -8.975,
+     6.47
+    ],
+    [
+     5.125,
+     -8.525,
+     6.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Nắp thăm trần bếp B (đầu T3E-RUA)",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Nắp thăm 450×450 để thông tắc / kiểm tra mối nối.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-155",
+   "ref": "NT-T2-WCVP",
+   "kind": "box",
+   "type": "nap_tham_tran",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.125,
+     -9.375,
+     6.47
+    ],
+    [
+     7.575,
+     -8.925,
+     6.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Nắp thăm trần WC VP (đầu K3)",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Nắp thăm 450×450 để thông tắc / kiểm tra mối nối.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-156",
+   "ref": "NT-T2-VP",
+   "kind": "box",
+   "type": "nap_tham_tran",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     10.175,
+     -9.525,
+     6.57
+    ],
+    [
+     10.625,
+     -9.075,
+     6.6
+    ]
+   ],
+   "d_mm": null,
+   "label": "Nắp thăm trần VP (đầu T3G-BEP)",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Nắp thăm 450×450 để thông tắc / kiểm tra mối nối.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-157",
+   "ref": "MX-SAU-1",
+   "kind": "pipe",
+   "type": "mang_xoi",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     -0.3,
+     -4.91,
+     10.556
+    ],
+    [
+     -0.3,
+     -0.22,
+     10.533
+    ]
+   ],
+   "d_mm": null,
+   "label": "Máng sau (nửa C) dốc 0,5 % → DP-SAU-1",
+   "connects_to": [
+    "MANG-SAU",
+    "dx-thoat-162"
+   ],
+   "circuit": null,
+   "note": "Máng tôn/inox 200 × 250 của mô hình; điểm cao giữa máng y −4,91.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-158",
+   "ref": "MX-SAU-2",
+   "kind": "pipe",
+   "type": "mang_xoi",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     -0.3,
+     -4.91,
+     10.556
+    ],
+    [
+     -0.3,
+     -9.6,
+     10.533
+    ]
+   ],
+   "d_mm": null,
+   "label": "Máng sau (nửa A) dốc 0,5 % → DP-SAU-2",
+   "connects_to": [
+    "MANG-SAU",
+    "dx-thoat-163"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-159",
+   "ref": "MX-TRUOC-1",
+   "kind": "pipe",
+   "type": "mang_xoi",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.325,
+     -6.975,
+     10.501
+    ],
+    [
+     16.325,
+     -9.9,
+     10.486
+    ]
+   ],
+   "d_mm": null,
+   "label": "Máng trước (nửa A) dốc 0,5 % → DP-TRUOC-1",
+   "connects_to": [
+    "MANG-TRUOC",
+    "dx-thoat-164"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-160",
+   "ref": "MX-TRUOC-2",
+   "kind": "pipe",
+   "type": "mang_xoi",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.325,
+     -6.975,
+     10.501
+    ],
+    [
+     16.325,
+     -4.05,
+     10.486
+    ]
+   ],
+   "d_mm": null,
+   "label": "Máng trước (nửa B) dốc 0,5 % → DP-TRUOC-2",
+   "connects_to": [
+    "MANG-TRUOC",
+    "dx-thoat-165"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-161",
+   "ref": "MX-D",
+   "kind": "pipe",
+   "type": "mang_xoi",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     9.31,
+     -3.75,
+     10.875
+    ],
+    [
+     9.31,
+     -0.3,
+     10.858
+    ]
+   ],
+   "d_mm": null,
+   "label": "Máng mái D dốc 0,5 % → DP-D",
+   "connects_to": [
+    "MANG-D",
+    "dx-thoat-166"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-162",
+   "ref": "CT-SAU-1",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     -0.3,
+     -0.22,
+     10.533
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Phễu thu máng + cầu chắn rác DP-SAU-1",
+   "connects_to": [
+    "MANG-SAU",
+    "dx-thoat-167"
+   ],
+   "circuit": null,
+   "note": "Phễu thu có cầu chắn rác inox, cổ Ø90.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-163",
+   "ref": "CT-SAU-2",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     -0.3,
+     -9.6,
+     10.533
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Phễu thu máng + cầu chắn rác DP-SAU-2",
+   "connects_to": [
+    "MANG-SAU",
+    "dx-thoat-168"
+   ],
+   "circuit": null,
+   "note": "Phễu thu có cầu chắn rác inox, cổ Ø90.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-164",
+   "ref": "CT-TRUOC-1",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.325,
+     -9.9,
+     10.486
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Phễu thu máng + cầu chắn rác DP-TRUOC-1",
+   "connects_to": [
+    "MANG-TRUOC",
+    "dx-thoat-169"
+   ],
+   "circuit": null,
+   "note": "Phễu thu có cầu chắn rác inox, cổ Ø90.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-165",
+   "ref": "CT-TRUOC-2",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.325,
+     -4.05,
+     10.486
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Phễu thu máng + cầu chắn rác DP-TRUOC-2",
+   "connects_to": [
+    "MANG-TRUOC",
+    "dx-thoat-170"
+   ],
+   "circuit": null,
+   "note": "Phễu thu có cầu chắn rác inox, cổ Ø90.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-166",
+   "ref": "CT-D",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     9.31,
+     -0.3,
+     10.858
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Phễu thu máng + cầu chắn rác DP-D",
+   "connects_to": [
+    "MANG-D",
+    "dx-thoat-171"
+   ],
+   "circuit": null,
+   "note": "Phễu thu có cầu chắn rác inox, cổ Ø90.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-167",
+   "ref": "DP-SAU-1",
+   "kind": "riser",
+   "type": "ong_thoat_mua",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     -0.3,
+     -0.22,
+     -0.25
+    ],
+    [
+     -0.3,
+     -0.22,
+     10.533
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống đứng thoát mưa DP-SAU-1 uPVC Ø90 (ốp mặt ngoài tường hậu)",
+   "connects_to": [
+    "dx-thoat-162",
+    "dx-thoat-172",
+    "dx-thoat-167"
+   ],
+   "circuit": null,
+   "note": "Mô hình đặt y −0,40 – ngay trước ô thoáng S5a của T1 (y −0,9…−0,3) → dời về y −0,22. Nằm ngoài ranh x 0 (như diềm mái) – chờ chủ nhà/phường. [chủ nhà 24/11] Chủ nhà đồng ý vị trí mặt ngoài tường hậu, xả ra mương sau (TN-Q8); còn chờ phường (ngoài ranh x 0) và vị trí y −0,22 (TN-Q9) → giữ \"chưa chắc chắn\".",
+   "uncertain": true
+  },
+  {
+   "id": "dx-thoat-168",
+   "ref": "DP-SAU-2",
+   "kind": "riser",
+   "type": "ong_thoat_mua",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     -0.3,
+     -9.6,
+     -0.25
+    ],
+    [
+     -0.3,
+     -9.6,
+     10.533
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống đứng thoát mưa DP-SAU-2 uPVC Ø90 (ốp mặt ngoài tường hậu)",
+   "connects_to": [
+    "dx-thoat-163",
+    "dx-thoat-173",
+    "dx-thoat-168"
+   ],
+   "circuit": null,
+   "note": "Ngoài ranh x 0 – chờ chủ nhà/phường. [chủ nhà 24/11] Chủ nhà đồng ý vị trí mặt ngoài tường hậu, xả ra mương sau (TN-Q8); còn chờ phường (ngoài ranh x 0) → giữ \"chưa chắc chắn\".",
+   "uncertain": true
+  },
+  {
+   "id": "dx-thoat-169",
+   "ref": "DP-TRUOC-1",
+   "kind": "riser",
+   "type": "ong_thoat_mua",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.325,
+     -9.9,
+     -0.35
+    ],
+    [
+     16.325,
+     -9.9,
+     10.486
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống đứng thoát mưa DP-TRUOC-1 uPVC Ø90",
+   "connects_to": [
+    "dx-thoat-164",
+    "dx-thoat-174",
+    "dx-thoat-169"
+   ],
+   "circuit": null,
+   "note": "Mô hình đặt (16,325; −9,805): cắt vào chiếu rẻ quạt thang sắt (y ≥ −9,79 trong x 15,91–16,79) → dời về y −9,90 (giữa thang và ranh A).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-170",
+   "ref": "DP-TRUOC-2",
+   "kind": "riser",
+   "type": "ong_thoat_mua",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.325,
+     -4.05,
+     -0.35
+    ],
+    [
+     16.325,
+     -4.05,
+     10.486
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống đứng thoát mưa DP-TRUOC-2 uPVC Ø90",
+   "connects_to": [
+    "dx-thoat-165",
+    "dx-thoat-175",
+    "dx-thoat-186",
+    "dx-thoat-202",
+    "dx-thoat-170"
+   ],
+   "circuit": null,
+   "note": "Nhận thêm phễu hành lang T3 (+6,80) và nước ngưng máy lạnh server (+9,5).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-171",
+   "ref": "DP-D",
+   "kind": "riser",
+   "type": "ong_thoat_mua",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     9.31,
+     -0.3,
+     3.75
+    ],
+    [
+     9.31,
+     -0.3,
+     10.858
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Ống đứng thoát mưa DP-D uPVC Ø90 (mái hộp kính D)",
+   "connects_to": [
+    "dx-thoat-166",
+    "dx-thoat-176",
+    "dx-thoat-171"
+   ],
+   "circuit": null,
+   "note": "Bản v5 dừng ở +3,60 trên mái kính PK → nối tiếp DPF-D.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-172",
+   "ref": "DPF-SAU-1",
+   "kind": "pipe",
+   "type": "ong_thoat_mua",
+   "fl": "SITE",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     -0.3,
+     -0.22,
+     -0.25
+    ],
+    [
+     -0.55,
+     -0.8,
+     -0.28
+    ],
+    [
+     -0.9,
+     -1.1,
+     -0.32
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Chân DP-SAU-1 → mương sau uPVC Ø90",
+   "connects_to": [
+    "dx-thoat-167",
+    "thoat-21"
+   ],
+   "circuit": null,
+   "note": "Cao độ đất ngoài tường hậu chưa đo – giả định −0,25.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-thoat-173",
+   "ref": "DPF-SAU-2",
+   "kind": "pipe",
+   "type": "ong_thoat_mua",
+   "fl": "SITE",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     -0.3,
+     -9.6,
+     -0.25
+    ],
+    [
+     -0.6,
+     -8.9,
+     -0.28
+    ],
+    [
+     -0.9,
+     -8.3,
+     -0.32
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Chân DP-SAU-2 → mương sau uPVC Ø90",
+   "connects_to": [
+    "dx-thoat-168",
+    "thoat-21"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": true
+  },
+  {
+   "id": "dx-thoat-174",
+   "ref": "DPF-TRUOC-1",
+   "kind": "pipe",
+   "type": "ong_thoat_mua",
+   "fl": "SITE",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.325,
+     -9.9,
+     -0.35
+    ],
+    [
+     16.45,
+     -9.62,
+     -0.55
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Chân DP-TRUOC-1 → hố thu HT-1",
+   "connects_to": [
+    "dx-thoat-169",
+    "dx-thoat-177"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-175",
+   "ref": "DPF-TRUOC-2",
+   "kind": "pipe",
+   "type": "ong_thoat_mua",
+   "fl": "SITE",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.325,
+     -4.05,
+     -0.35
+    ],
+    [
+     16.4,
+     -3.85,
+     -0.55
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Chân DP-TRUOC-2 → hố thu HT-2",
+   "connects_to": [
+    "dx-thoat-170",
+    "dx-thoat-178"
+   ],
+   "circuit": null,
+   "note": "Hố thu dời lên phía bắc (y −3,85) để cách cáp điện ngầm E-SUB (đi về R-NGOAI) ≥ 0,25 m.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-176",
+   "ref": "DPF-D",
+   "kind": "pipe",
+   "type": "ong_thoat_mua",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     9.31,
+     -0.3,
+     3.75
+    ],
+    [
+     9.31,
+     -0.12,
+     3.745
+    ],
+    [
+     11.3,
+     -0.12,
+     3.65
+    ],
+    [
+     11.3,
+     -0.12,
+     -0.35
+    ]
+   ],
+   "d_mm": 90,
+   "label": "Nối dài DP-D Ø90: trên đỉnh dầm D2/C dọc ranh C → xuống bồn cây ranh đông",
+   "connects_to": [
+    "dx-thoat-171",
+    "dx-thoat-179"
+   ],
+   "circuit": null,
+   "note": "Đi trên đỉnh dầm D2/C (y −0,12, đáy ống +3,75→+3,65) qua đỉnh cột 3/C, ngoài mép mái kính (x 11,30) xuống; không đi trong phòng khách T1.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-177",
+   "ref": "HT-1",
+   "kind": "box",
+   "type": "ho_thu",
+   "fl": "SITE",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.3,
+     -9.77,
+     -0.95
+    ],
+    [
+     16.6,
+     -9.47,
+     -0.6
+    ]
+   ],
+   "d_mm": null,
+   "label": "Hố thu nước mưa HT-1 300×300 (dưới chiếu thang)",
+   "connects_to": [
+    "dx-thoat-174",
+    "dx-thoat-180",
+    "dx-thoat-181"
+   ],
+   "circuit": null,
+   "note": "Nắp gang/composite có song chắn; nhận cả nước mặt sân.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-178",
+   "ref": "HT-2",
+   "kind": "box",
+   "type": "ho_thu",
+   "fl": "SITE",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.25,
+     -4.0,
+     -0.95
+    ],
+    [
+     16.55,
+     -3.7,
+     -0.6
+    ]
+   ],
+   "d_mm": null,
+   "label": "Hố thu nước mưa HT-2 300×300",
+   "connects_to": [
+    "dx-thoat-175",
+    "dx-thoat-182"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-179",
+   "ref": "GT-D",
+   "kind": "box",
+   "type": "gieng_tham",
+   "fl": "SITE",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     11.15,
+     -0.45,
+     -1.3
+    ],
+    [
+     11.55,
+     -0.05,
+     -0.6
+    ]
+   ],
+   "d_mm": null,
+   "label": "Giếng thấm sỏi 0,4×0,4×0,7 trong bồn cây ranh đông (mái D 9,5 m²)",
+   "connects_to": [
+    "dx-thoat-176"
+   ],
+   "circuit": null,
+   "note": "Mái D nhỏ (0,47 l/s): xả vào giếng thấm trong bồn cây, tràn ra mặt sân; hoặc nối ống ngầm về HT-2 nếu chủ nhà muốn.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-thoat-180",
+   "ref": "TM4A-NGAM",
+   "kind": "pipe",
+   "type": "ong_thoat_mua",
+   "fl": "SITE",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     15.161,
+     -9.904,
+     -0.35
+    ],
+    [
+     15.161,
+     -9.904,
+     -0.75
+    ],
+    [
+     15.7,
+     -9.62,
+     -0.78
+    ],
+    [
+     16.45,
+     -9.62,
+     -0.8
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Chân TM 4/A (cũ) → HT-1 uPVC Ø110",
+   "connects_to": [
+    "thoat-37",
+    "dx-thoat-177"
+   ],
+   "circuit": null,
+   "note": "HS2023 không vẽ điểm xả chân TM 4/A – phải dò; tránh móng cột 4/A, BT-16,2/A, trụ thang TH3.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-thoat-181",
+   "ref": "FM-1",
+   "kind": "pipe",
+   "type": "ong_thoat_mua",
+   "fl": "SITE",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.45,
+     -9.62,
+     -0.853
+    ],
+    [
+     19.4,
+     -9.62,
+     -0.889
+    ],
+    [
+     19.6,
+     -7.0,
+     -0.921
+    ],
+    [
+     20.4,
+     -6.75,
+     -0.932
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống mưa ngầm sân trước FM-1 uPVC Ø110 i=1,2% → cống đường (qua cửa ngõ)",
+   "connects_to": [
+    "dx-thoat-177",
+    "cống khu đô thị"
+   ],
+   "circuit": null,
+   "note": "Đi dưới thang sắt (giữa thang và ranh A), lên cửa ngõ (y −6,75) ra vỉa hè; xin đấu nối cống khu đô thị. Phải dò móng trụ thang TH4, tường rào. [soát ướt 24/11] Hạ đầu hạ lưu 1 mm → ≥ 1,2 % (trước 1,19 %).",
+   "uncertain": true,
+   "pts_truoc_soat": [
+    [
+     16.45,
+     -9.62,
+     -0.853
+    ],
+    [
+     19.4,
+     -9.62,
+     -0.888
+    ],
+    [
+     19.6,
+     -7.0,
+     -0.92
+    ],
+    [
+     20.4,
+     -6.75,
+     -0.93
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-182",
+   "ref": "FM-2",
+   "kind": "pipe",
+   "type": "ong_thoat_mua",
+   "fl": "SITE",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.4,
+     -3.85,
+     -0.852
+    ],
+    [
+     20.4,
+     -3.85,
+     -0.9
+    ]
+   ],
+   "d_mm": 110,
+   "label": "Ống mưa ngầm sân trước FM-2 uPVC Ø110 i=1,2% → cống đường (dưới cổng chính)",
+   "connects_to": [
+    "dx-thoat-178",
+    "cống khu đô thị"
+   ],
+   "circuit": null,
+   "note": "Tách khỏi FM-1 để KHÔNG cắt cáp ngầm 3 pha E-SUB (TCT → R-NGOAI); phía bắc cáp. Xin đấu nối hoặc giếng thấm.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-thoat-183",
+   "ref": "PT-BC-T3",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     15.6,
+     -9.55,
+     7.2
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu ban công T3 Ø60 (cầu chắn rác)",
+   "connects_to": [
+    "dx-thoat-184"
+   ],
+   "circuit": null,
+   "note": "Khái niệm đặt (15,7; −9,7) – ngay trên console thép CS-A (y −9,83…−9,73) → dời về (15,60; −9,55).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-184",
+   "ref": "RUA-BC-T3",
+   "kind": "pipe",
+   "type": "ong_thoat_mua",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     15.6,
+     -9.55,
+     7.2
+    ],
+    [
+     15.6,
+     -9.55,
+     6.82
+    ],
+    [
+     15.2,
+     -9.86,
+     6.8
+    ],
+    [
+     15.2,
+     -9.86,
+     3.65
+    ],
+    [
+     15.161,
+     -9.904,
+     3.62
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống thoát ban công T3 uPVC Ø60 → TM 4/A",
+   "connects_to": [
+    "dx-thoat-183",
+    "thoat-37"
+   ],
+   "circuit": null,
+   "note": "Dưới sàn ALC (đỉnh ống +6,86 < đáy console CS-A +6,90) → ống đứng góc lối đi T2 (x 15,20, cạnh cột 4/A, cách con tiện lan can 0,03) → nối Y vào đầu TM 4/A sát sàn T2 (+3,62, dưới chân con tiện +3,70). Lưu ý: TM 4/A cũ (15,161; −9,904) trùng chân con tiện đầu tiên của lan can LC-T2-2 → dời con tiện ≈ 3 cm khi làm lan can.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-185",
+   "ref": "PT-HL-T3",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     15.55,
+     -4.45,
+     7.2
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu hành lang T3 Ø60",
+   "connects_to": [
+    "dx-thoat-186"
+   ],
+   "circuit": null,
+   "note": "Bổ sung: hành lang T3 dài 7 m + ban công 5,7 m nếu chỉ dốc về 1 phễu ở ban công phải cán chênh ≈ 0,13 m trên sàn ALC.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-186",
+   "ref": "RUA-HL-T3",
+   "kind": "pipe",
+   "type": "ong_thoat_mua",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     15.55,
+     -4.45,
+     7.2
+    ],
+    [
+     15.55,
+     -4.45,
+     6.84
+    ],
+    [
+     16.1,
+     -4.45,
+     6.82
+    ],
+    [
+     16.325,
+     -4.05,
+     6.8
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống thoát hành lang T3 uPVC Ø60 → DP-TRUOC-2",
+   "connects_to": [
+    "dx-thoat-185",
+    "dx-thoat-170"
+   ],
+   "circuit": null,
+   "note": "Dưới dầm biên DB2 (+6,95), cách trục cáp R-NGOAI ≥ 0,25 m.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-187",
+   "ref": "PT-LD-T2",
+   "kind": "point",
+   "type": "cau_thu_mai",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     15.4,
+     -9.8,
+     3.6
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Phễu thu lối đi T2 trước VP Ø60",
+   "connects_to": [
+    "dx-thoat-188"
+   ],
+   "circuit": null,
+   "note": "Thay phễu cũ thoat-33 (nay nằm trong phòng họp VP).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-188",
+   "ref": "RUA-LD-T2",
+   "kind": "pipe",
+   "type": "ong_thoat_mua",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     15.4,
+     -9.8,
+     3.6
+    ],
+    [
+     15.4,
+     -9.8,
+     3.35
+    ],
+    [
+     15.18,
+     -9.9,
+     3.32
+    ]
+   ],
+   "d_mm": 60,
+   "label": "Ống thoát lối đi T2 Ø60 → TM 4/A (dưới sàn T2)",
+   "connects_to": [
+    "dx-thoat-187",
+    "thoat-37"
+   ],
+   "circuit": null,
+   "note": "Dưới sàn console S-T2-BC (ngoài nhà).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-189",
+   "ref": "TRAN-BON",
+   "kind": "point",
+   "type": "diem_nhan_tran_bon",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     -0.3,
+     -8.45,
+     10.54
+    ]
+   ],
+   "d_mm": 42,
+   "label": "Điểm nhận ống tràn + xả cặn bồn (ống dx-cap-33 Ø42 của hệ cấp) – máng sau",
+   "connects_to": [
+    "dx-cap-33",
+    "dx-thoat-158",
+    "BON-1500L"
+   ],
+   "circuit": null,
+   "note": "Ống tràn (miệng +13,05) + van xả cặn đáy bồn gom chung, đi trên mặt mái, xả vào máng sau; lưới chắn côn trùng đầu tràn. [soát ướt 24/11] Bỏ tuyến TRAN-BON Ø34 cũ: trùng ống tràn dx-cap-33 Ø42 của hệ cấp (1 bồn 2 ống tràn, Ø34 lại nhỏ hơn quy tắc ống tràn ≥ ống vào Ø32 + 1 cỡ) và cắt ống CB dx-cap-32 (0,20; −7,50) + ống C-T1 dx-cap-22 trên mái. Hệ thoát chỉ nhận vào máng sau tại y −8,45 (khe khí ≥ 0,10).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.3,
+     -7.5,
+     13.05
+    ],
+    [
+     0.3,
+     -7.5,
+     11.08
+    ],
+    [
+     -0.3,
+     -7.5,
+     11.0
+    ],
+    [
+     -0.3,
+     -7.5,
+     10.7
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-190",
+   "ref": "NN-A",
+   "kind": "point",
+   "type": "diem_nhan_nuoc_ngung",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     2.07,
+     -3.95,
+     4.05
+    ]
+   ],
+   "d_mm": 27,
+   "label": "Điểm nhận nước ngưng A vào xi phông lavabo A (ống do hệ ĐH vẽ)",
+   "connects_to": [
+    "dx-thoat-80",
+    "A-ML-khach",
+    "A-ML-ngu",
+    "dx-dh-64",
+    "dx-dh-65",
+    "dx-dh-66",
+    "dx-dh-67"
+   ],
+   "circuit": null,
+   "note": "Âm tường T2-W06 lên phía ranh C, âm tường T2-W02 (không có cửa), vòng mặt nam cột 2/C trong nẹp rồi nối Y vào thân ống TM D60 2/C cũ (thoat-34) ở +5,78. Không đi được về WC A / bếp A bằng tự chảy: phải qua đầu cửa PN A (đỉnh cửa +5,80, lanh tô tới ≈ +5,95, dàn lạnh đáy +5,85). Cần dò chân TM 2/C ở T1 (HS2023 không vẽ điểm xả); nếu không dùng được → bơm nước ngưng mini theo tuyến gas A về xi phông lavabo A. [soát ướt 24/11] Ống nước ngưng thoát cũ vẽ từ vị trí dàn lạnh của khái niệm; hệ ĐH đã dời dàn lạnh và vẽ lại ống (new_dh.json dx-dh-64, dx-dh-65, dx-dh-66, dx-dh-67) → bỏ ống trùng ở hệ thoát, chỉ giữ điểm nhận. Đầu ống ĐH: khớp.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     3.97,
+     -1.72,
+     5.86
+    ],
+    [
+     3.91,
+     -1.72,
+     5.859
+    ],
+    [
+     3.91,
+     -0.25,
+     5.842
+    ],
+    [
+     3.96,
+     -0.08,
+     5.84
+    ],
+    [
+     6.6,
+     -0.08,
+     5.808
+    ],
+    [
+     6.66,
+     -0.23,
+     5.806
+    ],
+    [
+     6.95,
+     -0.23,
+     5.802
+    ],
+    [
+     6.993,
+     -0.2,
+     5.78
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-191",
+   "ref": "NN-A2",
+   "kind": "point",
+   "type": "dau_ra_nuoc_ngung",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     3.8,
+     -2.45,
+     5.99
+    ]
+   ],
+   "d_mm": 21,
+   "label": "Đầu ra nước ngưng dàn A-ML-ngu (ống dx-dh-65 – hệ ĐH)",
+   "connects_to": [
+    "A-ML-ngu",
+    "dx-dh-65",
+    "dx-thoat-190"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Đoạn ống cũ bỏ (trùng hệ ĐH, vị trí dàn lạnh đã đổi); điểm lấy theo đầu ống dx-dh-65.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     3.85,
+     -2.42,
+     5.885
+    ],
+    [
+     3.91,
+     -2.42,
+     5.884
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-192",
+   "ref": "NN-B",
+   "kind": "point",
+   "type": "diem_nhan_nuoc_ngung",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.45,
+     -8.4,
+     4.05
+    ]
+   ],
+   "d_mm": 27,
+   "label": "Điểm nhận nước ngưng B vào xi phông lavabo B (ống do hệ ĐH vẽ)",
+   "connects_to": [
+    "dx-thoat-81",
+    "B-ML-khach",
+    "B-ML-ngu",
+    "dx-dh-68",
+    "dx-dh-69",
+    "dx-dh-70",
+    "dx-dh-71"
+   ],
+   "circuit": null,
+   "note": "Đầu trái dàn lạnh nằm trên WC B (x < 1,80): xuyên tường T2-W14a (ô cửa cũ đã xây bịt) sang WC B, âm tường xuống xi phông lavabo B; không qua cửa nào. [soát ướt 24/11] Ống nước ngưng thoát cũ vẽ từ vị trí dàn lạnh của khái niệm; hệ ĐH đã dời dàn lạnh và vẽ lại ống (new_dh.json dx-dh-68, dx-dh-69, dx-dh-70, dx-dh-71) → bỏ ống trùng ở hệ thoát, chỉ giữ điểm nhận. Đầu ống ĐH: khớp.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     1.37,
+     -7.88,
+     5.86
+    ],
+    [
+     1.37,
+     -7.95,
+     5.859
+    ],
+    [
+     0.75,
+     -7.95,
+     5.852
+    ],
+    [
+     0.75,
+     -8.03,
+     5.851
+    ],
+    [
+     0.75,
+     -8.03,
+     4.1
+    ],
+    [
+     0.45,
+     -8.1,
+     4.05
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-193",
+   "ref": "NN-B2",
+   "kind": "point",
+   "type": "dau_ra_nuoc_ngung",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     4.02,
+     -6.45,
+     5.99
+    ]
+   ],
+   "d_mm": 21,
+   "label": "Đầu ra nước ngưng dàn B-ML-khach (ống dx-dh-68 – hệ ĐH)",
+   "connects_to": [
+    "B-ML-khach",
+    "dx-dh-68",
+    "dx-thoat-192"
+   ],
+   "circuit": null,
+   "note": "Tự chảy không được (đường âm tường phải qua 2 cửa PN B ở +5,80). Bơm nước ngưng mini trong dàn lạnh, ống đẩy lên trần đi cùng tuyến gas B (khái niệm G-B) trên bếp B, xuống âm tường trục A tại x 2,90 vào xi phông chậu B (khái niệm: \"xi phông chậu bếp B\"). [soát ướt 24/11] Đoạn ống cũ bỏ (trùng hệ ĐH, vị trí dàn lạnh đã đổi); điểm lấy theo đầu ống dx-dh-68.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     3.97,
+     -6.2,
+     5.95
+    ],
+    [
+     3.97,
+     -6.2,
+     6.7
+    ],
+    [
+     3.95,
+     -7.95,
+     6.7
+    ],
+    [
+     2.9,
+     -8.57,
+     6.69
+    ],
+    [
+     2.9,
+     -9.87,
+     6.68
+    ],
+    [
+     2.9,
+     -9.87,
+     4.1
+    ],
+    [
+     2.9,
+     -9.6,
+     4.05
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-194",
+   "ref": "NN-VP",
+   "kind": "point",
+   "type": "diem_nhan_nuoc_ngung",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.05,
+     -7.75,
+     4.05
+    ]
+   ],
+   "d_mm": 27,
+   "label": "Điểm nhận nước ngưng VP vào xi phông lavabo VP (ống do hệ ĐH vẽ)",
+   "connects_to": [
+    "dx-thoat-82",
+    "VP-ML-1",
+    "VP-ML-2",
+    "dx-dh-72",
+    "dx-dh-73",
+    "dx-dh-74",
+    "dx-dh-75"
+   ],
+   "circuit": null,
+   "note": "Cassette có bơm sẵn đẩy lên +6,86; ống trong trần VP dưới dầm thép (≥ +6,90) → qua vách ALC trên cửa WC VP → âm tường T2-W18a xuống lavabo VP. Phải luồn qua vách kính phòng họp T2-W23 ở +6,84: thay phần kính trên trần thả (+6,60…+6,87) bằng tấm bịt. [soát ướt 24/11] Ống nước ngưng thoát cũ vẽ từ vị trí dàn lạnh của khái niệm; hệ ĐH đã dời dàn lạnh và vẽ lại ống (new_dh.json dx-dh-72, dx-dh-73, dx-dh-74, dx-dh-75) → bỏ ống trùng ở hệ thoát, chỉ giữ điểm nhận. Đầu ống ĐH: khớp.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     13.5,
+     -7.5,
+     6.86
+    ],
+    [
+     8.2,
+     -7.5,
+     6.796
+    ],
+    [
+     6.85,
+     -7.5,
+     6.78
+    ],
+    [
+     6.78,
+     -7.7,
+     6.777
+    ],
+    [
+     6.78,
+     -7.7,
+     4.1
+    ],
+    [
+     7.05,
+     -7.8,
+     4.05
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-195",
+   "ref": "NN-VP1",
+   "kind": "point",
+   "type": "dau_ra_nuoc_ngung",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     9.5,
+     -7.1,
+     6.84
+    ]
+   ],
+   "d_mm": 21,
+   "label": "Đầu ra nước ngưng dàn VP-ML-1 (ống dx-dh-73 – hệ ĐH)",
+   "connects_to": [
+    "VP-ML-1",
+    "dx-dh-73",
+    "dx-thoat-194"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Đoạn ống cũ bỏ (trùng hệ ĐH, vị trí dàn lạnh đã đổi); điểm lấy theo đầu ống dx-dh-73.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     9.9,
+     -7.5,
+     6.62
+    ],
+    [
+     9.9,
+     -7.5,
+     6.84
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-196",
+   "ref": "NN-D",
+   "kind": "point",
+   "type": "diem_nhan_nuoc_ngung",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     1.88,
+     -4.75,
+     7.65
+    ]
+   ],
+   "d_mm": 27,
+   "label": "Điểm nhận nước ngưng D vào xi phông lavabo D (ống do hệ ĐH vẽ)",
+   "connects_to": [
+    "dx-thoat-83",
+    "D-ML-khach",
+    "D-ML-ngu",
+    "dx-dh-76",
+    "dx-dh-77",
+    "dx-dh-78",
+    "dx-dh-79"
+   ],
+   "circuit": null,
+   "note": "Âm tường ALC T3-W21 → T3-W22 → T3-W28, đi trên lanh tô cửa PN D và WC D (đỉnh cửa +9,40) → lavabo D. Khái niệm ghi chậu bếp D: không có tường dẫn tới chậu. [soát ướt 24/11] Ống nước ngưng thoát cũ vẽ từ vị trí dàn lạnh của khái niệm; hệ ĐH đã dời dàn lạnh và vẽ lại ống (new_dh.json dx-dh-76, dx-dh-77, dx-dh-78, dx-dh-79) → bỏ ống trùng ở hệ thoát, chỉ giữ điểm nhận. Đầu ống ĐH: khớp.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     4.07,
+     -1.75,
+     9.62
+    ],
+    [
+     3.91,
+     -1.75,
+     9.618
+    ],
+    [
+     3.91,
+     -3.5,
+     9.597
+    ],
+    [
+     2.42,
+     -3.5,
+     9.579
+    ],
+    [
+     2.42,
+     -4.85,
+     9.563
+    ],
+    [
+     2.42,
+     -4.85,
+     7.85
+    ],
+    [
+     1.88,
+     -4.75,
+     7.65
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-197",
+   "ref": "NN-D2",
+   "kind": "point",
+   "type": "dau_ra_nuoc_ngung",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     2.05,
+     -3.4,
+     9.59
+    ]
+   ],
+   "d_mm": 21,
+   "label": "Đầu ra nước ngưng dàn D-ML-ngu (ống dx-dh-76 – hệ ĐH)",
+   "connects_to": [
+    "D-ML-ngu",
+    "dx-dh-76",
+    "dx-thoat-196"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Đoạn ống cũ bỏ (trùng hệ ĐH, vị trí dàn lạnh đã đổi); điểm lấy theo đầu ống dx-dh-76.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     3.85,
+     -2.15,
+     9.625
+    ],
+    [
+     3.91,
+     -2.15,
+     9.624
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-198",
+   "ref": "NN-E",
+   "kind": "point",
+   "type": "diem_nhan_nuoc_ngung",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.43,
+     -7.75,
+     7.65
+    ]
+   ],
+   "d_mm": 27,
+   "label": "Điểm nhận nước ngưng E vào xi phông lavabo E (ống do hệ ĐH vẽ)",
+   "connects_to": [
+    "dx-thoat-84",
+    "E-ML-khach",
+    "E-ML-ngu",
+    "dx-dh-80",
+    "dx-dh-81",
+    "dx-dh-82",
+    "dx-dh-83"
+   ],
+   "circuit": null,
+   "note": "Âm tường T3-W23/W24 (trên lanh tô cửa PN E, bếp E) → T3-W30 → chậu bếp E. [soát ướt 24/11] Ống nước ngưng thoát cũ vẽ từ vị trí dàn lạnh của khái niệm; hệ ĐH đã dời dàn lạnh và vẽ lại ống (new_dh.json dx-dh-80, dx-dh-81, dx-dh-82, dx-dh-83) → bỏ ống trùng ở hệ thoát, chỉ giữ điểm nhận. Đầu ống ĐH: khớp.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     2.15,
+     -7.22,
+     9.62
+    ],
+    [
+     2.15,
+     -7.3,
+     9.619
+    ],
+    [
+     3.56,
+     -7.3,
+     9.602
+    ],
+    [
+     5.21,
+     -7.3,
+     9.582
+    ],
+    [
+     5.21,
+     -8.3,
+     9.57
+    ],
+    [
+     5.21,
+     -8.3,
+     7.85
+    ],
+    [
+     4.88,
+     -8.35,
+     7.65
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-199",
+   "ref": "NN-E2",
+   "kind": "point",
+   "type": "dau_ra_nuoc_ngung",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     2.35,
+     -7.4,
+     9.59
+    ]
+   ],
+   "d_mm": 21,
+   "label": "Đầu ra nước ngưng dàn E-ML-ngu (ống dx-dh-80 – hệ ĐH)",
+   "connects_to": [
+    "E-ML-ngu",
+    "dx-dh-80",
+    "dx-thoat-198"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Đoạn ống cũ bỏ (trùng hệ ĐH, vị trí dàn lạnh đã đổi); điểm lấy theo đầu ống dx-dh-80.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     3.5,
+     -8.25,
+     9.64
+    ],
+    [
+     3.56,
+     -8.25,
+     9.639
+    ],
+    [
+     3.56,
+     -7.3,
+     9.628
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-200",
+   "ref": "NN-G",
+   "kind": "point",
+   "type": "diem_nhan_nuoc_ngung",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     10.6,
+     -9.53,
+     7.65
+    ]
+   ],
+   "d_mm": 27,
+   "label": "Điểm nhận nước ngưng G vào xi phông/bẫy mỡ chậu bếp G (ống do hệ ĐH vẽ)",
+   "connects_to": [
+    "dx-thoat-90",
+    "G-ML-khach",
+    "G-ML-ngu",
+    "dx-dh-84",
+    "dx-dh-85",
+    "dx-dh-86",
+    "dx-dh-87"
+   ],
+   "circuit": null,
+   "note": "Âm tường T3-W26 → T3-W02 (tường ranh A, không có ô cửa) → chậu bếp G. [soát ướt 24/11] Ống nước ngưng thoát cũ vẽ từ vị trí dàn lạnh của khái niệm; hệ ĐH đã dời dàn lạnh và vẽ lại ống (new_dh.json dx-dh-84, dx-dh-85, dx-dh-86, dx-dh-87) → bỏ ống trùng ở hệ thoát, chỉ giữ điểm nhận. Đầu ống ĐH: khớp.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     11.98,
+     -7.75,
+     9.62
+    ],
+    [
+     12.03,
+     -7.75,
+     9.619
+    ],
+    [
+     12.03,
+     -9.9,
+     9.594
+    ],
+    [
+     10.6,
+     -9.9,
+     9.576
+    ],
+    [
+     10.6,
+     -9.9,
+     7.85
+    ],
+    [
+     10.6,
+     -9.53,
+     7.65
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-201",
+   "ref": "NN-G2",
+   "kind": "point",
+   "type": "dau_ra_nuoc_ngung",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     12.12,
+     -7.72,
+     9.59
+    ]
+   ],
+   "d_mm": 21,
+   "label": "Đầu ra nước ngưng dàn G-ML-ngu (ống dx-dh-84 – hệ ĐH)",
+   "connects_to": [
+    "G-ML-ngu",
+    "dx-dh-84",
+    "dx-thoat-200"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Đoạn ống cũ bỏ (trùng hệ ĐH, vị trí dàn lạnh đã đổi); điểm lấy theo đầu ống dx-dh-84.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     12.08,
+     -8.25,
+     9.62
+    ],
+    [
+     12.03,
+     -8.25,
+     9.619
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-202",
+   "ref": "NN-SV",
+   "kind": "point",
+   "type": "diem_nhan_nuoc_ngung",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     16.325,
+     -4.05,
+     9.4
+    ]
+   ],
+   "d_mm": 27,
+   "label": "Điểm nhận nước ngưng server vào phễu hở trên ống mưa DP-TRUOC-2 (ống do hệ ĐH vẽ)",
+   "connects_to": [
+    "dx-thoat-170",
+    "SV-ML",
+    "dx-dh-88",
+    "dx-dh-89"
+   ],
+   "circuit": null,
+   "note": "Xuyên T3-W19 ra hành lang ngay tại máy, đi nổi trong nẹp sát trần (+9,64 → +9,53, trên đầu cửa sổ WG-PK +9,50 và cửa +9,40) → ống mưa DP-TRUOC-2. Không đi trong phòng server. [soát ướt 24/11] Ống nước ngưng thoát cũ vẽ từ vị trí dàn lạnh của khái niệm; hệ ĐH đã dời dàn lạnh và vẽ lại ống (new_dh.json dx-dh-88, dx-dh-89) → bỏ ống trùng ở hệ thoát, chỉ giữ điểm nhận. Đầu ống ĐH: khớp.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     8.75,
+     -5.1,
+     9.64
+    ],
+    [
+     8.75,
+     -4.9,
+     9.638
+    ],
+    [
+     15.9,
+     -4.9,
+     9.552
+    ],
+    [
+     16.325,
+     -4.05,
+     9.54
+    ]
+   ]
+  },
+  {
+   "id": "dx-thoat-203",
+   "ref": "BIT-24",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.478,
+     -8.351,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bỏ nhánh lavabo WC3 cũ (thoat-24)",
+   "connects_to": [
+    "thoat-24"
+   ],
+   "circuit": null,
+   "note": "WC3 2023 bỏ; tháo ống trần T1, bịt lỗ sàn.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-204",
+   "ref": "BIT-25",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.609,
+     -9.147,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bỏ nhánh bồn cầu WC3 cũ (thoat-25)",
+   "connects_to": [
+    "thoat-25"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-205",
+   "ref": "BIT-26",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.59,
+     -9.833,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bỏ nhánh phễu WC3 cũ (thoat-26/27)",
+   "connects_to": [
+    "thoat-26"
+   ],
+   "circuit": null,
+   "note": "Gồm phễu thoat-27.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-206",
+   "ref": "BIT-28",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     1.395,
+     -9.454,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bịt phễu thu WC3 cũ (thoat-28)",
+   "connects_to": [
+    "thoat-28"
+   ],
+   "circuit": null,
+   "note": "Nằm gần lõi bồn cầu B mới (1,40; −9,45) – khoan lõi mới, bịt phần thừa.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-207",
+   "ref": "BIT-41",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.372,
+     -9.858,
+     3.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Tháo đoạn TM D60 1*/A trong hộp K1 (thoat-41)",
+   "connects_to": [
+    "thoat-41"
+   ],
+   "circuit": null,
+   "note": "Mái cũ thành sàn T3 → hết nhận mưa; tháo đoạn trong hộp để lấy chỗ, bịt chân.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-208",
+   "ref": "BIT-35",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     6.993,
+     -9.862,
+     6.95
+    ]
+   ],
+   "d_mm": null,
+   "label": "Tháo TM D60 2/A (thoat-35)",
+   "connects_to": [
+    "thoat-35"
+   ],
+   "circuit": null,
+   "note": "Nằm trong hộp K3 – dùng lại lỗ sê nô/sàn.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-209",
+   "ref": "BIT-34",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     6.993,
+     -0.152,
+     6.95
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bịt đầu trên TM D60 2/C (thoat-34) trong lớp lấp sê nô",
+   "connects_to": [
+    "thoat-34"
+   ],
+   "circuit": null,
+   "note": "Hết nhận mưa; THÂN ỐNG dùng lại làm ống đứng nước ngưng căn A (NN-A) nếu dò được chân ống.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-210",
+   "ref": "BIT-29",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     7.823,
+     -0.365,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bịt phễu sân thượng cũ (thoat-29, nay trong khách A)",
+   "connects_to": [
+    "thoat-29"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-211",
+   "ref": "BIT-31",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     14.728,
+     -5.297,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bịt phễu cũ trong phòng họp (thoat-31)",
+   "connects_to": [
+    "thoat-31"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-212",
+   "ref": "BIT-33",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     14.728,
+     -9.627,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bịt phễu cũ trong phòng họp (thoat-33)",
+   "connects_to": [
+    "thoat-33"
+   ],
+   "circuit": null,
+   "note": "Thay bằng phễu lối đi PT-LD-T2.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-213",
+   "ref": "BIT-36",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T2",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     14.927,
+     -5.314,
+     3.6
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bịt miệng TM 4/B trong phòng họp (thoat-36)",
+   "connects_to": [
+    "thoat-36"
+   ],
+   "circuit": null,
+   "note": "Giữ thân ống cho phễu lối đi thoat-32 nếu dò được đường nối dưới sàn.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-214",
+   "ref": "TT-T2-WCB",
+   "kind": "box",
+   "type": "tran_tha",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.15,
+     -9.85,
+     6.48
+    ],
+    [
+     1.8,
+     -8.0,
+     6.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Trần thả +6,50 WC B",
+   "connects_to": [],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Ống cấp B (lạnh +6,55 / nóng +6,60), C-B, TH1 đi trong trần WC B → trần thả phải ≤ +6,50 (hệ điện đang giả định +6,60, hệ ĐH +6,17: thống nhất +6,50 hoặc thấp hơn).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-thoat-215",
+   "ref": "TT-T2-BEPB2",
+   "kind": "box",
+   "type": "tran_tha",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     1.9,
+     -9.85,
+     6.48
+    ],
+    [
+     3.6,
+     -9.25,
+     6.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Trần thả +6,50 dải trên tủ bếp B (x 1,90–3,60)",
+   "connects_to": [],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Nối dài dải trần bếp B (dx-thoat-145) về x 1,90 theo giả định hệ cấp: giấu ống chính B Ø25 +6,55 và ống nóng +6,60.",
+   "uncertain": false
+  }
+ ],
+ "review": {
+  "reviewer": "Soát ướt (cấp + thoát) – phản biện độc lập, 24/11/2026 (tools/dx_wet_review_check.py + dx_wet_review_fix.py)",
+  "fixes": [
+   "HG-K1-T3 (dx-thoat-131): hộp K1 T3 ăn 0,10 m vào bàn treo PN E (x ≥ 0,45, layout chủ nhà chốt) → x ≤ 0,48 (TH1 Ø90 mép x 0,465), nới y tới −9,49 trên bục gỗ hộp ống để đặt ống C-B.",
+   "TH2 + S-AD (dx-thoat-47/52/114/133): lõi thông hơi K2 cách dầm 0,04 m (tự kiểm [E] đã báo XEM) và chồng lõi ống cấp C-A → TH2 lên tại (0,34; −4,735), lõi Ø75 cách dầm 0,10; hộp S-AD rộng tới x 0,38.",
+   "XI-D + LK3-01 (dx-thoat-24/109): ống xả bồn cầu D lệch trục bồn cầu 0,13 m → (0,56; −4,645), dốc ngang 1,4 % (≥ 1,2 %).",
+   "TH3 (dx-thoat-49): đoạn ngang ở +10,00 cắt nhánh cấp G (dx-cap-138/139/143) → +10,12 (trên lớp ống cấp, dưới đáy thép mái ≥ +10,6).",
+   "TRAN-BON (dx-thoat-189): ống tràn bồn vẽ 2 lần (thoát Ø34 + cấp Ø42), bản thoát còn cắt ống CB và C-T1 trên mái → đổi thành điểm nhận ở máng sau; giữ ống Ø42 của hệ cấp.",
+   "Nước ngưng (dx-thoat-190…202): 13 ống NN-* vẽ từ vị trí dàn lạnh của khái niệm, trùng 19 ống nước ngưng hệ ĐH và xuyên qua 5 dàn lạnh đã dời (B-khách, VP-1/2, D-khách, G-khách, server) → đổi thành điểm nhận tại xi phông / phễu + điểm đầu dàn, tham chiếu id hệ ĐH.",
+   "Độ dốc (dx-thoat-11/13/22/37/181): 4 đoạn chuyển hướng Ø60 dốc 2,36–2,46 % (< 2,5 % TCVN 4474) và FM-1 Ø110 1,19 % (< 1,2 %) → chỉnh cao độ 1–2 mm.",
+   "Lavabo A (dx-thoat-14/15/93): ống Ø42 chạy chéo 0,56 m trên sàn, chui dưới chân vách kính tắm cố định T2-G04 (va chạm) → đi trong rãnh tường T2-W07a tới x 1,55, lõi dời (1,55; −4,06).",
+   "Thêm 2 vùng trần thả (TT-T2-WCB, TT-T2-BEPB2): hệ cấp giả định có trần +6,50 ở WC B và dải trên tủ bếp B nhưng hệ thoát chưa vẽ; hệ điện ghi WC B +6,60 (sẽ đè lên ống)."
+  ],
+  "remaining_issues": [
+   "TỦ ĐIỆN TĐ-C (dx-dien-25) trên mặt phòng server của vách T3-W15, cách ống cấp lavabo E (mặt WC E) 0,27 m – không nằm dưới ống nhưng cùng 1 vách ALC 100: chống thấm kỹ mặt WC hoặc dời lavabo E (Q-C5).",
+   "HỆ ĐIỆN: đầu nối bình NL D dời +0,07 theo bình (dx-cap-111); trần thả WC B phải ≤ +6,50 (ống cấp B ở +6,55/+6,60).",
+   "TH1 Ø90 nhỏ hơn ống đứng S1 Ø110 1 cỡ, là ống thông hơi mở duy nhất của toàn bộ 6 WC (TCVN 4474 thường lấy bằng ống đứng). Lên Ø110 thì lõi Ø130 chỉ cách dầm D1/A 0,09 – KS M&E + kết cấu quyết.",
+   "TH2/TH3 Ø60 cho ống rơi Ø110 (1 và 2 bồn cầu) – chấp nhận như thông hơi phụ; nối thông hơi ngang dưới sàn (dưới mép tràn thiết bị) phải dốc về ống đứng (đã dốc 1 %).",
+   "XI-A nối vào C-1-XI cách chân ống rơi K2 ≈ 0,3 m; XI-VP nối vào S3 ngay trên cút chân (+3,28) – vùng áp dư chân ống; KS M&E duyệt hoặc dời điểm nối ≥ 0,75 m (TN-Q3).",
+   "Đỉnh S1 và đỉnh S3: 2 nhánh Ø110 vào cùng cao độ → chạc Y kép Ø110; đỉnh S3 còn tê thông hơi trong khoảng 0,35 m dưới đáy sê nô – kiểm chiều cao phụ kiện thực.",
+   "Ống lavabo A vẫn có 0,16 m trong lớp cán sàn khu tắm (cần ≥ 50 mm) và chạy trong rãnh tường gạch 100 (sâu ≈ 50) – có thể dùng Ø34 cho lavabo; ống lavabo E đi nổi chân tường x 6,62 trong hộp ốp 80×80 (TN-Q11).",
+   "Hầm tự hoại 2,7 m³ < cận trên 3,04 m³ (chỉ nước đen, 2 người/căn) → hút bùn 12 tháng; 3 người/căn → 2,8–3,8 m³: hút 6 tháng hoặc thêm bể 2 m³ (TN-Q7). Nước xám ra hố ga → mương sau như HS2023 (không qua xử lý) – lắp bẫy mỡ 5 bếp (TN-Q12).",
+   "Căn A chưa có máy giặt trong mô hình: hệ cấp có tê chờ, hệ thoát chưa có phễu/lõi – nếu đặt máy giặt A thì cần thêm (Q-C4).",
+   "38 lõi khoan sàn + 4 lõi đáy sê nô + 6 lỗ ALC: KS kết cấu duyệt (TN-Q5); các lõi mới đều ≥ 0,10 từ mặt dầm, trừ những chỗ ghi XEM trong self_check.",
+   "Kiểm chéo lúc ghi (dx_wet_review_check.py): ống cấp/thoát không va chạm ống, cáp, ống gió, tủ, dàn lạnh của new_dien.json / new_dh.json hiện hành."
+  ],
+  "standards_checked": [
+   "TCVN 4474:1987 – Ø nhánh xí ≥ 100, độ dốc tối thiểu (Ø60 2,5 % / Ø90 1,5 % / Ø110 1,2 %, kiểm từng đoạn), thông hơi ≥ 0,7 m trên mái, lỗ thông tắc ở chân ống / chỗ đổi hướng, ống đứng thông hơi (TH1 Ø90 nhỏ hơn S1 Ø110 1 cỡ – xem tồn tại)",
+   "EN 12056-2:2000 (tham khảo) – đương lượng DU, K 0,5: S1 2,5 l/s < 4,3; G1 1,86 l/s < 2,6; ống ngang nửa đầy Ø110 2 % 5,2 l/s",
+   "TCVN 7957:2008 + TCVN 10334:2014 – thể tích hầm tự hoại W = Wn + Wc (hầm 2,7 m³; cần 2,26–3,04 m³ nước đen) → tách nước xám bắt buộc",
+   "QCVN 06:2022/BXD – vòng chặn cháy / chèn kín ống uPVC xuyên sàn giữa các căn (TN-Q16)",
+   "Quyết định chủ nhà 24/11 – mọi ống T2 xuống đất qua trục WC1 (K1): kiểm lại – K1 là ống đứng duy nhất xuống đất; K2/K3 là ống rơi T3, dừng ở trần T1"
+  ],
+  "coverage_summary": {
+   "A-chau": {
+    "fl": "T2",
+    "loai": "sink",
+    "phong": "T2-02",
+    "cap": [
+     "dx-cap-67"
+    ],
+    "thoat": [
+     "dx-thoat-11",
+     "dx-thoat-54",
+     "dx-thoat-86"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-bon-cau": {
+    "fl": "T2",
+    "loai": "toilet",
+    "phong": "T2-04",
+    "cap": [
+     "dx-cap-63"
+    ],
+    "thoat": [
+     "dx-thoat-12"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-vung-tam": {
+    "fl": "T2",
+    "loai": "shower_area",
+    "phong": "T2-04",
+    "cap": [
+     "dx-cap-65"
+    ],
+    "thoat": [
+     "dx-thoat-13",
+     "dx-thoat-70"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-sen": {
+    "fl": "T2",
+    "loai": "shower_head",
+    "phong": "T2-04",
+    "cap": [
+     "dx-cap-65"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-lavabo": {
+    "fl": "T2",
+    "loai": "basin",
+    "phong": "T2-04",
+    "cap": [
+     "dx-cap-66"
+    ],
+    "thoat": [
+     "dx-thoat-14",
+     "dx-thoat-80"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-binh-nong": {
+    "fl": "T2",
+    "loai": "water_heater",
+    "phong": "T2-04",
+    "cap": [
+     "dx-cap-64"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-ML-khach": {
+    "fl": "T2",
+    "loai": "ac_indoor",
+    "phong": "T2-01",
+    "cap": [],
+    "thoat": [
+     "dx-thoat-190"
+    ],
+    "dh": [
+     "dx-dh-2"
+    ],
+    "ket_qua": "OK"
+   },
+   "A-ML-ngu": {
+    "fl": "T2",
+    "loai": "ac_indoor",
+    "phong": "T2-03",
+    "cap": [],
+    "thoat": [
+     "dx-thoat-190",
+     "dx-thoat-191"
+    ],
+    "dh": [
+     "dx-dh-1"
+    ],
+    "ket_qua": "OK"
+   },
+   "B-chau": {
+    "fl": "T2",
+    "loai": "sink",
+    "phong": "T2-06",
+    "cap": [
+     "dx-cap-85"
+    ],
+    "thoat": [
+     "dx-thoat-19",
+     "dx-thoat-87"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-may-giat": {
+    "fl": "T2",
+    "loai": "washer",
+    "phong": "T2-06",
+    "cap": [
+     "dx-cap-86"
+    ],
+    "thoat": [
+     "dx-thoat-20",
+     "dx-thoat-76"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-bon-cau": {
+    "fl": "T2",
+    "loai": "toilet",
+    "phong": "T2-08",
+    "cap": [
+     "dx-cap-83"
+    ],
+    "thoat": [
+     "dx-thoat-16"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-vung-tam": {
+    "fl": "T2",
+    "loai": "shower_area",
+    "phong": "T2-08",
+    "cap": [
+     "dx-cap-82"
+    ],
+    "thoat": [
+     "dx-thoat-17",
+     "dx-thoat-71"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-sen": {
+    "fl": "T2",
+    "loai": "shower_head",
+    "phong": "T2-08",
+    "cap": [
+     "dx-cap-82"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-lavabo": {
+    "fl": "T2",
+    "loai": "basin",
+    "phong": "T2-08",
+    "cap": [
+     "dx-cap-84"
+    ],
+    "thoat": [
+     "dx-thoat-18",
+     "dx-thoat-81"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-binh-nong": {
+    "fl": "T2",
+    "loai": "water_heater",
+    "phong": "T2-08",
+    "cap": [
+     "dx-cap-81"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-ML-khach": {
+    "fl": "T2",
+    "loai": "ac_indoor",
+    "phong": "T2-05",
+    "cap": [],
+    "thoat": [
+     "dx-thoat-192",
+     "dx-thoat-193"
+    ],
+    "dh": [
+     "dx-dh-4"
+    ],
+    "ket_qua": "OK"
+   },
+   "B-ML-ngu": {
+    "fl": "T2",
+    "loai": "ac_indoor",
+    "phong": "T2-07",
+    "cap": [],
+    "thoat": [
+     "dx-thoat-192"
+    ],
+    "dh": [
+     "dx-dh-3"
+    ],
+    "ket_qua": "OK"
+   },
+   "VP-bon-cau": {
+    "fl": "T2",
+    "loai": "toilet",
+    "phong": "T2-11",
+    "cap": [
+     "dx-cap-98"
+    ],
+    "thoat": [
+     "dx-thoat-21"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "VP-lavabo": {
+    "fl": "T2",
+    "loai": "basin",
+    "phong": "T2-11",
+    "cap": [
+     "dx-cap-99"
+    ],
+    "thoat": [
+     "dx-thoat-22",
+     "dx-thoat-82"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "VP-vung-tam": {
+    "fl": "T2",
+    "loai": "shower_area",
+    "phong": "T2-11",
+    "cap": [
+     "dx-cap-97"
+    ],
+    "thoat": [
+     "dx-thoat-23",
+     "dx-thoat-72"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "VP-sen": {
+    "fl": "T2",
+    "loai": "shower_head",
+    "phong": "T2-11",
+    "cap": [
+     "dx-cap-97"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "VP-binh-nong": {
+    "fl": "T2",
+    "loai": "water_heater",
+    "phong": "T2-11",
+    "cap": [
+     "dx-cap-96"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "VP-ML-1": {
+    "fl": "T2",
+    "loai": "ac_cassette",
+    "phong": "T2-09",
+    "cap": [],
+    "thoat": [
+     "dx-thoat-194",
+     "dx-thoat-195"
+    ],
+    "dh": [
+     "dx-dh-5"
+    ],
+    "ket_qua": "OK"
+   },
+   "VP-ML-2": {
+    "fl": "T2",
+    "loai": "ac_cassette",
+    "phong": "T2-10",
+    "cap": [],
+    "thoat": [
+     "dx-thoat-194"
+    ],
+    "dh": [
+     "dx-dh-6"
+    ],
+    "ket_qua": "OK"
+   },
+   "D-chau-rua": {
+    "fl": "T3",
+    "loai": "sink",
+    "phong": "T3-02",
+    "cap": [
+     "dx-cap-115"
+    ],
+    "thoat": [
+     "dx-thoat-28",
+     "dx-thoat-88"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "D-may-giat": {
+    "fl": "T3",
+    "loai": "washer",
+    "phong": "T3-02",
+    "cap": [
+     "dx-cap-116"
+    ],
+    "thoat": [
+     "dx-thoat-27",
+     "dx-thoat-77"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "D-bon-cau": {
+    "fl": "T3",
+    "loai": "toilet",
+    "phong": "T3-04",
+    "cap": [
+     "dx-cap-112"
+    ],
+    "thoat": [
+     "dx-thoat-24"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "D-lavabo": {
+    "fl": "T3",
+    "loai": "basin",
+    "phong": "T3-04",
+    "cap": [
+     "dx-cap-114"
+    ],
+    "thoat": [
+     "dx-thoat-29",
+     "dx-thoat-83"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "D-tam": {
+    "fl": "T3",
+    "loai": "shower",
+    "phong": "T3-04",
+    "cap": [
+     "dx-cap-113"
+    ],
+    "thoat": [
+     "dx-thoat-25",
+     "dx-thoat-73"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "D-binh-nong": {
+    "fl": "T3",
+    "loai": "water_heater",
+    "phong": "T3-04",
+    "cap": [
+     "dx-cap-111"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "E-may-giat": {
+    "fl": "T3",
+    "loai": "washer",
+    "phong": "T3-06",
+    "cap": [
+     "dx-cap-133"
+    ],
+    "thoat": [
+     "dx-thoat-34",
+     "dx-thoat-78"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "E-chau": {
+    "fl": "T3",
+    "loai": "sink",
+    "phong": "T3-06",
+    "cap": [
+     "dx-cap-132"
+    ],
+    "thoat": [
+     "dx-thoat-33",
+     "dx-thoat-89"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "E-lavabo": {
+    "fl": "T3",
+    "loai": "basin",
+    "phong": "T3-08",
+    "cap": [
+     "dx-cap-131"
+    ],
+    "thoat": [
+     "dx-thoat-36",
+     "dx-thoat-84"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "E-bon-cau": {
+    "fl": "T3",
+    "loai": "toilet",
+    "phong": "T3-08",
+    "cap": [
+     "dx-cap-130"
+    ],
+    "thoat": [
+     "dx-thoat-31"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "E-tam": {
+    "fl": "T3",
+    "loai": "shower",
+    "phong": "T3-08",
+    "cap": [
+     "dx-cap-129"
+    ],
+    "thoat": [
+     "dx-thoat-35",
+     "dx-thoat-74"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "E-binh-nong": {
+    "fl": "T3",
+    "loai": "water_heater",
+    "phong": "T3-08",
+    "cap": [
+     "dx-cap-128"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "G-chau-rua": {
+    "fl": "T3",
+    "loai": "sink",
+    "phong": "T3-09",
+    "cap": [
+     "dx-cap-151"
+    ],
+    "thoat": [
+     "dx-thoat-41",
+     "dx-thoat-90"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "G-may-giat": {
+    "fl": "T3",
+    "loai": "washer",
+    "phong": "T3-09",
+    "cap": [
+     "dx-cap-150"
+    ],
+    "thoat": [
+     "dx-thoat-42",
+     "dx-thoat-79"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "G-bon-cau": {
+    "fl": "T3",
+    "loai": "toilet",
+    "phong": "T3-11",
+    "cap": [
+     "dx-cap-148"
+    ],
+    "thoat": [
+     "dx-thoat-38"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "G-lavabo": {
+    "fl": "T3",
+    "loai": "basin",
+    "phong": "T3-11",
+    "cap": [
+     "dx-cap-149"
+    ],
+    "thoat": [
+     "dx-thoat-43",
+     "dx-thoat-85"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "G-binh-nong": {
+    "fl": "T3",
+    "loai": "water_heater",
+    "phong": "T3-11",
+    "cap": [
+     "dx-cap-146"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "G-tam": {
+    "fl": "T3",
+    "loai": "shower",
+    "phong": "T3-11",
+    "cap": [
+     "dx-cap-147"
+    ],
+    "thoat": [
+     "dx-thoat-39",
+     "dx-thoat-75"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-may-giat (chưa có trong mô hình)": {
+    "ghi_chu": "cấp: tê chờ dx-cap-68 trong trần WC A; thoát: CHƯA có phễu/ống chờ – nếu đặt máy giặt A cần lỗ khoan + PM-A (hỏi chủ nhà)"
+   },
+   "VP-pantry (chưa có)": {
+    "ghi_chu": "không cấp / không thoát (mô hình không có chậu pantry)"
+   },
+   "WC1 T1 – bình NL mới": {
+    "ghi_chu": "cấp: dx-cap-156/157/158 (T1)"
+   }
+  }
+ },
+ "owner_decisions": [
+  {
+   "id": "CN-2411-1059",
+   "date": "2026-11-24",
+   "time": "10:59Z",
+   "quote": "tất cả tầng 2 là xuống trục chỗ nvs 1 luôn",
+   "quote_note": "nguyên văn theo drainage.owner_decision của khái niệm; tóm tắt: toàn bộ thoát nước T2 xuống trục chỗ WC1 (góc 1*/A)",
+   "question": "Thoát nước T2 (A, B, VP) đi về đâu?",
+   "meaning": "Mọi ống thoát T2 về 1 trục K1 ở góc 1*/A (WC1) – đã làm trong đề xuất.",
+   "status": "da_chot",
+   "applied_here": "K1 duy nhất xuống đất ở góc 1*/A – đã có",
+   "questions": []
+  },
+  {
+   "id": "CN-2411-1243",
+   "date": "2026-11-24",
+   "time": "12:43Z",
+   "quote": "tầng 3 xuống theo tầng 2",
+   "question": "T3 (D, E, G) cũng về trục WC1 hay ống đứng riêng ở góc 2/A?",
+   "meaning": "Thoát T3 cũng về trục WC1 (K1) qua ống rơi K2/K3, đi ngang trần T1 – đã làm (Q1 / TN-Q1 đã chốt).",
+   "status": "da_chot",
+   "applied_here": "T3 qua K2/K3 → trần T1 → K1 (TN-Q1 đã chốt)",
+   "questions": [
+    "TN-Q1"
+   ]
+  },
+  {
+   "id": "CN-2411-1457-1",
+   "date": "2026-11-24",
+   "time": "14:57Z",
+   "quote": "đập nền wc ok",
+   "question": "(1) Đập nền WC1 + dải bếp/hành lang T1 để thay ống ngầm? (kèm: trần thả T1 +2,80 bắt buộc với phương án 1 trục)",
+   "meaning": "Đồng ý đập nền WC1 + dải bếp/hành lang T1 để thay ống ngầm (xí Ø110, xám Ø90) và mở hầm tự hoại đo thực tế. Trần thả T1 +2,80 (WC1, bếp, hành lang, giặt–sấy, sân sau, dải phòng ăn) GIỮ – đã báo chủ nhà là bắt buộc với phương án 1 trục WC1, chủ nhà không phản đối → coi như chấp nhận.",
+   "status": "da_chot",
+   "applied_here": "TN-Q2, TN-Q6 chốt; không đổi hình học",
+   "questions": [
+    "TN-Q2",
+    "TN-Q6"
+   ]
+  },
+  {
+   "id": "CN-2411-1457-2",
+   "date": "2026-11-24",
+   "time": "14:57Z",
+   "quote": "ok",
+   "question": "(2) Mỗi căn 2 hay 3 người? (3 người → thêm bể ≈ 2 m³ hoặc hút bùn 6 tháng/lần)",
+   "meaning": "CHƯA RÕ chủ nhà chọn 2 hay 3 người – đã hỏi lại. Giữ đề xuất hiện tại: 2 người/căn, hầm tự hoại 2,7 m³ hiện hữu, hút bùn 12 tháng/lần; KHÔNG thiết kế bể thêm cho tới khi chủ nhà xác nhận.",
+   "status": "cho_chu_nha_xac_nhan",
+   "applied_here": "TN-Q7 chờ xác nhận; giữ hầm 2,7 m³ + hút 12 tháng, không thêm bể",
+   "questions": [
+    "TN-Q7"
+   ]
+  },
+  {
+   "id": "CN-2411-1457-6",
+   "date": "2026-11-24",
+   "time": "14:57Z",
+   "quote": "ok",
+   "question": "(6) Ống xả mưa mái sau DP-SAU-1/2 bắt mặt ngoài tường hậu, xả ra mương sau?",
+   "meaning": "Đồng ý DP-SAU-1/2 bắt ở mặt ngoài tường hậu (ngoài ranh x 0 như diềm/máng mái), xả ra mương sau.",
+   "status": "da_chot",
+   "applied_here": "TN-Q8 chốt (DP-SAU-1/2 dx-thoat-167/168 giữ như vẽ)",
+   "questions": [
+    "TN-Q8"
+   ]
+  }
+ ],
+ "dx_owner2411_patch": {
+  "script": "mep/tools/dx_owner2411_patch.py",
+  "nguon": "mep/backup/new_thoat.before-owner2411.json",
+  "sha1_noi_dung": "4a836559e3124b5c6db91497834773ea0ff700eb",
+  "ghi_chu": "sha1 của nội dung (trừ khóa này và calc.self_check) lúc script ghi – script chỉ ghi đè khi file còn nguyên như vậy hoặc còn bằng bản backup"
+ }
+}

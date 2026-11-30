@@ -1,0 +1,7176 @@
+{
+ "system": "cap",
+ "status": "de_xuat",
+ "date": "2026-11-24",
+ "basis": "site/scene.json (mặc định) + hiện trạng 2023",
+ "title": "Đề xuất cấp nước lạnh + nóng cho mặt bằng mới T2, T3 (kèm phần nối T1 / mái)",
+ "generator": "3d/work/web3d/mep/tools/dx_cap_build.py",
+ "concept": "mep/new_concept.json (khái niệm trưởng nhóm MEP 24/11/2026)",
+ "assumptions": [
+  "Theo khái niệm MEP 24/11 (new_concept.json): bồn 1 500 L giữ; cụm đồng hồ CDH trên mái cạnh bồn; ống cấp xuống qua 3 lỗ mái P1 (T1, B), P2 (A, D), P3 (E, G, VP); mỗi WC một bình nóng lạnh riêng. THEO CHỦ NHÀ 24/11 14:57Z (\"bơm tăng áp trên mái cho toàn nhà\"): 1 bơm tăng áp biến tần trên mái cạnh bồn cấp TOÀN NHÀ (7 nhánh T1, B, A, VP, D, E, G) qua 1 ống góp có áp; bypass tự chảy có van 1 chiều để mất điện / bơm hỏng vẫn có nước.",
+  "Trước 24/11 T2 tự chảy: tính đủ chuỗi tổn thất (đồng hồ, van 1 chiều, bình NL + van an toàn, ống nóng tới sen) thì Ø25 + ĐH DN20 chỉ còn 0,5–2,3 m ở đầu sen T2 → đã đổi ống C-A, C-B, C-VP Ø32 + ĐH DN25 và phao bật bơm cấp +12,20. Nay T2 qua bơm (sen 22,2–22,7 m); GIỮ Ø32 + DN25 để lúc mất điện (bypass) sen T2 còn 2,2–3,2 m. D, E, G giữ Ø25 + DN20.",
+  "Vị trí ống trong lỗ P2/P3 lệch 0,07–0,17 m so với tâm khái niệm để các ống không cắt nhau trên mái và cách thanh đan DAN ≥ 0,04 m.",
+  "Cao độ ống: T2 lạnh +6,55 / nóng +6,60 trong trần thả +6,50 (dưới đáy dầm +6,85 và dưới ống thoát T3 của khái niệm, đáy ≥ +6,64); T3 lạnh +10,00 / nóng +10,06 trong trần WC +9,80 (đáy thép mái thấp nhất ≈ +10,59); ống trên mái cao hơn mặt tấm 0,10.",
+  "WC B coi như có trần thả +6,50 như các WC khác; dải trần thả bếp B của khái niệm (x 3,60–6,70) nối dài về x 1,90 (rộng ≈ 0,6 m trên tủ bếp) để giấu ống B.",
+  "Tầng 3 vách ALC 100 mm: chỉ đục rãnh ĐỨNG ≤ 30 mm cho ống Ø20; ống ngang đi trong trần WC hoặc đi nổi sau lưng tủ bếp; không đục tường ngoài trục 1* / trục A tầng 3 (có giằng thép GT); dưới +8,20 dọc trục A là tường gạch chắn mái cũ (đục được).",
+  "Cao độ đầu ra: van bồn cầu +0,20; lavabo +0,55; chậu bếp +0,55; vòi trộn sen +1,10; vòi máy giặt +0,50…+0,90; đầu vào/ra bình NL ở đáy bình.",
+  "Giữ ống CB-D27 (bơm → +7,20) và C1-D34 (+7,20 → T1) của HS2023 nếu thử áp đạt (khái niệm); vị trí thực của 2 ống này trong góc 1*/A phải dò – tọa độ số hóa 2023 nằm trên mép dầm DM1/A.",
+  "Đương lượng theo TCVN 4513:1988 Bảng 13; vòi xịt (0,33) và máy giặt (1,0) là giả định; T1 tính theo thiết bị HS2023 + bếp 16/11.",
+  "Mỗi căn 2 người (tối đa 3), VP ≤ 11 người – như khái niệm; nhu cầu ngày 2,66 m³ lấy từ khái niệm. Chủ nhà trả lời \"ok\" 24/11 14:57Z cho câu 2 hay 3 người – chưa rõ, đã hỏi lại: GIỮ 2 người/căn (cho_chu_nha_xac_nhan); lưu lượng tính toán theo đương lượng thiết bị không đổi.",
+  "Văn phòng: mô hình không có chậu pantry → không cấp; chừa tê chờ nếu chủ nhà muốn (Q-C4).",
+  "Căn A: mô hình chưa có máy giặt → chỉ chừa tê chờ + van trong trần WC A.",
+  "Áp lực sau bơm: đặt 2,0 bar tại đầu đẩy +11,55; giới hạn tự đặt ≤ 35 m tĩnh ở thiết bị khi bơm dừng, ≤ 25 m cho mạng cũ T1 (→ van giảm áp 1,0 bar nhánh T1), ≤ 60 m (TCVN 4513) và ≤ 0,6 MPa ở bình NL khi biến tần lỗi (H0 ≤ 38 m)."
+ ],
+ "calc": {
+  "cong_thuc": {
+   "nha_o": "q = 0,2·N^(1/a) + K·N (TCVN 4513:1988), a = 2,14 (q_tc 150 l/ng.ngđ), K = 0,002 (N ≤ 300); lấy min với Σq thiết bị",
+   "van_phong": "q = 0,2·α·√N, α = 1,5 (cơ quan hành chính); lấy min với Σq thiết bị",
+   "ton_that": "Hazen-Williams C = 140 (PPR), cục bộ + 30 %; đồng hồ h = S·q² (S DN15 14,4 / DN20 5,2 / DN25 2,64)",
+   "duong_luong": {
+    "bon_cau": {
+     "N": 0.5,
+     "q_ls": 0.1
+    },
+    "voi_xit": {
+     "N": 0.33,
+     "q_ls": 0.07
+    },
+    "lavabo": {
+     "N": 0.33,
+     "q_ls": 0.07
+    },
+    "sen": {
+     "N": 1.0,
+     "q_ls": 0.2
+    },
+    "chau_bep": {
+     "N": 1.0,
+     "q_ls": 0.2
+    },
+    "may_giat": {
+     "N": 1.0,
+     "q_ls": 0.2
+    }
+   },
+   "duong_luong_ghi_chu": "vòi xịt và máy giặt không có riêng trong Bảng 13 → lấy như vòi lavabo / vòi chậu giặt (giả định); sen lấy N = 1 (thiên an toàn)"
+  },
+  "nhu_cau_ngay": {
+   "Q_ngay_m3": 2.656,
+   "Q_ngay_toi_da_m3": 3.482,
+   "nguon": "khái niệm (15 người ở × 150 l + 11 VP × 15 l, +10 %)",
+   "ghi_chu_so_nguoi": "2 người/căn (tối đa 3) – chủ nhà trả lời \"ok\" 24/11 14:57Z chưa rõ 2 hay 3 người, đã hỏi lại (cho_chu_nha_xac_nhan); số liệu giữ 2 người/căn. Lưu lượng tính toán theo đương lượng thiết bị không phụ thuộc số người."
+  },
+  "luu_luong_tung_can": {
+   "A": {
+    "N": 3.16,
+    "q_sum_ls": 0.64,
+    "q_tt_ls": 0.349
+   },
+   "B": {
+    "N": 4.16,
+    "q_sum_ls": 0.84,
+    "q_tt_ls": 0.398
+   },
+   "VP": {
+    "N": 2.16,
+    "q_sum_ls": 0.44,
+    "q_tt_ls": 0.44
+   },
+   "D": {
+    "N": 4.16,
+    "q_sum_ls": 0.84,
+    "q_tt_ls": 0.398
+   },
+   "E": {
+    "N": 4.16,
+    "q_sum_ls": 0.84,
+    "q_tt_ls": 0.398
+   },
+   "G": {
+    "N": 4.16,
+    "q_sum_ls": 0.84,
+    "q_tt_ls": 0.398
+   },
+   "T1": {
+    "N": 10.15,
+    "q_sum_ls": 2.05,
+    "q_tt_ls": 0.611
+   }
+  },
+  "luu_luong_nhom": {
+   "phuong_an": "chủ nhà 24/11 14:57Z: 1 bơm tăng áp trên mái cho TOÀN NHÀ – cả 7 nhánh qua 1 ống góp có áp",
+   "N_nha_o_T1_A_B_D_E_G": 29.95,
+   "q_nha_o_ls (0,2·N^(1/a) + K·N)": 1.039,
+   "q_VP_ls (0,2·α·√N, ≤ Σq)": 0.44,
+   "q_toan_nha_qua_bom_ls": 1.479,
+   "Q_bom_m3h": 5.33,
+   "truoc_24_11": {
+    "tu_chay_T1_A_B_VP_ls": 1.236,
+    "sau_bom_D_E_G_ls": 0.676
+   }
+  },
+  "ong_chinh": [
+   {
+    "doan": "ra bồn → tê chia (dx-cap-4)",
+    "q_ls": 1.479,
+    "ong": "PPR Ø50 PN10",
+    "ID_mm": 40.8,
+    "v_ms": 1.13,
+    "L_m": 1.54,
+    "h_m": 0.076
+   },
+   {
+    "doan": "hút bơm (dx-cap-8)",
+    "q_ls": 1.479,
+    "ong": "PPR Ø50 PN10",
+    "ID_mm": 40.8,
+    "v_ms": 1.13,
+    "L_m": 0.48,
+    "h_m": 0.024
+   },
+   {
+    "doan": "đẩy bơm → ống góp (dx-cap-11)",
+    "q_ls": 1.479,
+    "ong": "PPR Ø50 PN10",
+    "ID_mm": 40.8,
+    "v_ms": 1.13,
+    "L_m": 1.02,
+    "h_m": 0.05
+   },
+   {
+    "doan": "ống góp có áp (dx-cap-6 + 7)",
+    "q_ls": 1.479,
+    "ong": "PPR Ø50 PN10",
+    "ID_mm": 40.8,
+    "v_ms": 1.13,
+    "L_m": 2.1,
+    "h_m": 0.103
+   },
+   {
+    "doan": "bypass tự chảy khi bơm dừng (dx-cap-12)",
+    "q_ls": 1.479,
+    "ong": "PPR Ø50 PN10",
+    "ID_mm": 40.8,
+    "v_ms": 1.13,
+    "L_m": 0.63,
+    "h_m": 0.031
+   }
+  ],
+  "kiem_tra_ap_luc": {
+   "gia_thiet": {
+    "ap_dat_bien_tan": "2,0 bar tại cảm biến đầu đẩy +11,55; dừng khi hết lưu lượng ≈ +0,3 bar; chạy lại −0,5 bar",
+    "bien_tan_loi": "bơm chạy tốc độ tối đa, đóng van: cột áp đóng van H0 ≤ 38 m (yêu cầu khi chọn bơm) + bồn đầy +13,00",
+    "tu_chay": "mất điện / bơm hỏng: bồn → van tổng + Y lọc → bypass (van 1 chiều lá lật) → ống góp; tổn thất chung 0,79 m ở 1,48 l/s (toàn nhà dùng như lúc có điện – thiên an toàn)",
+    "ton_that_chung_khi_bom_chay_m (đầu đẩy → ống góp)": 0.65,
+    "sen": "đầu sen = sàn + 2,00; nhánh tới hạn: bình NL (1 m) + ống nóng tới vòi trộn; T1 qua van giảm áp dx-cap-162 đặt 1,0 bar (+11,45)",
+    "thap_nhat": "van bồn cầu = sàn + 0,20 (T1 +0,20)"
+   },
+   "gioi_han": {
+    "TCVN 4513:1988 – áp lực làm việc lớn nhất mạng sinh hoạt": "60 m",
+    "TCVN 4513:1988 – áp lực tự do tối thiểu ở vòi sen": "3 m (mục tiêu khi bơm chạy: sen T3 ≥ 10 m)",
+    "thiết kế (tự đặt) – áp tĩnh ở thiết bị khi bơm dừng": "≤ 35 m (chống ồn, va đập, hao van phao / vòi trộn)",
+    "thiết kế (tự đặt) – T1 mạng PVC 2023 + thiết bị cũ (thiết kế cho bồn cũ ≈ 10–11 m)": "≤ 25 m",
+    "bình nóng lạnh đầu vào lạnh": "0,6–0,8 MPa (lấy 0,6 MPa) – van an toàn 0,7 MPa",
+    "ống PPR": "PN10 lạnh 1,0 MPa (20 °C); PN20 nóng ≥ 0,8 MPa (70 °C, thận trọng)",
+    "đồng hồ nước": "PN16 (1,6 MPa)"
+   },
+   "bang": {
+    "T1": {
+     "tang": "T1",
+     "q_ls": 0.611,
+     "ong_cap": "PPR Ø32",
+     "dong_ho": "DN25",
+     "L_cap_m": 7.65,
+     "v_ong_cap_ms": 1.13,
+     "ton_that_sau_ong_gop_m": {
+      "dong_ho": 0.99,
+      "van_1_chieu": 0.3,
+      "ong_cap_can": 0.63,
+      "ong_C1_D34_cu": 0.31,
+      "trong_can_lanh": 0.12,
+      "binh_NL": 1.0,
+      "ong_nong_toi_sen": 0.75
+     },
+     "z_dau_sen": 2.0,
+     "sen_bom_chay_m": 14.64,
+     "sen_tu_chay_m": {
+      "bồn +11,70": 3.47,
+      "bồn +12,20": 3.97,
+      "bồn +13,00": 4.77
+     },
+     "z_thiet_bi_thap_nhat": 0.2,
+     "tinh_thap_nhat_bom_dung_m": 23.2,
+     "tinh_thap_nhat_bien_tan_loi_m": 23.2,
+     "tinh_thap_nhat_tu_chay_bon_day_m": 12.8,
+     "z_dau_vao_binh_NL": 1.98,
+     "tinh_binh_NL_bom_dung_m": 21.5,
+     "tinh_binh_NL_bien_tan_loi_m": 21.5,
+     "van_giam_ap": {
+      "dat_bar": 1.0,
+      "z": 11.45,
+      "ap_truoc_van_khi_bom_chay_m": 18.16,
+      "ton_that_khi_mo_hoan_toan_m (mất điện)": 1.34,
+      "khong_co_van: tinh_thap_nhat_bom_dung_m": 34.3,
+      "khong_co_van: tinh_thap_nhat_bien_tan_loi_m": 50.8,
+      "khong_co_van: tinh_binh_NL_bien_tan_loi_m": 49.0
+     },
+     "ket_luan": "ĐẠT – bơm chạy sen 14,6 m (≥ 3 m); tĩnh thấp nhất 23,2 m (≤ 25 m), khi biến tần lỗi 23,2 m (≤ 60 m TCVN), bình NL ≤ 0,21 MPa (≤ 0,6 MPa) – nhờ van giảm áp dx-cap-162"
+    },
+    "B": {
+     "tang": "T2",
+     "q_ls": 0.398,
+     "ong_cap": "PPR Ø32",
+     "dong_ho": "DN25",
+     "L_cap_m": 7.86,
+     "v_ong_cap_ms": 0.74,
+     "ton_that_sau_ong_gop_m": {
+      "dong_ho": 0.42,
+      "van_1_chieu": 0.3,
+      "ong_cap_can": 0.29,
+      "trong_can_lanh": 0.2,
+      "binh_NL": 1.0,
+      "ong_nong_toi_sen": 0.56
+     },
+     "z_dau_sen": 5.6,
+     "sen_bom_chay_m": 22.53,
+     "sen_tu_chay_m": {
+      "bồn +11,70": 2.54,
+      "bồn +12,20": 3.04,
+      "bồn +13,00": 3.84
+     },
+     "z_thiet_bi_thap_nhat": 3.8,
+     "tinh_thap_nhat_bom_dung_m": 30.7,
+     "tinh_thap_nhat_bien_tan_loi_m": 47.2,
+     "tinh_thap_nhat_tu_chay_bon_day_m": 9.2,
+     "z_dau_vao_binh_NL": 5.36,
+     "tinh_binh_NL_bom_dung_m": 29.2,
+     "tinh_binh_NL_bien_tan_loi_m": 45.6,
+     "ket_luan": "ĐẠT – bơm chạy sen 22,5 m (≥ 3 m); tĩnh thấp nhất 30,7 m (≤ 35 m), khi biến tần lỗi 47,2 m (≤ 60 m TCVN), bình NL ≤ 0,46 MPa (≤ 0,6 MPa)"
+    },
+    "A": {
+     "tang": "T2",
+     "q_ls": 0.349,
+     "ong_cap": "PPR Ø32",
+     "dong_ho": "DN25",
+     "L_cap_m": 6.91,
+     "v_ong_cap_ms": 0.65,
+     "ton_that_sau_ong_gop_m": {
+      "dong_ho": 0.32,
+      "van_1_chieu": 0.3,
+      "ong_cap_can": 0.2,
+      "trong_can_lanh": 0.17,
+      "binh_NL": 1.0,
+      "ong_nong_toi_sen": 0.62
+     },
+     "z_dau_sen": 5.6,
+     "sen_bom_chay_m": 22.68,
+     "sen_tu_chay_m": {
+      "bồn +11,70": 2.69,
+      "bồn +12,20": 3.19,
+      "bồn +13,00": 3.99
+     },
+     "z_thiet_bi_thap_nhat": 3.8,
+     "tinh_thap_nhat_bom_dung_m": 30.7,
+     "tinh_thap_nhat_bien_tan_loi_m": 47.2,
+     "tinh_thap_nhat_tu_chay_bon_day_m": 9.2,
+     "z_dau_vao_binh_NL": 5.36,
+     "tinh_binh_NL_bom_dung_m": 29.2,
+     "tinh_binh_NL_bien_tan_loi_m": 45.6,
+     "ket_luan": "ĐẠT – bơm chạy sen 22,7 m (≥ 3 m); tĩnh thấp nhất 30,7 m (≤ 35 m), khi biến tần lỗi 47,2 m (≤ 60 m TCVN), bình NL ≤ 0,46 MPa (≤ 0,6 MPa)"
+    },
+    "VP": {
+     "tang": "T2",
+     "q_ls": 0.44,
+     "ong_cap": "PPR Ø32",
+     "dong_ho": "DN25",
+     "L_cap_m": 15.02,
+     "v_ong_cap_ms": 0.82,
+     "ton_that_sau_ong_gop_m": {
+      "dong_ho": 0.51,
+      "van_1_chieu": 0.3,
+      "ong_cap_can": 0.68,
+      "trong_can_lanh": 0.15,
+      "binh_NL": 1.0,
+      "ong_nong_toi_sen": 0.45
+     },
+     "z_dau_sen": 5.6,
+     "sen_bom_chay_m": 22.2,
+     "sen_tu_chay_m": {
+      "bồn +11,70": 2.21,
+      "bồn +12,20": 2.71,
+      "bồn +13,00": 3.51
+     },
+     "z_thiet_bi_thap_nhat": 3.8,
+     "tinh_thap_nhat_bom_dung_m": 30.7,
+     "tinh_thap_nhat_bien_tan_loi_m": 47.2,
+     "tinh_thap_nhat_tu_chay_bon_day_m": 9.2,
+     "z_dau_vao_binh_NL": 5.36,
+     "tinh_binh_NL_bom_dung_m": 29.2,
+     "tinh_binh_NL_bien_tan_loi_m": 45.6,
+     "ket_luan": "ĐẠT – bơm chạy sen 22,2 m (≥ 3 m); tĩnh thấp nhất 30,7 m (≤ 35 m), khi biến tần lỗi 47,2 m (≤ 60 m TCVN), bình NL ≤ 0,46 MPa (≤ 0,6 MPa)"
+    },
+    "D": {
+     "tang": "T3",
+     "q_ls": 0.398,
+     "ong_cap": "PPR Ø25",
+     "dong_ho": "DN20",
+     "L_cap_m": 4.01,
+     "v_ong_cap_ms": 1.22,
+     "ton_that_sau_ong_gop_m": {
+      "dong_ho": 0.82,
+      "van_1_chieu": 0.3,
+      "ong_cap_can": 0.51,
+      "trong_can_lanh": 0.15,
+      "binh_NL": 1.0,
+      "ong_nong_toi_sen": 0.62
+     },
+     "z_dau_sen": 9.2,
+     "sen_bom_chay_m": 18.3,
+     "sen_tu_chay_m": {
+      "bồn +11,70": -1.69,
+      "bồn +12,20": -1.19,
+      "bồn +13,00": -0.39
+     },
+     "z_thiet_bi_thap_nhat": 7.4,
+     "tinh_thap_nhat_bom_dung_m": 27.1,
+     "tinh_thap_nhat_bien_tan_loi_m": 43.6,
+     "tinh_thap_nhat_tu_chay_bon_day_m": 5.6,
+     "z_dau_vao_binh_NL": 8.96,
+     "tinh_binh_NL_bom_dung_m": 25.6,
+     "tinh_binh_NL_bien_tan_loi_m": 42.0,
+     "ket_luan": "ĐẠT – bơm chạy sen 18,3 m (≥ 10 m); tĩnh thấp nhất 27,1 m (≤ 35 m), khi biến tần lỗi 43,6 m (≤ 60 m TCVN), bình NL ≤ 0,42 MPa (≤ 0,6 MPa)"
+    },
+    "E": {
+     "tang": "T3",
+     "q_ls": 0.398,
+     "ong_cap": "PPR Ø25",
+     "dong_ho": "DN20",
+     "L_cap_m": 9.38,
+     "v_ong_cap_ms": 1.22,
+     "ton_that_sau_ong_gop_m": {
+      "dong_ho": 0.82,
+      "van_1_chieu": 0.3,
+      "ong_cap_can": 1.19,
+      "trong_can_lanh": 0.3,
+      "binh_NL": 1.0,
+      "ong_nong_toi_sen": 0.56
+     },
+     "z_dau_sen": 9.2,
+     "sen_bom_chay_m": 17.53,
+     "sen_tu_chay_m": {
+      "bồn +11,70": -2.46,
+      "bồn +12,20": -1.96,
+      "bồn +13,00": -1.16
+     },
+     "z_thiet_bi_thap_nhat": 7.4,
+     "tinh_thap_nhat_bom_dung_m": 27.1,
+     "tinh_thap_nhat_bien_tan_loi_m": 43.6,
+     "tinh_thap_nhat_tu_chay_bon_day_m": 5.6,
+     "z_dau_vao_binh_NL": 8.96,
+     "tinh_binh_NL_bom_dung_m": 25.6,
+     "tinh_binh_NL_bien_tan_loi_m": 42.0,
+     "ket_luan": "ĐẠT – bơm chạy sen 17,5 m (≥ 10 m); tĩnh thấp nhất 27,1 m (≤ 35 m), khi biến tần lỗi 43,6 m (≤ 60 m TCVN), bình NL ≤ 0,42 MPa (≤ 0,6 MPa)"
+    },
+    "G": {
+     "tang": "T3",
+     "q_ls": 0.398,
+     "ong_cap": "PPR Ø25",
+     "dong_ho": "DN20",
+     "L_cap_m": 9.82,
+     "v_ong_cap_ms": 1.22,
+     "ton_that_sau_ong_gop_m": {
+      "dong_ho": 0.82,
+      "van_1_chieu": 0.3,
+      "ong_cap_can": 1.24,
+      "trong_can_lanh": 0.28,
+      "binh_NL": 1.0,
+      "ong_nong_toi_sen": 0.61
+     },
+     "z_dau_sen": 9.2,
+     "sen_bom_chay_m": 17.44,
+     "sen_tu_chay_m": {
+      "bồn +11,70": -2.55,
+      "bồn +12,20": -2.05,
+      "bồn +13,00": -1.25
+     },
+     "z_thiet_bi_thap_nhat": 7.4,
+     "tinh_thap_nhat_bom_dung_m": 27.1,
+     "tinh_thap_nhat_bien_tan_loi_m": 43.6,
+     "tinh_thap_nhat_tu_chay_bon_day_m": 5.6,
+     "z_dau_vao_binh_NL": 8.96,
+     "tinh_binh_NL_bom_dung_m": 25.6,
+     "tinh_binh_NL_bien_tan_loi_m": 42.0,
+     "ket_luan": "ĐẠT – bơm chạy sen 17,4 m (≥ 10 m); tĩnh thấp nhất 27,1 m (≤ 35 m), khi biến tần lỗi 43,6 m (≤ 60 m TCVN), bình NL ≤ 0,42 MPa (≤ 0,6 MPa)"
+    }
+   },
+   "ap_dat_toi_thieu_bar": {
+    "sen T3 ≥ 10 m": 1.26,
+    "sen T3 ≥ 3 m": 0.56,
+    "chon": "2,0 bar – sen T3 17,4–18,3 m, T2 22,2–22,7 m, T1 14,6 m; biến tần cho phép chỉnh 1,6–2,4 bar nếu chủ nhà thấy mạnh/yếu"
+   },
+   "ket_luan": "ĐẠT: bơm chạy sen T3 17,4–18,3 m, T2 22,2–22,7 m, T1 14,6 m (≥ 3 m; T3 ≥ 10 m). Áp tĩnh lớn nhất khi bơm dừng: T3 27,1 m, T2 30,7 m (≤ 35 m); khi biến tần lỗi T2 47,2 m (≤ 60 m TCVN, bình NL T2 0,46 MPa ≤ 0,6). T1 KHÔNG có van giảm áp sẽ là 34,3 m / 50,8 m > 25 m cho mạng cũ → THÊM van giảm áp dx-cap-162 (1,0 bar) → T1 ≤ 23,2 m. Mất điện (bypass): T1 3,5–4,8 m, T2 2,2–3,2 m (sát 3 m), T3 sen không đạt (-1,2–-0,4 m khi bồn đầy) – chỉ vòi thấp (bồn cầu T3 tĩnh 4,3 m)."
+  },
+  "bom_tang_ap": {
+   "phuc_vu": "TOÀN NHÀ – 7 nhánh đồng hồ T1 (qua van giảm áp), B, A, VP, D, E, G (chủ nhà 24/11 14:57Z)",
+   "N_nha_o": 29.95,
+   "q_VP_ls": 0.44,
+   "q_tt_ls": 1.479,
+   "Q_m3h": 5.33,
+   "ap_dat_bar": 2.0,
+   "z_cam_bien": 11.55,
+   "ap_dung_bar (hết lưu lượng)": 2.3,
+   "ap_chay_lai_bar": 1.5,
+   "ap_dat_toi_thieu_bar (sen T3 ≥ 10 m)": 1.26,
+   "ton_that_hut_m": 0.53,
+   "cot_nuoc_hut_thap_nhat_m (phao chống cạn +11,70 – tâm bơm +11,40)": 0.3,
+   "H_bom_tai_Q_m": 20.38,
+   "H_chon_m (+0,7 m Y lọc bẩn)": 22,
+   "NPSH_san_co_m": 9.5,
+   "P_thuy_luc_W": 319,
+   "hieu_suat_bom_gia_dinh": 0.45,
+   "P2_tinh_kW": 0.71,
+   "P2_chon_kW": 0.75,
+   "P1_toi_da_kW": 1.1,
+   "H0_dong_van_toi_da_m": 38.0,
+   "chon": "Bơm tăng áp BIẾN TẦN ÁP KHÔNG ĐỔI (êm vì đặt trên phòng T3), đa tầng cánh trục ngang inox, biến tần tích hợp (cảm biến áp, van 1 chiều, chống chạy khô, bảo vệ quá dòng), 1 pha 230 V: Q 5,3 m³/h tại H ≥ 22 m, P2 0,75 kW (P1 ≤ 1,1 kW), H0 ≤ 38 m, ồn ≤ 55 dB(A) @ 1 m, IP55; đặt 2,0 bar.",
+   "binh_tich_ap": "24 L màng EPDM, PN10, nạp khí 1,4 bar (≈ 0,7 × áp đặt): nước giữ giữa 2,3 bar (dừng) và 1,5 bar (chạy lại) ≈ 5,6 L (Boyle) → 1 lần xả bồn cầu / rò nhỏ không khởi động bơm",
+   "chong_chay_kho": "phao chống cạn dx-cap-163 trong bồn (cắt ≤ +11,70, chạy lại ≥ +11,90) nối ngõ vào biến tần + chức năng chạy khô của biến tần",
+   "chong_rung_on": "khung □50 mạ kẽm trên 4 gối cao su (lò xo) chống rung, khớp nối mềm DN40 hút + đẩy, kẹp ống lót cao su; hộp che cách âm thoáng gió dx-cap-164; khung tựa cột GB2 + chân trên DAN-08 – không bắt vào tấm ALC (dưới là phòng khách E)",
+   "bypass": "Ø50 + van 1 chiều lá lật DN40 từ tê chia sau van tổng vào ống góp: tổn thất chung tự chảy 0,79 m",
+   "dien": "TĐ-C/10 (công tơ CHUNG): RCBO 1P+N C10 30 mA loại F (hoặc A theo hãng; không dùng loại AC), cáp Cu/PVC/PVC 2×4+E4 (đi chung ống mái Ø40 với 6 mạch – tính hệ số nhóm), cầu dao cách ly 2P 16A IP65 cạnh bơm – new_dien",
+   "truoc_24_11": "bơm tăng áp tự động 0,25–0,37 kW, Q ≥ 2,4 m³/h tại H ≥ 15 m; rơ le áp bật 1,5 bar / tắt 2,2 bar (đo tại +11,20) + bình tích áp 8–19 L; hoặc bơm biến tần đặt 1,5 bar – chỉ D, E, G"
+  },
+  "bom_cap_len_bon": {
+   "Q_m3h": 2.0,
+   "z_hut_thap_nhat": -1.1,
+   "z_mieng_xa": 13.3,
+   "H_tinh_m": 14.4,
+   "L_hut_D27_m": 6.71,
+   "L_day_D27_cu_m": 8.68,
+   "L_day_PPR32_moi_m": 8.91,
+   "v_D27_ms": 1.29,
+   "v_PPR32PN16_ms": 1.31,
+   "h_hut_m": 1.31,
+   "h_day_cu_m": 1.04,
+   "h_day_moi_m": 1.12,
+   "H_can_m": 19.9,
+   "H_can_neu_thay_ca_doan_cu_bang_PPR32_m": 19.9,
+   "ket_luan": "Bơm phải cho ≥ 21 m tại 2 m³/h (≈ khái niệm 20 m). Bơm 2023 chỉ cần đẩy lên bồn cũ +8,4 (≈ 10 m tĩnh) → nhiều khả năng phải thay bơm 0,5–0,75 kW (Q 2 m³/h, H 22–25 m) – xem nhãn.",
+   "thoi_gian_bom_day_bon_phut": 45
+  },
+  "bon_mai": {
+   "V_bon_m3": 1.5,
+   "Q_ngay_m3": 2.656,
+   "ty_le": 0.565,
+   "W_dieu_hoa_can_m3 (bơm tự động, n = 4 lần/h)": 0.25,
+   "W_bon_toi_thieu_m3 (K = 1,3)": 0.325,
+   "gio_du_tru_khi_mat_dien_h": 13.6,
+   "phao_bat_bom_de_xuat": "+12,20 (khái niệm +11,70) → thể tích điều hòa (+12,20…+13,00) ≈ 0.83 m³, bơm chạy ≈ 25 phút/lần, ≈ 3–4 lần/ngày; phần dưới +12,20 (≈ 0,5 m³) là dự trữ khi mất điện. Giữ +12,20 sau 24/11: T2 không còn cần cho áp lực khi có điện (đã qua bơm) nhưng tăng dự trữ và cột nước tự chảy khi mất điện.",
+   "ket_luan": "GIỮ bồn 1 500 L (đủ điều hòa cho bơm tự động; dự trữ ≈ 13 h dùng trung bình). Không tăng bồn (tải lên khung mái + móng yếu).",
+   "tran": "ống tràn uPVC Ø42 ≥ ống vào Ø32, xả 0,56 l/s (lưu lượng bơm) – đủ; xả hở vào máng sau MANG-SAU",
+   "xa_can": "Ø27 + van ở đáy, nhập ống tràn",
+   "phao_chong_can_bom_tang_ap": "+11,70 cắt / +11,90 chạy lại (dx-cap-163); dưới +11,70 còn ≈ 0,21 m³ không bơm (chống hút khí ở cổ ra Ø50 +11,56)"
+  },
+  "nuoc_nong": {
+   "phuong_an": "bình nóng lạnh điện riêng từng WC (khái niệm): A, B, D, E, G 20–30 L 2,5 kW; VP 15–20 L; WC1 (T1) thêm bình mới",
+   "thoi_gian_dun_30L_phut": 29.0,
+   "ong_nong": "PPR PN20 Ø25 (chính) / Ø20 (nhánh), bọc cách nhiệt 9 mm trong trần; chậu bếp B, D, E, G có nóng; A, VP chỉ lạnh",
+   "an_toan": "van an toàn 1 chiều (6–7 bar) + van khóa ở đầu vào lạnh từng bình; aptomat chống giật 30 mA (hệ điện)"
+  },
+  "T1_ap_luc": {
+   "z_dau_sen_WC1": 2.0,
+   "q_T1_ls": 0.611,
+   "van_giam_ap": "dx-cap-162 sau ĐH-T1 trên mái (+11,45), đặt 1,0 bar, Kvs ≥ 6 m³/h",
+   "sen_bom_chay_m": 14.64,
+   "sen_tu_chay_m": {
+    "bồn +11,70": 3.47,
+    "bồn +12,20": 3.97,
+    "bồn +13,00": 4.77
+   },
+   "tinh_thap_nhat_m (bơm dừng / biến tần lỗi – van giảm áp giữ)": 23.2,
+   "ket_luan": "T1 (mạng 2023) nhận ≤ 23,2 m tĩnh nhờ van giảm áp (không van: 34,3–50,8 m); sen WC1 14,6 m khi bơm chạy (bồn cũ ≈ 6–8 m). Ống C1-D34 cũ thử áp ≥ 6 bar trước khi giữ (Q-C9)."
+  },
+  "vat_lieu": "PPR PN10 lạnh (Ø20–Ø50), PN20 nóng (Ø20–Ø25), PN16 ống bơm CB Ø32; uPVC Ø42 ống tràn; ống trên mái bọc cách nhiệt + máng che UV",
+  "thu_ap": "thử áp 1,5 × áp làm việc, ≥ 6 bar (lạnh) / 9 bar (nóng) giữ 30 phút trước khi đóng trần, ốp tường",
+  "lech_khai_niem": [
+   {
+    "muc": "Áp lực T2 tự chảy",
+    "khai_niem": "T2 6,1–7,5 m tĩnh, ≈ 4 m sau tổn thất với ĐH DN20, ống Ø25",
+    "de_xuat": "Tính đủ chuỗi (ĐH, van 1 chiều, bình NL + van an toàn, ống nóng): Ø25 + DN20 chỉ còn 0,5–2,3 m ở đầu sen khi bồn +11,70 → dùng ống Ø32 + ĐH DN25 cho A, B, VP và phao bật bơm +12,20 → 3,1 (VP) / 3,4 (B) / 3,6 (A) m. [chủ nhà 24/11] Nay T2 qua bơm tăng áp toàn nhà (sen T2 22,2–22,7 m); Ø32 + DN25 giữ cho lúc mất điện."
+   },
+   {
+    "muc": "Hộp K1 tầng 2 ↔ bát sen B",
+    "khai_niem": "hộp 0,15–0,60 × −9,85…−9,55 (WC B)",
+    "de_xuat": "Bát sen B trong mô hình (x 0,28–0,68 × y −9,83…−9,67) nằm trong hộp → dời vòi trộn + bát sen sang tường trục A tại x 0,80."
+   },
+   {
+    "muc": "Hộp K3 tầng 2 ↔ bát sen VP",
+    "khai_niem": "hộp 6,90–7,40 × −9,80…−9,48 (WC VP)",
+    "de_xuat": "Bát sen VP (x 7,02–7,42) nằm trong hộp và dưới bình NL → dời sang vách T2-W16b (x 8,0; y −9,35)."
+   },
+   {
+    "muc": "Hộp S-AD (K2 T3) quá chật",
+    "khai_niem": "S-AD 0,125–0,33 × −4,95…−4,70 chứa thông hơi Ø60 + C-A + gas A",
+    "de_xuat": "Lõi C-A phải ở x ≥ 0,318 để cách dầm D5/1* ≈ 0,10 → ống chạm mặt hộp x 0,33; nên nới S-AD về y −4,65. C-D không đi trong S-AD (xuống trần WC D tại (0,42; −4,72))."
+   },
+   {
+    "muc": "Ống đứng CB lên bồn",
+    "khai_niem": "CB đi lên đúng tâm bồn (0,90; −7,50) từ +11,00 lên +13,20",
+    "de_xuat": "Lên sát thành bồn phía trục 1* tại (0,20; −7,50) rồi vào miệng bồn (0,62; −7,50; +13,32); đoạn mái ở x 0,20 dưới dầm giá GB6."
+   },
+   {
+    "muc": "Cao độ ống góp CDH",
+    "khai_niem": "header z 11,05",
+    "de_xuat": "Mặt mái tại x 1,0 ≈ +11,01 → ống góp +11,30 trên khung bắt vào cột giá bồn; ống mái cao hơn mặt tấm 0,10. [chủ nhà 24/11] Nay 1 ống góp có áp Ø50 x 0,30–2,40."
+   },
+   {
+    "muc": "Ống cấp căn B qua P1",
+    "khai_niem": "C-B Ø25",
+    "de_xuat": "C-B Ø32 (áp lực T2)."
+   },
+   {
+    "muc": "Vị trí bơm tăng áp",
+    "khai_niem": "(1,55; −6,45)",
+    "de_xuat": "[chủ nhà 24/11] Bơm toàn nhà (2,50; -6,82; +11,40) trong hộp che x 2,15–2,85 × y −7,05…−6,38 ở góc đông-nam giá bồn, ngoài lối đọc đồng hồ; mặt bắc hộp NẰM TRƯỚC mặt thổi dàn CN-B (cách ≈ 0,82 m, ≥ 0,5 m) → mặt bắc kín + tấm chắn gió nóng, lam thông gió ở mặt đông/nam; trước đó (2,05; −6,30) trong cụm CDH."
+   },
+   {
+    "muc": "Ống tràn / xả cặn bồn",
+    "khai_niem": "không có",
+    "de_xuat": "Ø42 + Ø27 ra máng sau tại y −8,45, đi ngang +11,20 VƯỢT TRÊN 3 ống CB / C-T1 / C-B (đường ra máng nào cũng phải cắt 3 ống này)."
+   },
+   {
+    "muc": "Lavabo E",
+    "khai_niem": "hệ thoát dời lỗ xả lavabo E về y −8,40",
+    "de_xuat": "Bồn cầu E ở y −8,80…−8,40 nên chỗ y −8,40 bị chồng; cấp nước giữ lavabo ở vị trí mô hình (vách giáp server, ống chỉ ở mặt vách WC) – cần chủ nhà chốt (Q-C5)."
+   },
+   {
+    "muc": "Ống C1 / CB cũ 2023",
+    "khai_niem": "giữ C1-D34 dưới +7,20",
+    "de_xuat": "Tọa độ số hóa 2023 (0,25; −9,86) / (0,30; −9,725) nằm trên/sát dầm DM1/A → dò thực tế trước khi nối; nếu không dùng được thì chạy PPR Ø32 mới trong hộp K1."
+   },
+   {
+    "muc": "Dải trần thả bếp B",
+    "khai_niem": "x 3,60–6,70",
+    "de_xuat": "Nối dài về x 1,90 (dải ≈ 0,6 m trên tủ bếp) để giấu ống B; hoặc ốp hộp."
+   },
+   {
+    "muc": "Lỗ P2 / P3",
+    "khai_niem": "P2 (0,25; −4,78), P3 (6,25; −9,65)",
+    "de_xuat": "Nhóm ống cấp ở P2 (0,32–0,42; −4,72…−4,80), P3 (6,14–6,30; −9,50…−9,66): lệch ≤ 0,17 m để không cắt nhau trên mái và cách thanh đan DAN-10 ≥ 0,04."
+   },
+   {
+    "muc": "Bơm tăng áp toàn nhà (chủ nhà 24/11 14:57Z)",
+    "khai_niem": "BTA-T3 0,25–0,37 kW chỉ cho D, E, G; ống góp 2 khoang (tự chảy / sau bơm)",
+    "de_xuat": "1 bơm biến tần 0,75 kW (Q 5,3 m³/h, H 22 m, đặt 2,0 bar) cấp 7 nhánh qua 1 ống góp có áp Ø50 + bypass Ø50 van 1 chiều lá lật; van giảm áp 1,0 bar nhánh T1; phao chống cạn; hộp che cách âm."
+   }
+  ],
+  "self_check": {
+   "ngay": "2026-11-24",
+   "cong_cu": "mep/tools/dx_cap_check.py",
+   "so_van_de": 2,
+   "van_de": [
+    {
+     "muc": "va_cham",
+     "chi_tiet": "dx-cap-42 Ống đứng C-A PPR Ø32 trong hộp S-AD (WC D): water_heater D-binh-nong @(0.34, -4.83, 9.0)"
+    },
+    {
+     "muc": "phong_ngu",
+     "chi_tiet": "('dx-cap-39', 'T3-07', 0.38, -9.52)"
+    }
+   ],
+   "lo_san": [
+    {
+     "id": "dx-cap-39",
+     "xy": [
+      0.38,
+      -9.52
+     ],
+     "band": "sàn mái cũ / T3 (+7,10…7,20)",
+     "clear_m": 0.16,
+     "beam": "M-D5/1*",
+     "ok": true
+    },
+    {
+     "id": "dx-cap-42",
+     "xy": [
+      0.34,
+      -4.83
+     ],
+     "band": "sàn mái cũ / T3 (+7,10…7,20)",
+     "clear_m": 0.12,
+     "beam": "M-D5/1*",
+     "ok": true
+    },
+    {
+     "id": "dx-cap-48",
+     "xy": [
+      7.63,
+      -9.66
+     ],
+     "band": "sàn mái cũ / T3 (+7,10…7,20)",
+     "clear_m": 0.12,
+     "beam": "M-DM1/A",
+     "ok": true
+    }
+   ],
+   "ong_dung_theo_tang": [
+    {
+     "id": "dx-cap-38",
+     "fl": "T3",
+     "xy": [
+      0.25,
+      -9.84
+     ],
+     "rooms": [],
+     "box": [
+      "K1"
+     ],
+     "ceiling_only": false
+    },
+    {
+     "id": "dx-cap-38",
+     "fl": "MAI",
+     "xy": [
+      0.25,
+      -9.84
+     ],
+     "rooms": [],
+     "box": [],
+     "ceiling_only": false
+    },
+    {
+     "id": "dx-cap-39",
+     "fl": "T3",
+     "xy": [
+      0.38,
+      -9.52
+     ],
+     "rooms": [
+      "T3-07"
+     ],
+     "box": [],
+     "ceiling_only": false
+    },
+    {
+     "id": "dx-cap-39",
+     "fl": "MAI",
+     "xy": [
+      0.38,
+      -9.52
+     ],
+     "rooms": [],
+     "box": [],
+     "ceiling_only": false
+    },
+    {
+     "id": "dx-cap-40",
+     "fl": "T2",
+     "xy": [
+      0.38,
+      -9.52
+     ],
+     "rooms": [
+      "T2-08"
+     ],
+     "box": [],
+     "ceiling_only": true
+    },
+    {
+     "id": "dx-cap-42",
+     "fl": "T3",
+     "xy": [
+      0.34,
+      -4.83
+     ],
+     "rooms": [
+      "T3-04"
+     ],
+     "box": [],
+     "ceiling_only": false
+    },
+    {
+     "id": "dx-cap-42",
+     "fl": "MAI",
+     "xy": [
+      0.34,
+      -4.83
+     ],
+     "rooms": [],
+     "box": [],
+     "ceiling_only": false
+    },
+    {
+     "id": "dx-cap-43",
+     "fl": "T2",
+     "xy": [
+      0.34,
+      -4.83
+     ],
+     "rooms": [
+      "T2-04"
+     ],
+     "box": [],
+     "ceiling_only": true
+    },
+    {
+     "id": "dx-cap-45",
+     "fl": "T3",
+     "xy": [
+      0.42,
+      -4.72
+     ],
+     "rooms": [
+      "T3-04"
+     ],
+     "box": [],
+     "ceiling_only": true
+    },
+    {
+     "id": "dx-cap-45",
+     "fl": "MAI",
+     "xy": [
+      0.42,
+      -4.72
+     ],
+     "rooms": [],
+     "box": [],
+     "ceiling_only": false
+    },
+    {
+     "id": "dx-cap-46",
+     "fl": "T3",
+     "xy": [
+      6.14,
+      -9.66
+     ],
+     "rooms": [
+      "T3-08"
+     ],
+     "box": [],
+     "ceiling_only": true
+    },
+    {
+     "id": "dx-cap-46",
+     "fl": "MAI",
+     "xy": [
+      6.14,
+      -9.66
+     ],
+     "rooms": [],
+     "box": [],
+     "ceiling_only": false
+    },
+    {
+     "id": "dx-cap-48",
+     "fl": "T2",
+     "xy": [
+      7.63,
+      -9.66
+     ],
+     "rooms": [
+      "T2-11"
+     ],
+     "box": [],
+     "ceiling_only": true
+    },
+    {
+     "id": "dx-cap-48",
+     "fl": "T3",
+     "xy": [
+      7.63,
+      -9.66
+     ],
+     "rooms": [
+      "T3-11"
+     ],
+     "box": [
+      "K3"
+     ],
+     "ceiling_only": false
+    },
+    {
+     "id": "dx-cap-49",
+     "fl": "T2",
+     "xy": [
+      7.63,
+      -9.66
+     ],
+     "rooms": [
+      "T2-11"
+     ],
+     "box": [],
+     "ceiling_only": true
+    },
+    {
+     "id": "dx-cap-51",
+     "fl": "T3",
+     "xy": [
+      6.22,
+      -9.58
+     ],
+     "rooms": [
+      "T3-08"
+     ],
+     "box": [],
+     "ceiling_only": true
+    },
+    {
+     "id": "dx-cap-51",
+     "fl": "MAI",
+     "xy": [
+      6.22,
+      -9.58
+     ],
+     "rooms": [],
+     "box": [],
+     "ceiling_only": false
+    },
+    {
+     "id": "dx-cap-52",
+     "fl": "T3",
+     "xy": [
+      6.3,
+      -9.5
+     ],
+     "rooms": [
+      "T3-08"
+     ],
+     "box": [],
+     "ceiling_only": true
+    },
+    {
+     "id": "dx-cap-52",
+     "fl": "MAI",
+     "xy": [
+      6.3,
+      -9.5
+     ],
+     "rooms": [],
+     "box": [],
+     "ceiling_only": false
+    }
+   ],
+   "thiet_bi_duoc_cap": "36/36",
+   "server": "không có ống/bồn/lỗ mái trong hoặc trên phòng server"
+  },
+  "chon_ong_nhanh": {
+   "A": {
+    "Ø32 + ĐH DN25 (giữ)": {
+     "bom_chay_m": 22.68,
+     "tu_chay_bon_12_20_m": 3.19,
+     "v_ms": 0.65
+    },
+    "Ø25 + ĐH DN20": {
+     "bom_chay_m": 21.89,
+     "tu_chay_bon_12_20_m": 2.4,
+     "v_ms": 1.07
+    }
+   },
+   "B": {
+    "Ø32 + ĐH DN25 (giữ)": {
+     "bom_chay_m": 22.53,
+     "tu_chay_bon_12_20_m": 3.04,
+     "v_ms": 0.74
+    },
+    "Ø25 + ĐH DN20": {
+     "bom_chay_m": 21.42,
+     "tu_chay_bon_12_20_m": 1.93,
+     "v_ms": 1.22
+    }
+   },
+   "VP": {
+    "Ø32 + ĐH DN25 (giữ)": {
+     "bom_chay_m": 22.2,
+     "tu_chay_bon_12_20_m": 2.71,
+     "v_ms": 0.82
+    },
+    "Ø25 + ĐH DN20": {
+     "bom_chay_m": 20.09,
+     "tu_chay_bon_12_20_m": 0.6,
+     "v_ms": 1.35
+    }
+   },
+   "ket_luan": "GIỮ Ø32 + ĐH DN25 cho A, B, VP (không đổi hình học): khi bơm chạy Ø25 + DN20 cũng đủ, nhưng khi mất điện (bypass tự chảy, bồn +12,20) sen T2 chỉ còn 0,60–2,40 m thay vì 2,71–3,19 m; v ống Ø32 0,65–0,82 m/s – không thừa. D, E, G giữ Ø25 + DN20; T1 giữ Ø32 + DN25."
+  },
+  "kiem_tra_mat_bang_mai": {
+   "phuong_phap": "khoảng cách mặt bằng (m) từ hộp che bơm / cụm đồng hồ tới thiết bị, giá, lỗ mái, mép mái trong site/scene.json và các hạng mục mái của new_dien / new_dh (3D); va chạm ống ↔ thép / bồn / ống khác do tools/dx_cap_check.py kiểm",
+   "ket_qua": {
+    "hộp che bơm dx-cap-164": {
+     "bồn BON-1500L (thành)": 0.754,
+     "cột giá bồn GB1–GB4 (mặt)": 0.3,
+     "giá dàn nóng GD-CN": 0.78,
+     "dàn nóng CN-* (thân)": 0.83,
+     "vùng pin mặt trời PIN-MT": 6.448,
+     "mép mái sau x −0,20 (máng sau)": 2.35,
+     "mép mái trục A y −10,05": 3.0,
+     "mép mái trục C y +0,05": 6.43,
+     "lỗ xuyên mái gần nhất": [
+      0.75,
+      "dx-dien-43 (ống luồn cáp xuyên mái)"
+     ],
+     "khoảng trống trước mặt thổi dàn nóng CN-B (y −5,55)": 0.824,
+     "hạng mục hệ khác gần nhất (3D)": [
+      [
+       0.75,
+       "dx-dh-100",
+       "Cáp nguồn CN-E trên mái (ống chống UV, BẢN CHÉP new_dien) → "
+      ],
+      [
+       0.75,
+       "dx-dien-43",
+       "Xuyên mái P-AC2 (3,25; −5,68) (chung chụp với ống gas E) – ố"
+      ],
+      [
+       0.75,
+       "dx-dien-54",
+       "Cáp điều hòa E trên mái P-AC2 → cầu dao CN-E"
+      ]
+     ]
+    },
+    "cụm đồng hồ dx-cap-14": {
+     "bồn BON-1500L (thành)": 0.305,
+     "cột giá bồn GB1–GB4 (mặt)": 0.03,
+     "giá dàn nóng GD-CN": 0.673,
+     "dàn nóng CN-* (thân)": 0.61,
+     "vùng pin mặt trời PIN-MT": 7.148,
+     "mép mái sau x −0,20 (máng sau)": 0.45,
+     "mép mái trục A y −10,05": 3.43,
+     "mép mái trục C y +0,05": 6.1,
+     "lỗ xuyên mái gần nhất": [
+      1.038,
+      "dx-dien-43 (ống luồn cáp xuyên mái)"
+     ]
+    }
+   },
+   "loi_di_doc_dong_ho (x 0,25–2,15; y −6,05…−5,45)": "trống (chỉ có ống C-A, C-D nằm sát mặt mái – lát ván đi bộ)",
+   "ket_luan": "VỪA mái: hộp che bơm 0,70 × 0,67 m đặt ngoài giá bồn phía đông-nam (x 2,15–2,85; y −7,05…−6,38), không chạm bồn, giá bồn, giá/dàn nóng GD-CN, lỗ mái P1–P3 / P-AC*; cách mặt thổi CN-B 0,82 m (≥ 0,5 m khuyến cáo thường gặp) – hộp NẰM TRONG luồng gió nóng của CN-B (mặt thổi x 2,58–3,00 chồng x 2,58–2,85 của hộp) → mặt bắc hộp kín + tấm chắn, lam lấy/thoát gió ở mặt đông/nam, biến tần chịu ≥ 50 °C; cụm đồng hồ giữ chỗ cũ (thu x 2,30 → 2,15, áp sát mặt tây hộp che); lối đứng đọc đồng hồ trống.",
+   "khung_bom_tren_mat_tam": {
+    "day_bom_z": 11.25,
+    "khung_+_goi_m": 0.085,
+    "mat_tam_cao_nhat_duoi_bom_z": 11.109,
+    "khe_khung_mat_tam_m": 0.056,
+    "ghi_chu": "[soát 24/11] bơm nâng 0,08 m (đáy +11,17 → +11,25) để khung + gối không đè lên tấm ALC"
+   }
+  }
+ },
+ "standards": [
+  "TCVN 4513:1988 – Cấp nước bên trong, tiêu chuẩn thiết kế (q tính toán, đương lượng, áp lực tự do, két nước, trạm bơm)",
+  "QCVN 01:2021/BXD & QCVN 07-1:2016/BXD (hệ thống cấp nước) – tham khảo",
+  "TCVN 4474:1987 – Thoát nước bên trong (ống tràn / xả cặn bồn ra hệ thoát mưa)",
+  "QCVN 06:2022/BXD – PCCC (ống xuyên sàn/vách phải chèn kín chống cháy)",
+  "TCVN 9206:2012 / QCVN 12:2014/BXD – điện cho bơm, bình nóng lạnh (do hệ điện thực hiện)",
+  "Hướng dẫn nhà sản xuất PPR (DIN 8077/8078) và tấm ALC (đục rãnh, khoan lỗ)"
+ ],
+ "open_questions": [
+  {
+   "id": "Q-C1",
+   "to": "chủ nhà",
+   "q": "Đồng hồ nước con của 6 căn đặt trên mái cạnh bồn (cần thang leo mái cố định) – đồng ý? Có muốn loại phát xung đọc từ xa về phòng kỹ thuật không?",
+   "ghi_chu": "24/11: chủ nhà chốt bơm tăng áp trên mái cho toàn nhà → cụm đồng hồ CDH giữ trên mái cạnh bồn + bơm; câu hỏi còn lại: thang leo mái cố định + loại đồng hồ phát xung."
+  },
+  {
+   "id": "Q-C2",
+   "to": "chủ nhà + thợ",
+   "q": "Bơm cấp 2023 (sân sau) có đẩy được ≥ 20 m tại 2 m³/h không (xem nhãn)? Nếu không: thay bơm 0,5–0,75 kW."
+  },
+  {
+   "id": "Q-C3",
+   "to": "chủ nhà",
+   "q": "Dời bát sen + vòi trộn căn B sang tường trục A (x 0,80) và của VP sang vách x 8,0 (vì hộp K1/K3 mở rộng chiếm chỗ bát sen trong mô hình) – đồng ý?"
+  },
+  {
+   "id": "Q-C4",
+   "to": "chủ nhà",
+   "q": "Văn phòng có cần chậu pantry không (mô hình chưa có)? Căn A có chỗ đặt máy giặt không (đã chừa tê chờ trong trần WC A)?"
+  },
+  {
+   "id": "Q-C5",
+   "to": "chủ nhà",
+   "q": "Lavabo E nằm trên vách giáp phòng server: giữ (ống chỉ trên mặt vách phía WC, chống thấm kỹ) hay dời về phía bồn cầu như hệ thoát đề xuất?"
+  },
+  {
+   "id": "Q-C6",
+   "to": "chủ nhà",
+   "q": "Ống cấp VP đi qua trần WC E và WC G; ống cấp E, G, VP chung lỗ P3 trong trần WC E – chấp nhận việc sửa chữa phải vào căn E/G?"
+  },
+  {
+   "id": "Q-C7",
+   "to": "chủ nhà",
+   "q": "WC1 tầng 1: vị trí bình nóng lạnh mới (đề xuất tường trục 1* trên khu sen) và có lắp đồng hồ riêng cho nhà chủ (DN25) không?"
+  },
+  {
+   "id": "Q-C8",
+   "to": "KS kết cấu",
+   "q": "Lõi khoan Ø40 sàn mái cũ cho C-A tại (0,318; −4,80) cách dầm D5/1* ≈ 0,10 (sát); C-B (0,44; −9,64); C-VP (7,63; −9,66) đáy sê nô – duyệt."
+  },
+  {
+   "id": "Q-C9",
+   "to": "thợ",
+   "q": "Dò vị trí thực ống C1-D34 và CB-D27 cũ trong góc 1*/A (tọa độ 2023 rơi vào mép dầm), thử áp trước khi quyết định giữ hay thay."
+  },
+  {
+   "id": "Q-C10",
+   "to": "chủ nhà + trưởng nhóm MEP",
+   "q": "Căn A, B, VP tự chảy chỉ đạt 3,1–3,6 m ở đầu sen (vừa đủ tối thiểu TCVN, sen yếu hơn T3) dù đã dùng Ø32 + ĐH DN25 + phao bật bơm +12,20. Muốn sen T2 mạnh như T3: chuyển 3 ống sang khoang sau bơm, khi đó bơm tăng áp phải lớn hơn (≈ 0,55 kW, Q ≈ 4,5 m³/h, H 15 m) – chọn phương án nào?",
+   "status": "da_chot",
+   "answer": "ĐÃ CHỐT 24/11/2026 14:57Z – chủ nhà: \"bơm tăng áp trên mái cho toàn nhà\" → cả 7 nhánh qua 1 bơm biến tần trên mái: sen T2 22,2–22,7 m, T3 17,4–18,3 m, T1 14,6 m khi bơm chạy (bơm 0,75 kW, Q 5,3 m³/h, H 22 m – lớn hơn mức ≈ 0,55 kW ước lúc hỏi vì tính đủ T1 + nhánh T1 có van giảm áp). Mất điện: bypass tự chảy."
+  },
+  {
+   "id": "Q-C11",
+   "to": "KS kết cấu",
+   "q": "Khung đỡ bơm tăng áp toàn nhà + bình tích áp 24 L (≈ 80 kg) tựa cột giá bồn GB2 và 2 chân trên thanh đan DAN-08 (y −7,20) qua mạch tấm ALC (chụp chống thấm như chân giá GD-CN), gối cao su chống rung – duyệt? (dưới là phòng khách E)"
+  }
+ ],
+ "items": [
+  {
+   "id": "dx-cap-1",
+   "kind": "box",
+   "type": "bon_nuoc",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.325,
+     -8.075,
+     11.496
+    ],
+    [
+     1.475,
+     -6.925,
+     13.18
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bồn inox đứng 1 500 L (giữ, trên giá GB1–GB8)",
+   "connects_to": [
+    "scene:BON-1500L",
+    "cap-20"
+   ],
+   "circuit": null,
+   "note": "Đáy +11,50, miệng +13,18; phao điện bơm cấp T1 (dx-cap-3) BẬT ở +12,20, TẮT ở ≈ +13,00; phao chống cạn bơm tăng áp (dx-cap-163) cắt ở +11,70. Cổ ra Ø50 → van tổng + Y lọc → tê chia: hút bơm tăng áp toàn nhà / bypass tự chảy (chủ nhà 24/11); cổ vào trên nắp, cổ tràn Ø42 sát miệng, cổ xả cặn Ø27 ở đáy; ống thông hơi nắp có lưới chắn côn trùng. Không đặt trên phòng server (yêu cầu 08/09 – đạt).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-2",
+   "kind": "point",
+   "type": "van",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.62,
+     -7.5,
+     13.25
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van khóa + rắc co đầu vào bồn (CB)",
+   "connects_to": [
+    "dx-cap-32"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-3",
+   "kind": "point",
+   "type": "phao_dien",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     1.15,
+     -7.35,
+     13.18
+    ]
+   ],
+   "d_mm": null,
+   "label": "Phao điện bồn mái – bật/tắt bơm cấp",
+   "connects_to": [
+    "dx-cap-152"
+   ],
+   "circuit": "Tủ T1 – mạch bơm cấp (BOM-CAP)",
+   "note": "Phao điện 2 mức của bơm cấp lên bồn (T1): BẬT ở +12,20 (khái niệm +11,70 – giữ +12,20 để lúc mất điện bồn còn ≥ 0,7 m³ và cột nước tự chảy qua bypass cao hơn), TẮT ở +13,00; điều khiển bơm cấp ở tủ T1 (new_dien: bộ phát không dây dx-dien-58). Phao chống cạn của bơm tăng áp là phao riêng dx-cap-163.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-4",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.62,
+     -7.0,
+     11.56
+    ],
+    [
+     0.62,
+     -6.82,
+     11.56
+    ],
+    [
+     1.98,
+     -6.82,
+     11.56
+    ]
+   ],
+   "d_mm": 50,
+   "label": "Ống ra bồn PPR Ø50 PN10 → tê chia hút bơm / bypass",
+   "connects_to": [
+    "dx-cap-1",
+    "dx-cap-5",
+    "dx-cap-8",
+    "dx-cap-12"
+   ],
+   "circuit": null,
+   "note": "Từ cổ ra (0,62; −7,00; +11,56) ra ngoài giá bồn tới y −6,82 (giữa thành bồn y −6,925 và dầm GB5 y −6,75; vượt trên dầm GB8 0,07 m) rồi theo y −6,82 tới tê chia (1,98; −6,82): nhánh hút bơm dx-cap-8 + nhánh bypass dx-cap-12. Không còn nối thẳng vào ống góp (ống góp nay có áp sau bơm). [chủ nhà 24/11]",
+   "uncertain": false,
+   "pts_truoc_2411": [
+    [
+     0.62,
+     -7.0,
+     11.56
+    ],
+    [
+     0.62,
+     -6.45,
+     11.56
+    ],
+    [
+     0.62,
+     -6.45,
+     11.3
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-5",
+   "kind": "point",
+   "type": "van",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.95,
+     -6.82,
+     11.56
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van tổng ra bồn + Y lọc Ø50 (trước tê chia – lọc cho cả bơm và bypass)",
+   "connects_to": [
+    "dx-cap-4"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false,
+   "pts_truoc_2411": [
+    [
+     0.62,
+     -6.82,
+     11.56
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-6",
+   "kind": "pipe",
+   "type": "ong_gop",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.3,
+     -6.45,
+     11.3
+    ],
+    [
+     1.15,
+     -6.45,
+     11.3
+    ]
+   ],
+   "d_mm": 50,
+   "label": "Ống góp có áp Ø50 cấp TOÀN NHÀ – đoạn ĐH T1 · B · A · VP",
+   "connects_to": [
+    "dx-cap-7"
+   ],
+   "circuit": null,
+   "note": "Chủ nhà 24/11 14:57Z \"bơm tăng áp trên mái cho toàn nhà\": bỏ ống góp 2 khoang (tự chảy / sau bơm) → 1 ống góp liền (dx-cap-6 + dx-cap-7, không van ngăn) nhận nước sau bơm (dx-cap-11), khi bơm dừng / mất điện nhận nước qua bypass (dx-cap-12); 7 đồng hồ cùng 1 áp. Vòi rửa mái dx-cap-36 lấy ở đầu ống góp.",
+   "uncertain": false,
+   "pts_truoc_2411": [
+    [
+     0.3,
+     -6.45,
+     11.3
+    ],
+    [
+     1.0,
+     -6.45,
+     11.3
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-7",
+   "kind": "pipe",
+   "type": "ong_gop",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     1.15,
+     -6.45,
+     11.3
+    ],
+    [
+     2.4,
+     -6.45,
+     11.3
+    ]
+   ],
+   "d_mm": 50,
+   "label": "Ống góp có áp Ø50 cấp TOÀN NHÀ – đoạn ĐH D · E · G, nhận nước bơm + bypass",
+   "connects_to": [
+    "dx-cap-6",
+    "dx-cap-11",
+    "dx-cap-12"
+   ],
+   "circuit": null,
+   "note": "Đầu đông (2,40) nhận ống đẩy bơm dx-cap-11; tê (1,98) nhận bypass dx-cap-12. Trước 24/11 đây là \"ống góp sau bơm Ø40 (D · E · G)\" – nay là phần nối liền của 1 ống góp duy nhất. [chủ nhà 24/11]",
+   "uncertain": false,
+   "pts_truoc_2411": [
+    [
+     1.15,
+     -6.45,
+     11.3
+    ],
+    [
+     1.8,
+     -6.45,
+     11.3
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-8",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     1.98,
+     -6.82,
+     11.56
+    ],
+    [
+     2.18,
+     -6.82,
+     11.56
+    ],
+    [
+     2.18,
+     -6.82,
+     11.4
+    ],
+    [
+     2.3,
+     -6.82,
+     11.4
+    ]
+   ],
+   "d_mm": 50,
+   "label": "Ống hút bơm tăng áp PPR Ø50 + van khóa + khớp nối mềm (hút dương từ bồn)",
+   "connects_to": [
+    "dx-cap-4",
+    "dx-cap-9"
+   ],
+   "circuit": null,
+   "note": "Hút dương: mực thấp nhất cho bơm chạy +11,70 (phao chống cạn) cao hơn tâm bơm +11,40 là 0,30 m; v = 1,13 m/s; NPSH sẵn có ≈ 9,5 m. [chủ nhà 24/11]",
+   "uncertain": false,
+   "pts_truoc_2411": [
+    [
+     1.0,
+     -6.45,
+     11.3
+    ],
+    [
+     1.0,
+     -6.18,
+     11.35
+    ],
+    [
+     1.9,
+     -6.18,
+     11.35
+    ],
+    [
+     1.95,
+     -6.28,
+     11.25
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-9",
+   "kind": "point",
+   "type": "bom_tang_ap",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     2.5,
+     -6.82,
+     11.4
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bơm tăng áp TOÀN NHÀ – biến tần áp không đổi 0,75 kW (Q 5,3 m³/h, H ≥ 22 m, đặt 2,0 bar)",
+   "connects_to": [
+    "dx-cap-8",
+    "dx-cap-11",
+    "dx-cap-10",
+    "dx-cap-163"
+   ],
+   "circuit": "TĐ-C/10 – bơm tăng áp toàn nhà (RCBO C10 30 mA loại F/A, cầu dao cách ly IP65)",
+   "note": "Chủ nhà 24/11 14:57Z \"bơm tăng áp trên mái cho toàn nhà\": 1 bơm cấp cả 7 nhánh T1, A, B, VP, D, E, G (trước: BTA-T3 0,25–0,37 kW chỉ D, E, G). Loại đa tầng cánh trục ngang inox, biến tần tích hợp (cảm biến áp, van 1 chiều, chống chạy khô), 1 pha 230 V, P2 0,75 kW (P1 ≤ 1,1 kW), cột áp đóng van H0 ≤ 38 m, ồn ≤ 55 dB(A) @ 1 m, biến tần làm việc ở ≥ 50 °C. Đặt 2,0 bar tại đầu đẩy (+11,55); dừng khi hết lưu lượng ≈ 2,3 bar, chạy lại 1,5 bar; phao chống cạn dx-cap-163. Đế khung □50 trên 4 gối cao su chống rung, khớp nối mềm 2 đầu, hộp che cách âm dx-cap-164; khung tựa cột giá bồn GB2 + 2 chân trên thanh đan DAN-08 (không đặt lên tấm ALC, dưới là phòng khách E); đáy bơm +11,25, khung + gối ≈ 0,09 m, mặt tấm +11,109 → khung cách tấm ≥ 0,06 m. Điện: TĐ-C/10 (công tơ CHUNG) – RCBO C10 30 mA loại F/A, cáp Cu/PVC/PVC 2×4+E4 + cầu dao cách ly cạnh bơm (new_dien dx-dien-366).",
+   "uncertain": false,
+   "pts_truoc_2411": [
+    [
+     2.05,
+     -6.3,
+     11.2
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-10",
+   "kind": "point",
+   "type": "binh_tich_ap",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     2.65,
+     -6.52,
+     11.44
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bình tích áp màng 24 L PN10 (nạp khí 1,4 bar) + đồng hồ áp",
+   "connects_to": [
+    "dx-cap-11",
+    "dx-cap-9"
+   ],
+   "circuit": null,
+   "note": "Nối tê trên ống đẩy (sau van 1 chiều) qua ống mềm; giữ ≈ 5,6 L giữa 2,3 bar (dừng) và 1,5 bar (chạy lại) → 1 lần xả bồn cầu / rò nhỏ không làm bơm khởi động lại. Màng EPDM nước sạch, áp làm việc 10 bar.",
+   "uncertain": false,
+   "pts_truoc_2411": [
+    [
+     2.05,
+     -6.12,
+     11.2
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-11",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     2.4,
+     -6.82,
+     11.55
+    ],
+    [
+     2.4,
+     -6.82,
+     11.75
+    ],
+    [
+     2.4,
+     -6.45,
+     11.75
+    ],
+    [
+     2.4,
+     -6.45,
+     11.3
+    ]
+   ],
+   "d_mm": 50,
+   "label": "Ống đẩy bơm PPR Ø50 + khớp mềm + van 1 chiều + van khóa → ống góp có áp",
+   "connects_to": [
+    "dx-cap-9",
+    "dx-cap-7",
+    "dx-cap-165",
+    "dx-cap-10"
+   ],
+   "circuit": null,
+   "note": "v = 1,13 m/s ở 5,3 m³/h; lên +11,75 (van 1 chiều + van khóa dx-cap-165, tê bình tích áp) rồi xuống đầu đông ống góp (2,40; −6,45). [chủ nhà 24/11]",
+   "uncertain": false,
+   "pts_truoc_2411": [
+    [
+     2.1,
+     -6.36,
+     11.25
+    ],
+    [
+     2.1,
+     -6.45,
+     11.3
+    ],
+    [
+     1.8,
+     -6.45,
+     11.3
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-12",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     1.98,
+     -6.82,
+     11.56
+    ],
+    [
+     1.98,
+     -6.82,
+     11.3
+    ],
+    [
+     1.98,
+     -6.45,
+     11.3
+    ]
+   ],
+   "d_mm": 50,
+   "label": "Ống bypass tự chảy Ø50 + van 1 chiều lá lật (bồn → ống góp khi bơm dừng / mất điện)",
+   "connects_to": [
+    "dx-cap-4",
+    "dx-cap-7",
+    "dx-cap-13"
+   ],
+   "circuit": null,
+   "note": "Bơm chạy: áp ống góp ≈ 2,0 bar > cột nước bồn (≤ 1,7 m) → van 1 chiều đóng. Mất điện / bơm hỏng: nước tự chảy từ bồn vào ống góp → cả nhà vẫn có nước: sen T1 3,5–4,8 m, sen T2 2,2–2,7 m (bồn +11,70) / 2,7–3,2 m (bồn +12,20), T3 chỉ vòi thấp (bồn cầu, lavabo), sen T3 gần như không chảy. Van 1 chiều LÁ LẬT (áp mở thấp) để mất ít cột nước. [chủ nhà 24/11]",
+   "uncertain": false,
+   "pts_truoc_2411": [
+    [
+     1.0,
+     -6.45,
+     11.3
+    ],
+    [
+     1.15,
+     -6.45,
+     11.3
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-13",
+   "kind": "point",
+   "type": "van_mot_chieu",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     1.98,
+     -6.64,
+     11.3
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van 1 chiều lá lật DN40 trên bypass (lắp ngang, áp mở ≤ 0,01 bar)",
+   "connects_to": [
+    "dx-cap-12"
+   ],
+   "circuit": null,
+   "note": "Lắp đoạn ngang (y −6,82 → −6,45), mũi tên về ống góp; kiểm tra đóng kín khi bơm chạy (không đẩy ngược về bồn). [chủ nhà 24/11]",
+   "uncertain": false,
+   "pts_truoc_2411": [
+    [
+     1.075,
+     -6.45,
+     11.3
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-14",
+   "kind": "box",
+   "type": "hop_dong_ho",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.25,
+     -6.62,
+     11.08
+    ],
+    [
+     2.15,
+     -6.05,
+     11.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Cụm đồng hồ nước CDH – 7 đồng hồ trên 1 ống góp có áp (khung + mái che)",
+   "connects_to": [
+    "dx-cap-6",
+    "dx-cap-7"
+   ],
+   "circuit": null,
+   "note": "Khung thép mạ kẽm bắt vào cột giá bồn GB1–GB2 (không bắt xuyên tấm ALC); mái che tôn; mặt đọc số quay về phía y −6,05 – chừa dải đứng thao tác 0,6 m (x 0,25–2,15; y −6,05…−5,45; ống C-A, C-D nằm sát mặt mái – lát ván đi bộ che); bơm + bình tích áp ở hộp che riêng dx-cap-164 phía đông. Cần thang leo mái cố định (Q-C1). [chủ nhà 24/11]",
+   "uncertain": false,
+   "pts_truoc_2411": [
+    [
+     0.25,
+     -6.62,
+     11.08
+    ],
+    [
+     2.3,
+     -6.05,
+     11.8
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-15",
+   "kind": "point",
+   "type": "dong_ho_nuoc",
+   "fl": "MAI",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.36,
+     -6.45,
+     11.45
+    ]
+   ],
+   "d_mm": null,
+   "label": "ĐH-T1 DN25 + van khóa 2 đầu + van 1 chiều",
+   "connects_to": [
+    "dx-cap-6",
+    "dx-cap-22"
+   ],
+   "circuit": null,
+   "note": "Đồng hồ cơ cấp B/C có kiểm định, PN16; tùy chọn loại phát xung đọc từ xa. tùy chọn – chủ nhà có thể chỉ để ống nối (đo tổng = ĐH DAWACO); ngay sau đồng hồ có van giảm áp dx-cap-162 (T1 thấp nhất, mạng cũ 2023).",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-16",
+   "kind": "point",
+   "type": "dong_ho_nuoc",
+   "fl": "MAI",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.48,
+     -6.45,
+     11.45
+    ]
+   ],
+   "d_mm": null,
+   "label": "ĐH-B DN25 + van khóa 2 đầu + van 1 chiều",
+   "connects_to": [
+    "dx-cap-6",
+    "dx-cap-23"
+   ],
+   "circuit": null,
+   "note": "Đồng hồ cơ cấp B/C có kiểm định, PN16; tùy chọn loại phát xung đọc từ xa. nhánh T2 trên ống góp có áp (bơm toàn nhà); giữ DN25 + ống Ø32 để lúc mất điện (bypass tự chảy) sen T2 vẫn ≈ 3 m.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-17",
+   "kind": "point",
+   "type": "dong_ho_nuoc",
+   "fl": "MAI",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.76,
+     -6.45,
+     11.45
+    ]
+   ],
+   "d_mm": null,
+   "label": "ĐH-A DN25 + van khóa 2 đầu + van 1 chiều",
+   "connects_to": [
+    "dx-cap-6",
+    "dx-cap-24"
+   ],
+   "circuit": null,
+   "note": "Đồng hồ cơ cấp B/C có kiểm định, PN16; tùy chọn loại phát xung đọc từ xa. nhánh T2 trên ống góp có áp (bơm toàn nhà); giữ DN25 + ống Ø32 để lúc mất điện (bypass tự chảy) sen T2 vẫn ≈ 3 m.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-18",
+   "kind": "point",
+   "type": "dong_ho_nuoc",
+   "fl": "MAI",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     0.9,
+     -6.45,
+     11.45
+    ]
+   ],
+   "d_mm": null,
+   "label": "ĐH-VP DN25 + van khóa 2 đầu + van 1 chiều",
+   "connects_to": [
+    "dx-cap-6",
+    "dx-cap-26"
+   ],
+   "circuit": null,
+   "note": "Đồng hồ cơ cấp B/C có kiểm định, PN16; tùy chọn loại phát xung đọc từ xa. nhánh T2 trên ống góp có áp (bơm toàn nhà); giữ DN25 + ống Ø32 để lúc mất điện (bypass tự chảy) sen T2 vẫn ≈ 3 m.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-19",
+   "kind": "point",
+   "type": "dong_ho_nuoc",
+   "fl": "MAI",
+   "flat": "Căn D",
+   "pts": [
+    [
+     1.3,
+     -6.45,
+     11.45
+    ]
+   ],
+   "d_mm": null,
+   "label": "ĐH-D DN20 + van khóa 2 đầu + van 1 chiều",
+   "connects_to": [
+    "dx-cap-7",
+    "dx-cap-25"
+   ],
+   "circuit": null,
+   "note": "Đồng hồ cơ cấp B/C có kiểm định, PN16; tùy chọn loại phát xung đọc từ xa. nhánh T3 trên ống góp có áp (bơm toàn nhà).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-20",
+   "kind": "point",
+   "type": "dong_ho_nuoc",
+   "fl": "MAI",
+   "flat": "Căn E",
+   "pts": [
+    [
+     1.5,
+     -6.45,
+     11.45
+    ]
+   ],
+   "d_mm": null,
+   "label": "ĐH-E DN20 + van khóa 2 đầu + van 1 chiều",
+   "connects_to": [
+    "dx-cap-7",
+    "dx-cap-27"
+   ],
+   "circuit": null,
+   "note": "Đồng hồ cơ cấp B/C có kiểm định, PN16; tùy chọn loại phát xung đọc từ xa. nhánh T3 trên ống góp có áp (bơm toàn nhà).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-21",
+   "kind": "point",
+   "type": "dong_ho_nuoc",
+   "fl": "MAI",
+   "flat": "Căn G",
+   "pts": [
+    [
+     1.7,
+     -6.45,
+     11.45
+    ]
+   ],
+   "d_mm": null,
+   "label": "ĐH-G DN20 + van khóa 2 đầu + van 1 chiều",
+   "connects_to": [
+    "dx-cap-7",
+    "dx-cap-28"
+   ],
+   "circuit": null,
+   "note": "Đồng hồ cơ cấp B/C có kiểm định, PN16; tùy chọn loại phát xung đọc từ xa. nhánh T3 trên ống góp có áp (bơm toàn nhà).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-22",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.36,
+     -6.45,
+     11.45
+    ],
+    [
+     0.36,
+     -6.56,
+     11.45
+    ],
+    [
+     0.32,
+     -6.62,
+     11.069
+    ],
+    [
+     0.32,
+     -9.84,
+     11.069
+    ],
+    [
+     0.25,
+     -9.84,
+     11.065
+    ]
+   ],
+   "d_mm": 32,
+   "label": "C-T1 PPR Ø32 trên mái, sau van giảm áp (bọc cách nhiệt + máng che UV) → P1",
+   "connects_to": [
+    "dx-cap-15",
+    "dx-cap-162",
+    "dx-cap-29"
+   ],
+   "circuit": null,
+   "note": "Kẹp vào thanh đan (DAN) qua mạch tấm, không bắt xuyên tấm ALC; gối đỡ ≤ 0,8 m; chừa giãn nở nhiệt; đi dưới dầm giá bồn GB5/GB6 (đáy ≈ +11,17) – không đặt mối nối dưới bồn. [chủ nhà 24/11] Đoạn đầu ngang 0,11 m sau ĐH-T1 để lắp van giảm áp dx-cap-162 (bơm tăng áp toàn nhà).",
+   "uncertain": false,
+   "pts_truoc_2411": [
+    [
+     0.36,
+     -6.45,
+     11.45
+    ],
+    [
+     0.32,
+     -6.62,
+     11.069
+    ],
+    [
+     0.32,
+     -9.84,
+     11.069
+    ],
+    [
+     0.25,
+     -9.84,
+     11.065
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-23",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.48,
+     -6.45,
+     11.45
+    ],
+    [
+     0.44,
+     -6.62,
+     11.076
+    ],
+    [
+     0.44,
+     -9.46,
+     11.076
+    ],
+    [
+     0.38,
+     -9.52,
+     11.076
+    ]
+   ],
+   "d_mm": 32,
+   "label": "C-B PPR Ø32 trên mái (bọc cách nhiệt + máng che UV) → P1",
+   "connects_to": [
+    "dx-cap-16",
+    "dx-cap-29"
+   ],
+   "circuit": null,
+   "note": "Kẹp vào thanh đan (DAN) qua mạch tấm, không bắt xuyên tấm ALC; gối đỡ ≤ 0,8 m; chừa giãn nở nhiệt; đi dưới dầm giá bồn GB5/GB6 (đáy ≈ +11,17) – không đặt mối nối dưới bồn. [soát ướt 24/11] C-B đổi điểm xuống (0,44; −9,64) → (0,38; −9,52): chỗ cũ nằm TRONG ống thông hơi TH1 Ø90 (0,42; −9,645) – cách tâm 0,02 m.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.48,
+     -6.45,
+     11.45
+    ],
+    [
+     0.44,
+     -6.62,
+     11.076
+    ],
+    [
+     0.44,
+     -9.64,
+     11.076
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-24",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.76,
+     -6.45,
+     11.45
+    ],
+    [
+     0.76,
+     -6.36,
+     11.45
+    ],
+    [
+     0.76,
+     -6.36,
+     11.095
+    ],
+    [
+     0.76,
+     -6.1,
+     11.095
+    ],
+    [
+     0.34,
+     -6.1,
+     11.069
+    ],
+    [
+     0.34,
+     -4.83,
+     11.069
+    ]
+   ],
+   "d_mm": 32,
+   "label": "C-A PPR Ø32 trên mái (bọc cách nhiệt + máng che UV) → P2",
+   "connects_to": [
+    "dx-cap-17",
+    "dx-cap-30"
+   ],
+   "circuit": null,
+   "note": "Kẹp vào thanh đan (DAN) qua mạch tấm, không bắt xuyên tấm ALC; gối đỡ ≤ 0,8 m; chừa giãn nở nhiệt. [soát ướt 24/11] Điểm xuống C-A (0,318; −4,80) → (0,34; −4,83).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.76,
+     -6.45,
+     11.45
+    ],
+    [
+     0.76,
+     -6.36,
+     11.45
+    ],
+    [
+     0.76,
+     -6.36,
+     11.095
+    ],
+    [
+     0.76,
+     -6.1,
+     11.095
+    ],
+    [
+     0.318,
+     -6.1,
+     11.069
+    ],
+    [
+     0.318,
+     -4.8,
+     11.069
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-25",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "flat": "Căn D",
+   "pts": [
+    [
+     1.3,
+     -6.45,
+     11.45
+    ],
+    [
+     1.3,
+     -6.36,
+     11.45
+    ],
+    [
+     1.3,
+     -6.36,
+     11.126
+    ],
+    [
+     1.3,
+     -5.98,
+     11.126
+    ],
+    [
+     0.42,
+     -5.98,
+     11.075
+    ],
+    [
+     0.42,
+     -4.72,
+     11.075
+    ]
+   ],
+   "d_mm": 25,
+   "label": "C-D PPR Ø25 trên mái (bọc cách nhiệt + máng che UV) → P2",
+   "connects_to": [
+    "dx-cap-19",
+    "dx-cap-30"
+   ],
+   "circuit": null,
+   "note": "Kẹp vào thanh đan (DAN) qua mạch tấm, không bắt xuyên tấm ALC; gối đỡ ≤ 0,8 m; chừa giãn nở nhiệt.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-26",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     0.9,
+     -6.45,
+     11.45
+    ],
+    [
+     1.5,
+     -6.62,
+     11.138
+    ],
+    [
+     1.5,
+     -9.66,
+     11.138
+    ],
+    [
+     6.14,
+     -9.66,
+     11.411
+    ]
+   ],
+   "d_mm": 32,
+   "label": "C-VP PPR Ø32 trên mái (bọc cách nhiệt + máng che UV) → P3",
+   "connects_to": [
+    "dx-cap-18",
+    "dx-cap-31"
+   ],
+   "circuit": null,
+   "note": "Kẹp vào thanh đan (DAN) qua mạch tấm, không bắt xuyên tấm ALC; gối đỡ ≤ 0,8 m; chừa giãn nở nhiệt.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-27",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "flat": "Căn E",
+   "pts": [
+    [
+     1.5,
+     -6.45,
+     11.45
+    ],
+    [
+     1.58,
+     -6.62,
+     11.143
+    ],
+    [
+     1.58,
+     -9.58,
+     11.143
+    ],
+    [
+     6.22,
+     -9.58,
+     11.416
+    ]
+   ],
+   "d_mm": 25,
+   "label": "C-E PPR Ø25 trên mái (bọc cách nhiệt + máng che UV) → P3",
+   "connects_to": [
+    "dx-cap-20",
+    "dx-cap-31"
+   ],
+   "circuit": null,
+   "note": "Kẹp vào thanh đan (DAN) qua mạch tấm, không bắt xuyên tấm ALC; gối đỡ ≤ 0,8 m; chừa giãn nở nhiệt.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-28",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "MAI",
+   "flat": "Căn G",
+   "pts": [
+    [
+     1.7,
+     -6.45,
+     11.45
+    ],
+    [
+     1.66,
+     -6.62,
+     11.148
+    ],
+    [
+     1.66,
+     -9.5,
+     11.148
+    ],
+    [
+     6.3,
+     -9.5,
+     11.421
+    ]
+   ],
+   "d_mm": 25,
+   "label": "C-G PPR Ø25 trên mái (bọc cách nhiệt + máng che UV) → P3",
+   "connects_to": [
+    "dx-cap-21",
+    "dx-cap-31"
+   ],
+   "circuit": null,
+   "note": "Kẹp vào thanh đan (DAN) qua mạch tấm, không bắt xuyên tấm ALC; gối đỡ ≤ 0,8 m; chừa giãn nở nhiệt.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-29",
+   "kind": "point",
+   "type": "lo_xuyen_mai",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.32,
+     -9.72,
+     10.969
+    ]
+   ],
+   "d_mm": null,
+   "label": "Lỗ xuyên mái P1 (chụp chống thấm) – CB Ø32, C-T1 Ø32 (dùng lại lỗ cũ) + C-B Ø32 lỗ riêng (+ TH1 Ø90, gas B)",
+   "connects_to": [
+    "concept:P1",
+    "dx-cap-22",
+    "dx-cap-23",
+    "dx-cap-32"
+   ],
+   "circuit": null,
+   "note": "Ống cấp: CB (0,235; −9,70), C-T1 (0,25; −9,84) qua lỗ sàn mái cũ của CB-D27 / C1-D34 (dò); C-B (0,38; −9,52) lõi Ø40 mới; TH1 (0,42; −9,645) lõi Ø110 riêng; giữa DAN-10 (y −9,40) và DM-A1/DAN-11 (y −10,0). [soát ướt 24/11] gas B của hệ ĐH (dx-dh-32/34/35) đang đặt tại (0,40; −9,645) = TRÙNG TH1 → hệ ĐH phải dời (xem review).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-30",
+   "kind": "point",
+   "type": "lo_xuyen_mai",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.36,
+     -4.78,
+     10.97
+    ]
+   ],
+   "d_mm": null,
+   "label": "Lỗ xuyên mái P2 – C-A Ø32, C-D Ø25 + thông hơi TH2 Ø60",
+   "connects_to": [
+    "concept:P2",
+    "dx-cap-24",
+    "dx-cap-25"
+   ],
+   "circuit": null,
+   "note": "Ống: C-A (0,34; −4,83), TH2 (0,34; −4,735), C-D (0,42; −4,72) chỉ xuống trần WC D; cách DAN-06/DM-B1 (y −5,0) ≥ 0,10. Gas A đã được hệ ĐH chuyển sang P-AC4. [soát ướt 24/11]",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.25,
+     -4.78,
+     10.965
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-31",
+   "kind": "point",
+   "type": "lo_xuyen_mai",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     6.22,
+     -9.58,
+     11.316
+    ]
+   ],
+   "d_mm": null,
+   "label": "Lỗ xuyên mái P3 – C-VP Ø32, C-E Ø25, C-G Ø25 (+ thông hơi K3)",
+   "connects_to": [
+    "concept:P3",
+    "dx-cap-26",
+    "dx-cap-27",
+    "dx-cap-28"
+   ],
+   "circuit": null,
+   "note": "Ống cấp: C-VP (6,14; −9,66), C-E (6,22; −9,58), C-G (6,30; −9,50); cách DAN-10 (y −9,45) ≥ 0,04, cách DN-2b (x 6,75) 0,45.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-32",
+   "kind": "pipe",
+   "type": "ong_bom_len_bon",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.235,
+     -9.7,
+     11.062
+    ],
+    [
+     0.235,
+     -7.5,
+     11.062
+    ],
+    [
+     0.235,
+     -7.5,
+     13.32
+    ],
+    [
+     0.62,
+     -7.5,
+     13.32
+    ],
+    [
+     0.62,
+     -7.5,
+     13.2
+    ]
+   ],
+   "d_mm": 32,
+   "label": "Ống bơm lên bồn CB PPR Ø32 PN16 → miệng bồn",
+   "connects_to": [
+    "dx-cap-37",
+    "dx-cap-2"
+   ],
+   "circuit": null,
+   "note": "Đi dưới dầm giá GB6 (đáy ≈ +11,16), lên sát thành bồn phía trục 1* (cách thành 0,11). [soát ướt 24/11] Tuyến CB trên mái theo x 0,235 (cách bồn 0,07; cách C-T1 x 0,32 0,05).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.2,
+     -9.7,
+     11.062
+    ],
+    [
+     0.2,
+     -7.5,
+     11.062
+    ],
+    [
+     0.2,
+     -7.5,
+     13.32
+    ],
+    [
+     0.62,
+     -7.5,
+     13.32
+    ],
+    [
+     0.62,
+     -7.5,
+     13.2
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-33",
+   "kind": "pipe",
+   "type": "ong_tran",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.7,
+     -8.06,
+     13.0
+    ],
+    [
+     0.7,
+     -8.45,
+     13.0
+    ],
+    [
+     0.7,
+     -8.45,
+     11.2
+    ],
+    [
+     -0.3,
+     -8.45,
+     11.2
+    ],
+    [
+     -0.3,
+     -8.45,
+     10.85
+    ]
+   ],
+   "d_mm": 42,
+   "label": "Ống tràn bồn uPVC Ø42 → máng sau MANG-SAU",
+   "connects_to": [
+    "dx-cap-1",
+    "concept:MANG-SAU",
+    "concept:DP-SAU-2"
+   ],
+   "circuit": null,
+   "note": "Xuống ngoài giá bồn (phía y −8,45, ngoài dầm GB6) rồi đi ngang ở +11,20 VƯỢT TRÊN 3 ống CB / C-T1 / C-B (đỉnh ≈ +11,10); xả hở (khe khí ≥ 0,10) vào máng sau → DP-SAU-2 → mương sau; đầu ống có lưới chắn côn trùng. [soát ướt 24/11] Thêm đoạn thả xuống tới +10,85 (miệng cách đáy máng ≈ 0,3, trên mép máng – khe khí ≥ 0,10) thay vì xả rơi tự do 0,65 m (bắn ra ngoài khi gió).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.7,
+     -8.06,
+     13.0
+    ],
+    [
+     0.7,
+     -8.45,
+     13.0
+    ],
+    [
+     0.7,
+     -8.45,
+     11.2
+    ],
+    [
+     -0.3,
+     -8.45,
+     11.2
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-34",
+   "kind": "pipe",
+   "type": "ong_xa_can",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.7,
+     -8.03,
+     11.52
+    ],
+    [
+     0.7,
+     -8.45,
+     11.52
+    ]
+   ],
+   "d_mm": 27,
+   "label": "Ống xả cặn đáy bồn PPR Ø27 + van → nhập ống tràn",
+   "connects_to": [
+    "dx-cap-1",
+    "dx-cap-33"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-35",
+   "kind": "point",
+   "type": "van",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.7,
+     -8.12,
+     11.52
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van xả cặn Ø27 (đóng thường xuyên)",
+   "connects_to": [
+    "dx-cap-34"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-36",
+   "kind": "point",
+   "type": "voi",
+   "fl": "MAI",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.3,
+     -6.25,
+     11.3
+    ]
+   ],
+   "d_mm": null,
+   "label": "Vòi rửa mái / pin mặt trời (tùy chọn)",
+   "connects_to": [
+    "dx-cap-6"
+   ],
+   "circuit": null,
+   "note": "Lấy sau ĐH-T1 (nếu lắp) – nước chung do chủ nhà trả.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-37",
+   "kind": "pipe",
+   "type": "ong_bom_len_bon",
+   "fl": "T3",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.3,
+     -9.725,
+     7.25
+    ],
+    [
+     0.235,
+     -9.7,
+     7.25
+    ],
+    [
+     0.235,
+     -9.7,
+     11.062
+    ]
+   ],
+   "d_mm": 32,
+   "label": "Ống bơm lên bồn CB PPR Ø32 PN16 (trong hộp K1, góc PN E)",
+   "connects_to": [
+    "cap-17",
+    "dx-cap-32"
+   ],
+   "circuit": null,
+   "note": "Nối đầu ống CB-D27 cũ (cap-17) tại +7,25 ngay trên lỗ sàn cũ (0,30; −9,725); thử áp 1,5 × P làm việc (≥ 6 bar) đoạn cũ, không đạt thì thay cả đoạn T1–T2 bằng PPR Ø32 trong hộp K1 (đằng nào hộp K1 T1/T2 cũng mở rộng). [soát ướt 24/11] Ống đứng CB T3 dời x 0,20 → 0,235: x 0,20 ăn 16 mm vào tường chắn mái cũ T3-P01 (x 0–0,20) dưới +8,20.",
+   "uncertain": true,
+   "pts_truoc_soat": [
+    [
+     0.3,
+     -9.725,
+     7.25
+    ],
+    [
+     0.2,
+     -9.7,
+     7.25
+    ],
+    [
+     0.2,
+     -9.7,
+     11.062
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-38",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T3",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.25,
+     -9.84,
+     7.2
+    ],
+    [
+     0.25,
+     -9.84,
+     11.065
+    ]
+   ],
+   "d_mm": 32,
+   "label": "Ống đứng C-T1 PPR Ø32 (trong hộp K1) – cấp nhà chủ",
+   "connects_to": [
+    "dx-cap-22",
+    "cap-25"
+   ],
+   "circuit": null,
+   "note": "Nối đỉnh ống C1-D34 cũ tại +7,20 (vị trí số hóa 2023 (0,25; −9,86) nằm sát/ trên dầm DM1/A → dò thực tế, dùng lại lỗ sàn cũ). Giữ C1-D34 cũ từ +7,20 xuống T1 (khái niệm) nếu thử áp đạt; cắt + bịt 2 tê cũ +3,90 sang WC3 cũ.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-39",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T3",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.38,
+     -9.52,
+     7.1
+    ],
+    [
+     0.38,
+     -9.52,
+     11.076
+    ]
+   ],
+   "d_mm": 32,
+   "label": "Ống đứng C-B PPR Ø32 (trong hộp K1, góc PN E)",
+   "connects_to": [
+    "dx-cap-23",
+    "dx-cap-40"
+   ],
+   "circuit": null,
+   "note": "Lõi khoan mới Ø40 sàn mái cũ tại (0,38; −9,52): cách dầm D5/1* 0,16, DM1/A 0,26, lõi TH1 0,06. [soát ướt 24/11] Ống đứng C-B dời về (0,38; −9,52) – cách TH1 0,07, cách ống cấp T1 (x 0,32 trên mái) 0,03.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.44,
+     -9.64,
+     7.1
+    ],
+    [
+     0.44,
+     -9.64,
+     11.076
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-40",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.38,
+     -9.52,
+     6.55
+    ],
+    [
+     0.38,
+     -9.52,
+     7.1
+    ]
+   ],
+   "d_mm": 32,
+   "label": "Ống C-B xuống trần WC B (hộp K1 tầng 2)",
+   "connects_to": [
+    "dx-cap-39",
+    "dx-cap-70"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Dời theo C-B (0,38; −9,52).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.44,
+     -9.64,
+     6.55
+    ],
+    [
+     0.44,
+     -9.64,
+     7.1
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-41",
+   "kind": "point",
+   "type": "lo_xuyen_san",
+   "fl": "T3",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.38,
+     -9.52,
+     7.15
+    ]
+   ],
+   "d_mm": 40,
+   "label": "Lõi khoan Ø40 sàn mái cũ – C-B",
+   "connects_to": [
+    "dx-cap-39"
+   ],
+   "circuit": null,
+   "note": "Scan thép trước khi khoan; cổ ống chống thấm + vữa không co ngót. [soát ướt 24/11] Lõi Ø40 dời về (0,38; −9,52).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.44,
+     -9.64,
+     7.15
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-42",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T3",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.34,
+     -4.83,
+     7.1
+    ],
+    [
+     0.34,
+     -4.83,
+     11.069
+    ]
+   ],
+   "d_mm": 32,
+   "label": "Ống đứng C-A PPR Ø32 trong hộp S-AD (WC D)",
+   "connects_to": [
+    "dx-cap-24",
+    "dx-cap-43"
+   ],
+   "circuit": null,
+   "note": "Lõi khoan mới Ø40 sàn mái cũ tại (0,318; −4,80): mép lỗ cách dầm D5/1* 0,098 ≈ 0,10, DM1/B 0,18. Ống sát mặt trong hộp S-AD (x 0,33) – nếu chật, nới S-AD thêm 0,05 về phía y −4,65. [soát ướt 24/11] Ống đứng C-A dời (0,34; −4,83): chỗ cũ cách TH2 Ø60 (0,28; −4,83) 0,002 m và 2 lõi khoan chồng nhau; chỗ mới cách TH2 0,05, lõi cách dầm D5/1* 0,12, DM1/B 0,15.",
+   "uncertain": true,
+   "pts_truoc_soat": [
+    [
+     0.318,
+     -4.8,
+     7.1
+    ],
+    [
+     0.318,
+     -4.8,
+     11.069
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-43",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.34,
+     -4.83,
+     6.55
+    ],
+    [
+     0.34,
+     -4.83,
+     7.1
+    ]
+   ],
+   "d_mm": 32,
+   "label": "Ống C-A xuống trần WC A",
+   "connects_to": [
+    "dx-cap-42",
+    "dx-cap-54"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Dời theo C-A (0,34; −4,83).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.318,
+     -4.8,
+     6.55
+    ],
+    [
+     0.318,
+     -4.8,
+     7.1
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-44",
+   "kind": "point",
+   "type": "lo_xuyen_san",
+   "fl": "T3",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.34,
+     -4.83,
+     7.15
+    ]
+   ],
+   "d_mm": 40,
+   "label": "Lõi khoan Ø40 sàn mái cũ – C-A",
+   "connects_to": [
+    "dx-cap-42"
+   ],
+   "circuit": null,
+   "note": "KS kết cấu duyệt (sát 0,10 với dầm D5/1*). [soát ướt 24/11] Lõi Ø40 dời (0,34; −4,83): cách mép lõi TH2 0,04.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.318,
+     -4.8,
+     7.15
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-45",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.42,
+     -4.72,
+     10.0
+    ],
+    [
+     0.42,
+     -4.72,
+     11.075
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống C-D PPR Ø25 từ P2 xuống trần WC D",
+   "connects_to": [
+    "dx-cap-25",
+    "dx-cap-101"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-46",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T3",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     6.14,
+     -9.66,
+     10.16
+    ],
+    [
+     6.14,
+     -9.66,
+     11.411
+    ]
+   ],
+   "d_mm": 32,
+   "label": "Ống C-VP PPR Ø32 từ P3 xuống trần WC E",
+   "connects_to": [
+    "dx-cap-26",
+    "dx-cap-47"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-47",
+   "kind": "pipe",
+   "type": "ong_cap_chinh",
+   "fl": "T3",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     6.14,
+     -9.66,
+     10.16
+    ],
+    [
+     6.14,
+     -9.8,
+     10.16
+    ],
+    [
+     7.63,
+     -9.8,
+     10.16
+    ],
+    [
+     7.63,
+     -9.66,
+     10.16
+    ]
+   ],
+   "d_mm": 32,
+   "label": "C-VP Ø32 trong trần WC E → xuyên T3-W14 → trần WC G → hộp K3",
+   "connects_to": [
+    "dx-cap-46",
+    "dx-cap-48"
+   ],
+   "circuit": null,
+   "note": "Đi sát tường trục A (y −9,80) để tránh ống thông hơi K3 (7,50; −9,64); xuyên vách ALC T3-W14 bằng ống lồng. Ống của VP đi qua trần 2 căn E, G (khái niệm) – van tổng VP đặt ở trần WC VP.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-48",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T3",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.63,
+     -9.66,
+     7.0
+    ],
+    [
+     7.63,
+     -9.66,
+     10.16
+    ]
+   ],
+   "d_mm": 32,
+   "label": "Ống đứng C-VP Ø32 trong hộp K3 (WC G)",
+   "connects_to": [
+    "dx-cap-47",
+    "dx-cap-49"
+   ],
+   "circuit": null,
+   "note": "Lõi khoan Ø40 đáy sê nô cũ tại (7,63; −9,66) – đã có trong danh sách lõi của khái niệm.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-49",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.63,
+     -9.66,
+     6.55
+    ],
+    [
+     7.63,
+     -9.66,
+     7.0
+    ]
+   ],
+   "d_mm": 32,
+   "label": "Ống C-VP xuống trần WC VP",
+   "connects_to": [
+    "dx-cap-48",
+    "dx-cap-88"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-50",
+   "kind": "point",
+   "type": "lo_xuyen_san",
+   "fl": "T3",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.63,
+     -9.66,
+     7.0
+    ]
+   ],
+   "d_mm": 40,
+   "label": "Lõi khoan Ø40 đáy sê nô – C-VP",
+   "connects_to": [
+    "dx-cap-48",
+    "concept:core \"cấp VP xuống\""
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-51",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.22,
+     -9.58,
+     10.0
+    ],
+    [
+     6.22,
+     -9.58,
+     11.416
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống C-E PPR Ø25 từ P3 xuống trần WC E",
+   "connects_to": [
+    "dx-cap-27",
+    "dx-cap-118"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-52",
+   "kind": "riser",
+   "type": "ong_cap_chinh",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     6.3,
+     -9.5,
+     10.0
+    ],
+    [
+     6.3,
+     -9.5,
+     11.421
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống C-G PPR Ø25 từ P3 xuống trần WC E",
+   "connects_to": [
+    "dx-cap-28",
+    "dx-cap-134"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-53",
+   "kind": "point",
+   "type": "van_khoa_tong",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.34,
+     -4.83,
+     6.75
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van khóa tổng căn A Ø32 (trần WC A, nắp thăm)",
+   "connects_to": [
+    "dx-cap-43"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Dời theo C-A.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.318,
+     -4.8,
+     6.75
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-54",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.34,
+     -4.83,
+     6.55
+    ],
+    [
+     0.34,
+     -4.86,
+     6.55
+    ],
+    [
+     6.655,
+     -4.86,
+     6.55
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống lạnh chính căn A PPR Ø25 (trần WC A → dải trần bếp A)",
+   "connects_to": [
+    "dx-cap-43"
+   ],
+   "circuit": null,
+   "note": "Trong trần thả +6,50 WC A và dải trần bếp A (y −4,97…−4,55) của khái niệm; dưới ống xám T3D-RUA (đáy ≥ +6,64); qua vách ALC T2-W08 trên đầu cửa WC (+5,80). [soát ướt 24/11] Đầu ống chính A theo C-A mới.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.318,
+     -4.8,
+     6.55
+    ],
+    [
+     0.318,
+     -4.86,
+     6.55
+    ],
+    [
+     6.655,
+     -4.86,
+     6.55
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-55",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.34,
+     -4.83,
+     6.55
+    ],
+    [
+     0.34,
+     -4.8,
+     6.55
+    ],
+    [
+     0.13,
+     -4.8,
+     6.55
+    ],
+    [
+     0.13,
+     -4.8,
+     3.8
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh bồn cầu A Ø20",
+   "connects_to": [
+    "dx-cap-54",
+    "dx-cap-63"
+   ],
+   "circuit": null,
+   "note": "Âm tường gạch trục 1*, cách ô thoáng OT-A-WC (y −4,70) 0,10. [soát ướt 24/11] Đầu nhánh bồn cầu A theo C-A mới.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.318,
+     -4.8,
+     6.55
+    ],
+    [
+     0.13,
+     -4.8,
+     6.55
+    ],
+    [
+     0.13,
+     -4.8,
+     3.8
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-56",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.52,
+     -4.86,
+     6.55
+    ],
+    [
+     0.52,
+     -4.995,
+     6.55
+    ],
+    [
+     0.52,
+     -4.995,
+     5.36
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh vào bình NL A Ø20",
+   "connects_to": [
+    "dx-cap-54",
+    "dx-cap-64"
+   ],
+   "circuit": null,
+   "note": "Rãnh đứng vách ALC T2-W05a (≤ 30 mm).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-57",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     1.2,
+     -4.86,
+     6.55
+    ],
+    [
+     1.2,
+     -3.875,
+     6.55
+    ],
+    [
+     1.2,
+     -3.875,
+     4.7
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh sen A Ø20",
+   "connects_to": [
+    "dx-cap-54",
+    "dx-cap-65"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-58",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     2.0,
+     -4.86,
+     6.55
+    ],
+    [
+     2.0,
+     -3.875,
+     6.55
+    ],
+    [
+     2.0,
+     -3.875,
+     4.15
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh lavabo A Ø20",
+   "connects_to": [
+    "dx-cap-54",
+    "dx-cap-66"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-59",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     6.655,
+     -4.86,
+     6.55
+    ],
+    [
+     6.655,
+     -4.86,
+     3.85
+    ],
+    [
+     6.655,
+     -4.06,
+     3.85
+    ],
+    [
+     6.655,
+     -4.06,
+     4.15
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh chậu bếp A Ø20 (chỉ nước lạnh)",
+   "connects_to": [
+    "dx-cap-54",
+    "dx-cap-67"
+   ],
+   "circuit": null,
+   "note": "Đi nổi sát vách ALC T2-W10 sau tủ lạnh, dưới gầm tủ bếp – không đục vách.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-60",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.72,
+     -4.995,
+     5.36
+    ],
+    [
+     0.72,
+     -4.995,
+     6.6
+    ],
+    [
+     0.72,
+     -4.93,
+     6.6
+    ],
+    [
+     2.15,
+     -4.93,
+     6.6
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống nóng căn A PPR Ø25 PN20 (từ bình NL)",
+   "connects_to": [
+    "dx-cap-64"
+   ],
+   "circuit": null,
+   "note": "Bọc cách nhiệt 9 mm.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-61",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     1.3,
+     -4.93,
+     6.6
+    ],
+    [
+     1.3,
+     -3.875,
+     6.6
+    ],
+    [
+     1.3,
+     -3.875,
+     4.7
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng sen A Ø20 PN20",
+   "connects_to": [
+    "dx-cap-60",
+    "dx-cap-65"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-62",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     2.15,
+     -4.93,
+     6.6
+    ],
+    [
+     2.15,
+     -3.875,
+     6.6
+    ],
+    [
+     2.15,
+     -3.875,
+     4.15
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng lavabo A Ø20 PN20",
+   "connects_to": [
+    "dx-cap-60",
+    "dx-cap-66"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-63",
+   "kind": "point",
+   "type": "bon_cau",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.16,
+     -4.78,
+     3.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bồn cầu A + vòi xịt (van góc T)",
+   "connects_to": [
+    "scene:A-bon-cau"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-64",
+   "kind": "point",
+   "type": "may_nuoc_nong",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     0.62,
+     -4.8,
+     5.4
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bình nóng lạnh A 20–30 L (vào lạnh / ra nóng)",
+   "connects_to": [
+    "scene:A-binh-nong"
+   ],
+   "circuit": null,
+   "note": "Van an toàn 1 chiều + van khóa ở đầu vào lạnh.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-65",
+   "kind": "point",
+   "type": "sen_tam",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     1.25,
+     -3.9,
+     4.7
+    ]
+   ],
+   "d_mm": null,
+   "label": "Sen tắm A (vòi trộn nóng lạnh)",
+   "connects_to": [
+    "scene:A-sen",
+    "scene:A-vung-tam"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-66",
+   "kind": "point",
+   "type": "lavabo",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     2.075,
+     -3.9,
+     4.15
+    ]
+   ],
+   "d_mm": null,
+   "label": "Lavabo A (nóng + lạnh)",
+   "connects_to": [
+    "scene:A-lavabo"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-67",
+   "kind": "point",
+   "type": "chau_rua_bep",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     6.655,
+     -4.06,
+     4.15
+    ]
+   ],
+   "d_mm": null,
+   "label": "Chậu rửa bếp A (lạnh)",
+   "connects_to": [
+    "scene:A-chau"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-68",
+   "kind": "point",
+   "type": "van_cho",
+   "fl": "T2",
+   "flat": "Căn A",
+   "pts": [
+    [
+     2.6,
+     -4.86,
+     6.55
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Tê chờ Ø20 + van – máy giặt căn A (chưa có chỗ đặt)",
+   "connects_to": [
+    "dx-cap-54"
+   ],
+   "circuit": null,
+   "note": "Mô hình căn A chưa có máy giặt (khái niệm: “chưa có máy giặt”) → Q-C5.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-69",
+   "kind": "point",
+   "type": "van_khoa_tong",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.41,
+     -9.5,
+     6.55
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van khóa tổng căn B Ø32 (trần WC B, nắp thăm)",
+   "connects_to": [
+    "dx-cap-40"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Van tổng B dời theo ống đứng C-B.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.44,
+     -9.48,
+     6.55
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-70",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.38,
+     -9.52,
+     6.55
+    ],
+    [
+     0.44,
+     -9.48,
+     6.55
+    ],
+    [
+     1.6,
+     -9.48,
+     6.55
+    ],
+    [
+     1.6,
+     -9.7,
+     6.55
+    ],
+    [
+     4.55,
+     -9.7,
+     6.55
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống lạnh chính căn B PPR Ø25 (trần WC B → bếp B)",
+   "connects_to": [
+    "dx-cap-40"
+   ],
+   "circuit": null,
+   "note": "Qua tường gạch T2-W15 tại y −9,70 (cách cột 1/A 0,085); trong bếp B đi trong dải trần thả +6,50 trên tủ bếp (nối dài dải trần bếp B của khái niệm từ x 3,60 về x 1,90). [soát ướt 24/11] Đầu ống chính B đổi theo ống đứng C-B (0,38; −9,52).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.44,
+     -9.64,
+     6.55
+    ],
+    [
+     0.44,
+     -9.48,
+     6.55
+    ],
+    [
+     1.6,
+     -9.48,
+     6.55
+    ],
+    [
+     1.6,
+     -9.7,
+     6.55
+    ],
+    [
+     4.55,
+     -9.7,
+     6.55
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-71",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.44,
+     -9.48,
+     6.55
+    ],
+    [
+     0.44,
+     -9.42,
+     6.55
+    ],
+    [
+     0.13,
+     -9.42,
+     6.55
+    ],
+    [
+     0.13,
+     -9.42,
+     5.36
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh vào bình NL B Ø20",
+   "connects_to": [
+    "dx-cap-70",
+    "dx-cap-81"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Đầu nhánh bình NL B đặt đúng trên ống chính B (trước lệch 0,06 m).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.44,
+     -9.42,
+     6.55
+    ],
+    [
+     0.13,
+     -9.42,
+     6.55
+    ],
+    [
+     0.13,
+     -9.42,
+     5.36
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-72",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.44,
+     -9.48,
+     6.55
+    ],
+    [
+     0.44,
+     -8.78,
+     6.55
+    ],
+    [
+     0.13,
+     -8.78,
+     6.55
+    ],
+    [
+     0.13,
+     -8.78,
+     4.4
+    ],
+    [
+     0.13,
+     -8.3,
+     4.4
+    ],
+    [
+     0.13,
+     -8.3,
+     4.15
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh lavabo B Ø20",
+   "connects_to": [
+    "dx-cap-70",
+    "dx-cap-84"
+   ],
+   "circuit": null,
+   "note": "Xuống ở y −8,78 (ngoài ô thoáng OT-B-WC y −8,65…−8,05, đáy +5,55) rồi đi ngang âm tường dưới ô thoáng.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-73",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.75,
+     -9.48,
+     6.55
+    ],
+    [
+     0.75,
+     -9.865,
+     6.55
+    ],
+    [
+     0.75,
+     -9.865,
+     4.7
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh sen B Ø20",
+   "connects_to": [
+    "dx-cap-70",
+    "dx-cap-82"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-74",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     1.12,
+     -9.48,
+     6.55
+    ],
+    [
+     1.12,
+     -9.865,
+     6.55
+    ],
+    [
+     1.12,
+     -9.865,
+     3.8
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh bồn cầu B Ø20",
+   "connects_to": [
+    "dx-cap-70",
+    "dx-cap-83"
+   ],
+   "circuit": null,
+   "note": "Giữa vách kính tắm (x 1,00) và bồn cầu (x 1,22); tránh cột 1/A.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-75",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     2.85,
+     -9.7,
+     6.55
+    ],
+    [
+     2.85,
+     -9.865,
+     6.55
+    ],
+    [
+     2.85,
+     -9.865,
+     4.15
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh chậu bếp B Ø20",
+   "connects_to": [
+    "dx-cap-70",
+    "dx-cap-85"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-76",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     4.55,
+     -9.7,
+     6.55
+    ],
+    [
+     4.55,
+     -9.865,
+     6.55
+    ],
+    [
+     4.55,
+     -9.865,
+     4.5
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh vòi máy giặt B Ø20",
+   "connects_to": [
+    "dx-cap-70",
+    "dx-cap-86"
+   ],
+   "circuit": null,
+   "note": "Vòi ở đầu quầy (x 4,55), cao +0,90 so sàn.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-77",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.13,
+     -9.18,
+     5.36
+    ],
+    [
+     0.13,
+     -9.18,
+     6.6
+    ],
+    [
+     1.6,
+     -9.18,
+     6.6
+    ],
+    [
+     1.6,
+     -9.62,
+     6.6
+    ],
+    [
+     2.95,
+     -9.62,
+     6.6
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống nóng căn B PPR Ø25 PN20 (bình NL → sen, lavabo, chậu bếp)",
+   "connects_to": [
+    "dx-cap-81"
+   ],
+   "circuit": null,
+   "note": "Bọc cách nhiệt 9 mm.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-78",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.85,
+     -9.18,
+     6.6
+    ],
+    [
+     0.85,
+     -9.865,
+     6.6
+    ],
+    [
+     0.85,
+     -9.865,
+     4.7
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng sen B Ø20 PN20",
+   "connects_to": [
+    "dx-cap-77",
+    "dx-cap-82"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-79",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.22,
+     -9.18,
+     6.6
+    ],
+    [
+     0.22,
+     -8.85,
+     6.6
+    ],
+    [
+     0.13,
+     -8.85,
+     6.6
+    ],
+    [
+     0.13,
+     -8.85,
+     4.3
+    ],
+    [
+     0.13,
+     -8.5,
+     4.3
+    ],
+    [
+     0.13,
+     -8.5,
+     4.15
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng lavabo B Ø20 PN20",
+   "connects_to": [
+    "dx-cap-77",
+    "dx-cap-84"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-80",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     2.95,
+     -9.62,
+     6.6
+    ],
+    [
+     2.95,
+     -9.865,
+     6.6
+    ],
+    [
+     2.95,
+     -9.865,
+     4.15
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng chậu bếp B Ø20 PN20",
+   "connects_to": [
+    "dx-cap-77",
+    "dx-cap-85"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-81",
+   "kind": "point",
+   "type": "may_nuoc_nong",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.295,
+     -9.3,
+     5.4
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bình nóng lạnh B 20–30 L (dời +0,10 về y −9,53…−9,07)",
+   "connects_to": [
+    "scene:B-binh-nong"
+   ],
+   "circuit": null,
+   "note": "Mô hình (y −9,63…−9,17) chạm hộp K1 tầng 2 (y ≥ −9,55) → dời 0,10 (Q3 của khái niệm).",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-82",
+   "kind": "point",
+   "type": "sen_tam",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.8,
+     -9.84,
+     4.7
+    ]
+   ],
+   "d_mm": null,
+   "label": "Sen tắm B – vòi trộn dời sang tường trục A (x 0,80)",
+   "connects_to": [
+    "scene:B-sen",
+    "scene:B-vung-tam"
+   ],
+   "circuit": null,
+   "note": "Bát sen mô hình (x 0,28–0,68 × y −9,83…−9,67) nằm trong hộp K1 mở rộng (0,15–0,60 × −9,85…−9,55) → dời vòi + bát sen sang đoạn tường trục A giữa hộp K1 và vách kính (x 0,60–1,00).",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-83",
+   "kind": "point",
+   "type": "bon_cau",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     1.12,
+     -9.84,
+     3.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bồn cầu B + vòi xịt",
+   "connects_to": [
+    "scene:B-bon-cau"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-84",
+   "kind": "point",
+   "type": "lavabo",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.16,
+     -8.4,
+     4.15
+    ]
+   ],
+   "d_mm": null,
+   "label": "Lavabo B (nóng + lạnh)",
+   "connects_to": [
+    "scene:B-lavabo"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-85",
+   "kind": "point",
+   "type": "chau_rua_bep",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     2.9,
+     -9.84,
+     4.15
+    ]
+   ],
+   "d_mm": null,
+   "label": "Chậu rửa bếp B (nóng + lạnh)",
+   "connects_to": [
+    "scene:B-chau"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-86",
+   "kind": "point",
+   "type": "may_giat",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     4.55,
+     -9.84,
+     4.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Vòi máy giặt B (lạnh)",
+   "connects_to": [
+    "scene:B-may-giat"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-87",
+   "kind": "point",
+   "type": "van_khoa_tong",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.63,
+     -9.66,
+     6.75
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van khóa tổng VP Ø32 (trần WC VP, nắp thăm)",
+   "connects_to": [
+    "dx-cap-49"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-88",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.63,
+     -9.66,
+     6.55
+    ],
+    [
+     7.63,
+     -9.45,
+     6.55
+    ],
+    [
+     6.88,
+     -9.45,
+     6.55
+    ],
+    [
+     6.88,
+     -7.72,
+     6.55
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống lạnh chính WC VP PPR Ø25",
+   "connects_to": [
+    "dx-cap-49"
+   ],
+   "circuit": null,
+   "note": "Trong trần thả +6,50 WC VP, dưới các ống thoát T3G-* (đáy ≥ +6,66); đi sát ngoài hộp K3 (y −9,48).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-89",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.63,
+     -9.66,
+     6.55
+    ],
+    [
+     7.63,
+     -9.865,
+     6.55
+    ],
+    [
+     7.63,
+     -9.865,
+     5.36
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh vào bình NL VP Ø20",
+   "connects_to": [
+    "dx-cap-88",
+    "dx-cap-96"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-90",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.63,
+     -9.45,
+     6.55
+    ],
+    [
+     7.63,
+     -9.3,
+     6.55
+    ],
+    [
+     8.045,
+     -9.3,
+     6.55
+    ],
+    [
+     8.045,
+     -9.3,
+     4.7
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh sen VP Ø20",
+   "connects_to": [
+    "dx-cap-88",
+    "dx-cap-97"
+   ],
+   "circuit": null,
+   "note": "Rãnh đứng vách ALC T2-W16b.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-91",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     6.88,
+     -8.92,
+     6.55
+    ],
+    [
+     6.785,
+     -8.92,
+     6.55
+    ],
+    [
+     6.785,
+     -8.92,
+     3.8
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh bồn cầu VP Ø20",
+   "connects_to": [
+    "dx-cap-88",
+    "dx-cap-98"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-92",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     6.88,
+     -7.72,
+     6.55
+    ],
+    [
+     6.785,
+     -7.72,
+     6.55
+    ],
+    [
+     6.785,
+     -7.72,
+     4.15
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh lavabo VP Ø20",
+   "connects_to": [
+    "dx-cap-88",
+    "dx-cap-99"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-93",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.88,
+     -9.865,
+     5.36
+    ],
+    [
+     7.88,
+     -9.865,
+     6.6
+    ],
+    [
+     7.88,
+     -9.2,
+     6.6
+    ],
+    [
+     6.95,
+     -9.2,
+     6.6
+    ],
+    [
+     6.95,
+     -7.88,
+     6.6
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống nóng WC VP PPR Ø25 PN20",
+   "connects_to": [
+    "dx-cap-96"
+   ],
+   "circuit": null,
+   "note": "Bọc cách nhiệt 9 mm. [soát ướt 24/11] Đổi tuyến: đi theo x 7,88 lên y −9,20 rồi sang x 6,95 – tuyến cũ (y −9,40) cắt ống rửa T3E-RUA Ø90 2 lần (tại x 7,33 và x 6,95, cùng cao độ +6,60).",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     7.88,
+     -9.865,
+     5.36
+    ],
+    [
+     7.88,
+     -9.865,
+     6.6
+    ],
+    [
+     7.88,
+     -9.4,
+     6.6
+    ],
+    [
+     6.95,
+     -9.4,
+     6.6
+    ],
+    [
+     6.95,
+     -7.88,
+     6.6
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-94",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.88,
+     -9.4,
+     6.6
+    ],
+    [
+     8.045,
+     -9.4,
+     6.6
+    ],
+    [
+     8.045,
+     -9.4,
+     4.7
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng sen VP Ø20 PN20",
+   "connects_to": [
+    "dx-cap-93",
+    "dx-cap-97"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-95",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     6.95,
+     -7.88,
+     6.6
+    ],
+    [
+     6.785,
+     -7.88,
+     6.6
+    ],
+    [
+     6.785,
+     -7.88,
+     4.15
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng lavabo VP Ø20 PN20",
+   "connects_to": [
+    "dx-cap-93",
+    "dx-cap-99"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-96",
+   "kind": "point",
+   "type": "may_nuoc_nong",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.75,
+     -9.705,
+     5.4
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bình nóng lạnh VP 15–20 L",
+   "connects_to": [
+    "scene:VP-binh-nong"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-97",
+   "kind": "point",
+   "type": "sen_tam",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     8.0,
+     -9.35,
+     4.7
+    ]
+   ],
+   "d_mm": null,
+   "label": "Sen tắm VP – vòi trộn dời sang vách x 8,0",
+   "connects_to": [
+    "scene:VP-sen",
+    "scene:VP-vung-tam"
+   ],
+   "circuit": null,
+   "note": "Bát sen mô hình (x 7,02–7,42 × y −9,83…−9,67) nằm trong hộp K3 tầng 2 (6,90–7,40 × −9,80…−9,48) và ngay dưới bình NL → dời vòi + bát sen sang vách T2-W16b (x 8,0; y −9,35) trong khu tắm.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-98",
+   "kind": "point",
+   "type": "bon_cau",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     6.81,
+     -8.92,
+     3.8
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bồn cầu VP + vòi xịt",
+   "connects_to": [
+    "scene:VP-bon-cau"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-99",
+   "kind": "point",
+   "type": "lavabo",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     6.81,
+     -7.8,
+     4.15
+    ]
+   ],
+   "d_mm": null,
+   "label": "Lavabo VP (nóng + lạnh)",
+   "connects_to": [
+    "scene:VP-lavabo"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-100",
+   "kind": "point",
+   "type": "van_khoa_tong",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.42,
+     -4.72,
+     10.2
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van khóa tổng căn D Ø25 (trần WC D, nắp thăm)",
+   "connects_to": [
+    "dx-cap-45"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-101",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.42,
+     -4.72,
+     10.0
+    ],
+    [
+     0.42,
+     -4.86,
+     10.0
+    ],
+    [
+     2.3,
+     -4.86,
+     10.0
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống lạnh chính căn D PPR Ø25 (trần WC D)",
+   "connects_to": [
+    "dx-cap-45"
+   ],
+   "circuit": null,
+   "note": "Trong trần thả +9,80 WC D; dưới thép mái (đáy ≥ +10,59).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-102",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.53,
+     -4.86,
+     10.0
+    ],
+    [
+     0.53,
+     -4.97,
+     10.0
+    ],
+    [
+     0.53,
+     -4.97,
+     8.96
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh vào bình NL D Ø20",
+   "connects_to": [
+    "dx-cap-101",
+    "dx-cap-111"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Theo bình NL D dời +0,07.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.46,
+     -4.86,
+     10.0
+    ],
+    [
+     0.46,
+     -4.97,
+     10.0
+    ],
+    [
+     0.46,
+     -4.97,
+     8.96
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-103",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.86,
+     -4.86,
+     10.0
+    ],
+    [
+     0.86,
+     -4.97,
+     10.0
+    ],
+    [
+     0.86,
+     -4.97,
+     7.4
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh bồn cầu D Ø20",
+   "connects_to": [
+    "dx-cap-101",
+    "dx-cap-112"
+   ],
+   "circuit": null,
+   "note": "Rãnh đứng vách ALC T3-W10 (≤ 30 mm).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-104",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.5,
+     -4.86,
+     10.0
+    ],
+    [
+     0.5,
+     -3.53,
+     10.0
+    ],
+    [
+     0.5,
+     -3.53,
+     8.3
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh sen D Ø20",
+   "connects_to": [
+    "dx-cap-101",
+    "dx-cap-113"
+   ],
+   "circuit": null,
+   "note": "Vòi trộn trên vách T3-W27 (không đục tường ngoài trục 1* có giằng GT5/GT6).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-105",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     1.62,
+     -4.86,
+     10.0
+    ],
+    [
+     1.62,
+     -4.97,
+     10.0
+    ],
+    [
+     1.62,
+     -4.97,
+     7.75
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh lavabo D Ø20",
+   "connects_to": [
+    "dx-cap-101",
+    "dx-cap-114"
+   ],
+   "circuit": null,
+   "note": "Tránh cột thép C5 (x 1,75–1,85) ở tường trục B.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-106",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     2.3,
+     -4.86,
+     10.0
+    ],
+    [
+     2.3,
+     -4.88,
+     10.0
+    ],
+    [
+     2.3,
+     -4.88,
+     7.46
+    ],
+    [
+     2.52,
+     -4.88,
+     7.46
+    ],
+    [
+     4.92,
+     -4.88,
+     7.46
+    ],
+    [
+     4.92,
+     -4.88,
+     7.7
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh bếp D Ø20 (chậu + máy giặt)",
+   "connects_to": [
+    "dx-cap-101",
+    "dx-cap-115",
+    "dx-cap-116"
+   ],
+   "circuit": null,
+   "note": "Xuống ở góc WC D, xuyên vách ALC T3-W28 tại +7,46 (ống lồng), đi nổi sau lưng tủ bếp dưới.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-107",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     4.55,
+     -4.88,
+     7.46
+    ],
+    [
+     4.55,
+     -4.88,
+     7.75
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Van lạnh chậu bếp D",
+   "connects_to": [
+    "dx-cap-106",
+    "dx-cap-115"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-108",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.73,
+     -4.97,
+     8.96
+    ],
+    [
+     0.73,
+     -4.97,
+     10.06
+    ],
+    [
+     0.73,
+     -4.91,
+     10.06
+    ],
+    [
+     2.36,
+     -4.91,
+     10.06
+    ],
+    [
+     2.36,
+     -4.92,
+     10.06
+    ],
+    [
+     2.36,
+     -4.92,
+     7.36
+    ],
+    [
+     2.52,
+     -4.92,
+     7.36
+    ],
+    [
+     4.65,
+     -4.92,
+     7.36
+    ],
+    [
+     4.65,
+     -4.92,
+     7.75
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống nóng căn D PPR Ø25/Ø20 PN20 (bình NL → lavabo, chậu bếp)",
+   "connects_to": [
+    "dx-cap-111",
+    "dx-cap-115"
+   ],
+   "circuit": null,
+   "note": "Bọc cách nhiệt; đoạn trong tủ bếp Ø20. [soát ướt 24/11] Theo bình NL D dời +0,07.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.66,
+     -4.97,
+     8.96
+    ],
+    [
+     0.66,
+     -4.97,
+     10.06
+    ],
+    [
+     0.66,
+     -4.91,
+     10.06
+    ],
+    [
+     2.36,
+     -4.91,
+     10.06
+    ],
+    [
+     2.36,
+     -4.92,
+     10.06
+    ],
+    [
+     2.36,
+     -4.92,
+     7.36
+    ],
+    [
+     2.52,
+     -4.92,
+     7.36
+    ],
+    [
+     4.65,
+     -4.92,
+     7.36
+    ],
+    [
+     4.65,
+     -4.92,
+     7.75
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-109",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.73,
+     -4.91,
+     10.06
+    ],
+    [
+     0.66,
+     -4.85,
+     10.06
+    ],
+    [
+     0.66,
+     -3.53,
+     10.06
+    ],
+    [
+     0.66,
+     -3.53,
+     8.3
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng sen D Ø20 PN20",
+   "connects_to": [
+    "dx-cap-108",
+    "dx-cap-113"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Đầu nhánh nóng sen D theo ống nóng chính mới.",
+   "uncertain": false,
+   "pts_truoc_soat": [
+    [
+     0.66,
+     -4.91,
+     10.06
+    ],
+    [
+     0.66,
+     -3.53,
+     10.06
+    ],
+    [
+     0.66,
+     -3.53,
+     8.3
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-110",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     2.05,
+     -4.91,
+     10.06
+    ],
+    [
+     2.05,
+     -4.97,
+     10.06
+    ],
+    [
+     2.05,
+     -4.97,
+     7.75
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng lavabo D Ø20 PN20",
+   "connects_to": [
+    "dx-cap-108",
+    "dx-cap-114"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-111",
+   "kind": "point",
+   "type": "may_nuoc_nong",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.63,
+     -4.805,
+     9.0
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bình nóng lạnh D 20–30 L (dời +0,07 → x 0,40–0,86)",
+   "connects_to": [
+    "scene:D-binh-nong"
+   ],
+   "circuit": null,
+   "note": "[soát ướt 24/11] Bình NL D dời +0,07 (x 0,40–0,86) – mô hình x 0,33–0,79 chạm TH2 Ø60 / C-A Ø32 trong hộp S-AD.",
+   "uncertain": true,
+   "pts_truoc_soat": [
+    [
+     0.56,
+     -4.805,
+     9.0
+    ]
+   ]
+  },
+  {
+   "id": "dx-cap-112",
+   "kind": "point",
+   "type": "bon_cau",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.86,
+     -4.94,
+     7.4
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bồn cầu D + vòi xịt",
+   "connects_to": [
+    "scene:D-bon-cau"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-113",
+   "kind": "point",
+   "type": "sen_tam",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     0.58,
+     -3.56,
+     8.3
+    ]
+   ],
+   "d_mm": null,
+   "label": "Sen tắm D (vòi trộn trên vách T3-W27)",
+   "connects_to": [
+    "scene:D-tam"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-114",
+   "kind": "point",
+   "type": "lavabo",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     1.875,
+     -4.94,
+     7.75
+    ]
+   ],
+   "d_mm": null,
+   "label": "Lavabo D (nóng + lạnh)",
+   "connects_to": [
+    "scene:D-lavabo"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-115",
+   "kind": "point",
+   "type": "chau_rua_bep",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     4.6,
+     -4.9,
+     7.75
+    ]
+   ],
+   "d_mm": null,
+   "label": "Chậu rửa bếp D (nóng + lạnh)",
+   "connects_to": [
+    "scene:D-chau-rua"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-116",
+   "kind": "point",
+   "type": "may_giat",
+   "fl": "T3",
+   "flat": "Căn D",
+   "pts": [
+    [
+     4.92,
+     -4.9,
+     7.7
+    ]
+   ],
+   "d_mm": null,
+   "label": "Vòi máy giặt D (trong tủ chậu)",
+   "connects_to": [
+    "scene:D-may-giat"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-117",
+   "kind": "point",
+   "type": "van_khoa_tong",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.22,
+     -9.58,
+     10.2
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van khóa tổng căn E Ø25 (trần WC E, nắp thăm)",
+   "connects_to": [
+    "dx-cap-51"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-118",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.22,
+     -9.58,
+     10.0
+    ],
+    [
+     6.22,
+     -7.72,
+     10.0
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống lạnh chính căn E PPR Ø25 (trần WC E)",
+   "connects_to": [
+    "dx-cap-51"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-119",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.22,
+     -9.3,
+     10.0
+    ],
+    [
+     5.45,
+     -9.3,
+     10.0
+    ],
+    [
+     5.45,
+     -9.895,
+     10.0
+    ],
+    [
+     5.45,
+     -9.895,
+     8.96
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh vào bình NL E Ø20",
+   "connects_to": [
+    "dx-cap-118",
+    "dx-cap-128"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-120",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.22,
+     -9.3,
+     10.0
+    ],
+    [
+     6.64,
+     -9.3,
+     10.0
+    ],
+    [
+     6.64,
+     -9.3,
+     8.3
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh sen E Ø20",
+   "connects_to": [
+    "dx-cap-118",
+    "dx-cap-129"
+   ],
+   "circuit": null,
+   "note": "Vòi trộn trên vách T3-W14 (giữa WC E – WC G).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-121",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.22,
+     -8.92,
+     10.0
+    ],
+    [
+     6.64,
+     -8.92,
+     10.0
+    ],
+    [
+     6.64,
+     -8.92,
+     7.4
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh bồn cầu E Ø20",
+   "connects_to": [
+    "dx-cap-118",
+    "dx-cap-130"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-122",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.22,
+     -7.72,
+     10.0
+    ],
+    [
+     6.64,
+     -7.72,
+     10.0
+    ],
+    [
+     6.64,
+     -7.72,
+     7.75
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh lavabo E Ø20",
+   "connects_to": [
+    "dx-cap-118",
+    "dx-cap-131"
+   ],
+   "circuit": null,
+   "note": "Trên mặt vách T3-W15 phía WC E (vách giáp phòng server): ống liền không mối nối trong rãnh, chống thấm mặt vách; không xuyên sang / đi trên phòng server.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-123",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.22,
+     -8.6,
+     10.0
+    ],
+    [
+     5.24,
+     -8.6,
+     10.0
+    ],
+    [
+     5.24,
+     -8.6,
+     7.46
+    ],
+    [
+     5.1,
+     -8.6,
+     7.46
+    ],
+    [
+     5.1,
+     -8.45,
+     7.46
+    ],
+    [
+     5.1,
+     -8.45,
+     7.75
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh chậu bếp E Ø20",
+   "connects_to": [
+    "dx-cap-118",
+    "dx-cap-132"
+   ],
+   "circuit": null,
+   "note": "Xuống trên vách T3-W30 phía WC E, xuyên vách tại +7,46 vào lưng tủ bếp E.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-124",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     5.1,
+     -8.6,
+     7.46
+    ],
+    [
+     5.1,
+     -9.22,
+     7.46
+    ],
+    [
+     5.1,
+     -9.22,
+     7.7
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh vòi máy giặt E Ø20",
+   "connects_to": [
+    "dx-cap-123",
+    "dx-cap-133"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-125",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     5.7,
+     -9.895,
+     8.96
+    ],
+    [
+     5.7,
+     -9.895,
+     10.06
+    ],
+    [
+     5.7,
+     -9.42,
+     10.06
+    ],
+    [
+     5.7,
+     -7.84,
+     10.06
+    ],
+    [
+     6.64,
+     -7.84,
+     10.06
+    ],
+    [
+     6.64,
+     -7.84,
+     7.75
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống nóng căn E PPR Ø25 PN20 (bình NL → sen, lavabo, chậu bếp)",
+   "connects_to": [
+    "dx-cap-128",
+    "dx-cap-131"
+   ],
+   "circuit": null,
+   "note": "Bọc cách nhiệt 9 mm.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-126",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     5.7,
+     -9.42,
+     10.06
+    ],
+    [
+     6.64,
+     -9.42,
+     10.06
+    ],
+    [
+     6.64,
+     -9.42,
+     8.3
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng sen E Ø20 PN20",
+   "connects_to": [
+    "dx-cap-125",
+    "dx-cap-129"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-127",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     5.7,
+     -8.7,
+     10.06
+    ],
+    [
+     5.24,
+     -8.7,
+     10.06
+    ],
+    [
+     5.24,
+     -8.7,
+     7.36
+    ],
+    [
+     5.1,
+     -8.7,
+     7.36
+    ],
+    [
+     5.1,
+     -8.3,
+     7.36
+    ],
+    [
+     5.1,
+     -8.3,
+     7.75
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng chậu bếp E Ø20 PN20",
+   "connects_to": [
+    "dx-cap-125",
+    "dx-cap-132"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-128",
+   "kind": "point",
+   "type": "may_nuoc_nong",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     5.575,
+     -9.725,
+     9.0
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bình nóng lạnh E 20–30 L",
+   "connects_to": [
+    "scene:E-binh-nong"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-129",
+   "kind": "point",
+   "type": "sen_tam",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.64,
+     -9.36,
+     8.3
+    ]
+   ],
+   "d_mm": null,
+   "label": "Sen tắm E (vòi trộn trên vách T3-W14)",
+   "connects_to": [
+    "scene:E-tam"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-130",
+   "kind": "point",
+   "type": "bon_cau",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.65,
+     -8.92,
+     7.4
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bồn cầu E + vòi xịt",
+   "connects_to": [
+    "scene:E-bon-cau"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-131",
+   "kind": "point",
+   "type": "lavabo",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     6.65,
+     -7.78,
+     7.75
+    ]
+   ],
+   "d_mm": null,
+   "label": "Lavabo E (nóng + lạnh)",
+   "connects_to": [
+    "scene:E-lavabo"
+   ],
+   "circuit": null,
+   "note": "Hệ thoát (khái niệm) dời lỗ xả lavabo E về y −8,40; nếu dời lavabo thì dời van theo.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-132",
+   "kind": "point",
+   "type": "chau_rua_bep",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     5.1,
+     -8.38,
+     7.75
+    ]
+   ],
+   "d_mm": null,
+   "label": "Chậu rửa bếp E (nóng + lạnh)",
+   "connects_to": [
+    "scene:E-chau"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-133",
+   "kind": "point",
+   "type": "may_giat",
+   "fl": "T3",
+   "flat": "Căn E",
+   "pts": [
+    [
+     5.1,
+     -9.22,
+     7.7
+    ]
+   ],
+   "d_mm": null,
+   "label": "Vòi máy giặt E",
+   "connects_to": [
+    "scene:E-may-giat"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-134",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     6.3,
+     -9.5,
+     10.0
+    ],
+    [
+     6.82,
+     -9.5,
+     10.0
+    ]
+   ],
+   "d_mm": 25,
+   "label": "C-G Ø25 trong trần WC E → xuyên T3-W14 sang WC G",
+   "connects_to": [
+    "dx-cap-52",
+    "dx-cap-136"
+   ],
+   "circuit": null,
+   "note": "Ống lồng qua vách ALC.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-135",
+   "kind": "point",
+   "type": "van_khoa_tong",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     6.82,
+     -9.5,
+     10.0
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van khóa tổng căn G Ø25 (trần WC G, nắp thăm)",
+   "connects_to": [
+    "dx-cap-134"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-136",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     6.82,
+     -9.5,
+     10.0
+    ],
+    [
+     8.78,
+     -9.5,
+     10.0
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống lạnh chính căn G PPR Ø25 (trần WC G)",
+   "connects_to": [
+    "dx-cap-134"
+   ],
+   "circuit": null,
+   "note": "Cách ống thông hơi K3 (7,50; −9,64) 0,10; không vào phòng server (y ≥ −8,20).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-137",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     6.86,
+     -9.5,
+     10.0
+    ],
+    [
+     6.86,
+     -8.56,
+     10.0
+    ],
+    [
+     6.78,
+     -8.56,
+     10.0
+    ],
+    [
+     6.78,
+     -8.56,
+     8.3
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh sen G Ø20",
+   "connects_to": [
+    "dx-cap-136",
+    "dx-cap-147"
+   ],
+   "circuit": null,
+   "note": "Vòi trộn trên vách T3-W14; cách vách server T3-W17 (y −8,30) 0,26.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-138",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     6.9,
+     -9.5,
+     10.0
+    ],
+    [
+     6.9,
+     -9.895,
+     10.0
+    ],
+    [
+     6.9,
+     -9.895,
+     7.4
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh bồn cầu G Ø20",
+   "connects_to": [
+    "dx-cap-136",
+    "dx-cap-148"
+   ],
+   "circuit": null,
+   "note": "Dưới +8,20 đi trong tường gạch chắn mái cũ T3-P03.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-139",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.1,
+     -9.5,
+     10.0
+    ],
+    [
+     7.1,
+     -9.895,
+     10.0
+    ],
+    [
+     7.1,
+     -9.895,
+     8.96
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh vào bình NL G Ø20",
+   "connects_to": [
+    "dx-cap-136",
+    "dx-cap-146"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-140",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.95,
+     -9.5,
+     10.0
+    ],
+    [
+     7.95,
+     -9.895,
+     10.0
+    ],
+    [
+     7.95,
+     -9.895,
+     7.75
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh lavabo G Ø20",
+   "connects_to": [
+    "dx-cap-136",
+    "dx-cap-149"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-141",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     8.78,
+     -9.5,
+     10.0
+    ],
+    [
+     8.82,
+     -9.5,
+     10.0
+    ],
+    [
+     8.82,
+     -9.865,
+     10.0
+    ],
+    [
+     8.82,
+     -9.865,
+     7.36
+    ],
+    [
+     10.25,
+     -9.865,
+     7.36
+    ],
+    [
+     10.25,
+     -9.865,
+     7.7
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh bếp G Ø20 (máy giặt + chậu)",
+   "connects_to": [
+    "dx-cap-136",
+    "dx-cap-150",
+    "dx-cap-151"
+   ],
+   "circuit": null,
+   "note": "Xuống trong góc vách T3-W31 / tường trục A, đi nổi sát chân tường trục A (+7,36) sau tủ lạnh (khe 25 mm) rồi trong lưng tủ bếp.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-142",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     10.25,
+     -9.865,
+     7.36
+    ],
+    [
+     10.55,
+     -9.865,
+     7.36
+    ],
+    [
+     10.55,
+     -9.865,
+     7.75
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Van lạnh chậu bếp G",
+   "connects_to": [
+    "dx-cap-141",
+    "dx-cap-151"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-143",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.3,
+     -9.895,
+     8.96
+    ],
+    [
+     7.3,
+     -9.895,
+     10.06
+    ],
+    [
+     7.3,
+     -9.42,
+     10.06
+    ],
+    [
+     8.68,
+     -9.42,
+     10.06
+    ],
+    [
+     8.68,
+     -9.895,
+     10.06
+    ],
+    [
+     8.68,
+     -9.895,
+     7.28
+    ],
+    [
+     8.68,
+     -9.865,
+     7.28
+    ],
+    [
+     10.65,
+     -9.865,
+     7.28
+    ],
+    [
+     10.65,
+     -9.865,
+     7.75
+    ]
+   ],
+   "d_mm": 25,
+   "label": "Ống nóng căn G PPR Ø25/Ø20 PN20 (bình NL → lavabo, chậu bếp)",
+   "connects_to": [
+    "dx-cap-146",
+    "dx-cap-151"
+   ],
+   "circuit": null,
+   "note": "Bọc cách nhiệt; đoạn từ góc WC G tới chậu Ø20 đi dưới ống lạnh (+7,28), đoạn sau tủ lạnh (khe 25 mm) không bọc.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-144",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.3,
+     -9.42,
+     10.06
+    ],
+    [
+     6.92,
+     -9.42,
+     10.06
+    ],
+    [
+     6.92,
+     -8.68,
+     10.06
+    ],
+    [
+     6.78,
+     -8.68,
+     10.06
+    ],
+    [
+     6.78,
+     -8.68,
+     8.3
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng sen G Ø20 PN20",
+   "connects_to": [
+    "dx-cap-143",
+    "dx-cap-147"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-145",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     8.15,
+     -9.42,
+     10.06
+    ],
+    [
+     8.15,
+     -9.895,
+     10.06
+    ],
+    [
+     8.15,
+     -9.895,
+     7.75
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh nóng lavabo G Ø20 PN20",
+   "connects_to": [
+    "dx-cap-143",
+    "dx-cap-149"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-146",
+   "kind": "point",
+   "type": "may_nuoc_nong",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     7.2,
+     -9.705,
+     9.0
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bình nóng lạnh G 20–30 L",
+   "connects_to": [
+    "scene:G-binh-nong"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-147",
+   "kind": "point",
+   "type": "sen_tam",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     6.77,
+     -8.62,
+     8.3
+    ]
+   ],
+   "d_mm": null,
+   "label": "Sen tắm G (vòi trộn trên vách T3-W14)",
+   "connects_to": [
+    "scene:G-tam"
+   ],
+   "circuit": null,
+   "note": "Khu tắm G sát vách phòng server T3-W17: chống thấm sàn + chân vách cao ≥ 0,3 m, ống không đi trong vách T3-W17.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-148",
+   "kind": "point",
+   "type": "bon_cau",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     6.9,
+     -9.86,
+     7.4
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bồn cầu G + vòi xịt",
+   "connects_to": [
+    "scene:G-bon-cau"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-149",
+   "kind": "point",
+   "type": "lavabo",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     8.05,
+     -9.86,
+     7.75
+    ]
+   ],
+   "d_mm": null,
+   "label": "Lavabo G (nóng + lạnh)",
+   "connects_to": [
+    "scene:G-lavabo"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-150",
+   "kind": "point",
+   "type": "may_giat",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     10.25,
+     -9.865,
+     7.7
+    ]
+   ],
+   "d_mm": null,
+   "label": "Vòi máy giặt G (trong tủ chậu)",
+   "connects_to": [
+    "scene:G-may-giat"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-151",
+   "kind": "point",
+   "type": "chau_rua_bep",
+   "fl": "T3",
+   "flat": "Căn G",
+   "pts": [
+    [
+     10.6,
+     -9.865,
+     7.75
+    ]
+   ],
+   "d_mm": null,
+   "label": "Chậu rửa bếp G (nóng + lạnh)",
+   "connects_to": [
+    "scene:G-chau-rua"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-152",
+   "kind": "point",
+   "type": "may_bom",
+   "fl": "T1",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.315,
+     -7.86,
+     0.15
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bơm cấp lên bồn hiện hữu – kiểm tra H ≥ 20 m @ 2 m³/h",
+   "connects_to": [
+    "cap-14",
+    "cap-13",
+    "cap-15",
+    "dx-cap-3",
+    "dx-cap-154"
+   ],
+   "circuit": "Tủ T1 – mạch bơm cấp",
+   "note": "Đẩy từ bể ngầm (đáy −1,30) lên miệng bồn +13,30: cần ~19 m (xem calc.pump). Xem nhãn bơm 2023; thiếu thì thay bơm ly tâm 0,5–0,75 kW (Q 2 m³/h, H 22–25 m). Nguồn: tủ T1 (khái niệm).",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-153",
+   "kind": "point",
+   "type": "van_mot_chieu",
+   "fl": "T1",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     0.3,
+     -8.0,
+     0.3
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van 1 chiều + van khóa + đồng hồ áp đầu đẩy bơm",
+   "connects_to": [
+    "dx-cap-152",
+    "cap-15"
+   ],
+   "circuit": null,
+   "note": "Kiểm tra / bổ sung nếu bộ 2023 chưa có.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-154",
+   "kind": "point",
+   "type": "phao_dien",
+   "fl": "T1",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     3.9,
+     -9.0,
+     -0.5
+    ]
+   ],
+   "d_mm": null,
+   "label": "Phao chống cạn bể ngầm (bảo vệ bơm)",
+   "connects_to": [
+    "cap-11",
+    "dx-cap-152"
+   ],
+   "circuit": "Tủ T1 – mạch bơm cấp",
+   "note": "Nối tiếp với phao bồn mái trong mạch điều khiển bơm.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-155",
+   "kind": "point",
+   "type": "van_khoa_tong",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.25,
+     -9.8,
+     2.95
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van khóa tổng cấp T1 trên ống C1 cũ (trần WC1, nắp thăm)",
+   "connects_to": [
+    "cap-24",
+    "dx-cap-38"
+   ],
+   "circuit": null,
+   "note": "Theo khái niệm “van cấp T1 tại K1 trần WC1”; vị trí ống C1 dò thực tế.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-156",
+   "kind": "pipe",
+   "type": "ong_cap_nhanh",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.25,
+     -9.8,
+     2.45
+    ],
+    [
+     0.25,
+     -9.55,
+     2.45
+    ],
+    [
+     0.16,
+     -9.55,
+     2.45
+    ],
+    [
+     0.16,
+     -9.3,
+     2.45
+    ],
+    [
+     0.16,
+     -9.3,
+     1.98
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Nhánh lạnh bình NL WC1 mới Ø20 (tê trên C1 cũ)",
+   "connects_to": [
+    "cap-24",
+    "dx-cap-158"
+   ],
+   "circuit": null,
+   "note": "Trong hộp K1 tầng 1 rồi âm tường trục 1*.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-157",
+   "kind": "pipe",
+   "type": "ong_cap_nong",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.16,
+     -9.05,
+     1.98
+    ],
+    [
+     0.16,
+     -9.05,
+     2.55
+    ],
+    [
+     0.16,
+     -9.55,
+     2.55
+    ],
+    [
+     0.37,
+     -9.72,
+     2.55
+    ]
+   ],
+   "d_mm": 20,
+   "label": "Ống nóng bình WC1 mới Ø20 PN20 → nối ống nóng cũ (cap-39)",
+   "connects_to": [
+    "dx-cap-158",
+    "cap-39",
+    "cap-61"
+   ],
+   "circuit": null,
+   "note": "Cắt ống nóng cũ từ bình WC3 tầng 2 ở +2,60, bịt đầu trên; nối vào nhánh nóng T1 cũ (cap-61/62) đang cấp lavabo + sen WC1.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-158",
+   "kind": "point",
+   "type": "may_nuoc_nong",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.28,
+     -9.17,
+     2.0
+    ]
+   ],
+   "d_mm": null,
+   "label": "Bình nóng lạnh WC1 mới 20–30 L (tường trục 1*, trên khu sen)",
+   "connects_to": [],
+   "circuit": null,
+   "note": "Khái niệm: WC3 tầng 2 bị bỏ → WC1 mất nguồn nóng → lắp bình riêng. Mạch điện từ tủ T1.",
+   "uncertain": true
+  },
+  {
+   "id": "dx-cap-159",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T1",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.37,
+     -9.72,
+     2.62
+    ]
+   ],
+   "d_mm": null,
+   "label": "Cắt + bịt ống nóng cũ WC3 → WC1 (phần trên +2,60)",
+   "connects_to": [
+    "cap-39",
+    "cap-40",
+    "cap-38"
+   ],
+   "circuit": null,
+   "note": "",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-160",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T2",
+   "flat": "Căn B",
+   "pts": [
+    [
+     0.25,
+     -9.86,
+     3.9
+    ]
+   ],
+   "d_mm": null,
+   "label": "Cắt + bịt 2 tê cũ trên C1 sang WC3 cũ",
+   "connects_to": [
+    "cap-25",
+    "cap-31",
+    "cap-33"
+   ],
+   "circuit": null,
+   "note": "Làm khi mở tường WC B; hoặc thay đoạn C1 +3,60…+7,20 bằng PPR Ø32 trong hộp K1 (khuyên).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-161",
+   "kind": "point",
+   "type": "bit_ong",
+   "fl": "T2",
+   "flat": "Văn phòng",
+   "pts": [
+    [
+     7.06,
+     -9.92,
+     3.9
+    ]
+   ],
+   "d_mm": null,
+   "label": "Tháo ống C1-D34 cũ 2/A + nhánh vòi cũ (cap-29) – bịt",
+   "connects_to": [
+    "cap-27",
+    "cap-28",
+    "cap-29",
+    "cap-30",
+    "cap-23"
+   ],
+   "circuit": null,
+   "note": "Mái BTCT cũ thành sàn T3 → hết nguồn; dùng lại chỗ cho hộp K3.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-162",
+   "kind": "point",
+   "type": "van_giam_ap",
+   "fl": "MAI",
+   "flat": "Nhà chủ",
+   "pts": [
+    [
+     0.36,
+     -6.51,
+     11.45
+    ]
+   ],
+   "d_mm": 32,
+   "label": "Van giảm áp DN25 nhánh T1 (đặt 1,0 bar) + đồng hồ áp 2 phía",
+   "connects_to": [
+    "dx-cap-15",
+    "dx-cap-22"
+   ],
+   "circuit": null,
+   "note": "Kvs ≥ 6 m³/h. Không có van: T1 thấp nhất (+0,20) tĩnh 34,3 m khi bơm dừng và 50,8 m nếu biến tần lỗi (H0 38 m) – mạng PVC 2023 + thiết bị cũ T1 vốn chạy ≈ 10–11 m. Có van: T1 thấp nhất ≤ 23,2 m; sen WC1 ≈ 14,6 m khi bơm chạy; mất điện: van mở hoàn toàn (mất ≈ 1,3 m). Lắp sau ĐH-T1, có van khóa 2 đầu + lọc Y nhỏ (hoặc lọc tích hợp) để thay không phải xả ống góp.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-163",
+   "kind": "point",
+   "type": "phao_dien",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     1.26,
+     -7.8,
+     13.18
+    ]
+   ],
+   "d_mm": null,
+   "label": "Phao chống cạn (chống chạy khô) bơm tăng áp – cắt +11,70 / chạy lại +11,90",
+   "connects_to": [
+    "dx-cap-1",
+    "dx-cap-9"
+   ],
+   "circuit": "TĐ-C/10 – tín hiệu về biến tần bơm tăng áp",
+   "note": "Phao cáp treo qua nắp bồn, quả phao ở +11,70 (cổ ra Ø50 tâm +11,56): bồn cạn → ngắt bơm tăng áp (ngõ vào biến tần, dây dx-dien-368) trước khi hút khí; biến tần còn tự ngắt khi chạy khô. Không thay phao bơm cấp T1 (dx-cap-3).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-164",
+   "kind": "box",
+   "type": "hop_che_bom",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     2.15,
+     -7.05,
+     11.12
+    ],
+    [
+     2.85,
+     -6.38,
+     11.85
+    ]
+   ],
+   "d_mm": null,
+   "label": "Hộp che bơm tăng áp toàn nhà (cách âm, thoáng gió, mái che) + khung đỡ chống rung",
+   "connects_to": [
+    "dx-cap-9",
+    "dx-cap-10"
+   ],
+   "circuit": null,
+   "note": "Vỏ tôn/inox lót bông cách âm, cửa lật để bảo trì, lam thông gió ở mặt đông/nam (biến tần cần tản nhiệt); mặt bắc (y −6,38) KÍN + tấm chắn vì hộp nằm ngay trước mặt thổi gió nóng của dàn CN-B; cách mặt thổi dàn nóng CN-B 0,82 m, cách giá GD-CN 0,78 m, cách thành bồn 0,75 m, cách cột giá bồn 0,30 m; khung □50 tựa cột GB2 + 2 chân trên DAN-08 (y −7,20) qua mạch tấm (chụp chống thấm như chân GD-CN); bơm + bình 24 L + khung ≈ 80 kg – KS kết cấu duyệt (Q-C11).",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-165",
+   "kind": "point",
+   "type": "van_mot_chieu",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     2.4,
+     -6.66,
+     11.75
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van 1 chiều lò xo + van khóa DN40 đầu đẩy bơm (sau khớp nối mềm)",
+   "connects_to": [
+    "dx-cap-11"
+   ],
+   "circuit": null,
+   "note": "Van 1 chiều lò xo (chống chảy ngược khi bơm dừng) + van khóa để tháo bơm không xả ống góp.",
+   "uncertain": false
+  },
+  {
+   "id": "dx-cap-166",
+   "kind": "point",
+   "type": "van",
+   "fl": "MAI",
+   "flat": "Khu chung",
+   "pts": [
+    [
+     2.18,
+     -6.82,
+     11.48
+    ]
+   ],
+   "d_mm": null,
+   "label": "Van khóa + khớp nối mềm DN40 đầu hút bơm",
+   "connects_to": [
+    "dx-cap-8"
+   ],
+   "circuit": null,
+   "note": "Khớp nối mềm cao su/inox DN40 2 đầu bơm: cắt rung truyền vào ống và mái; ống gần bơm kẹp đai lót cao su.",
+   "uncertain": false
+  }
+ ],
+ "review": {
+  "reviewer": "Soát ướt (cấp + thoát) – phản biện độc lập, 24/11/2026 (tools/dx_wet_review_check.py + dx_wet_review_fix.py)",
+  "fixes": [
+   "C-B (dx-cap-23/39/40/41/69/70/71): ống đứng C-B Ø32 trùng ống thông hơi TH1 Ø90 (tâm cách 0,02 m) suốt T2 trần → T3 → mái → dời về (0,38; −9,52), lõi Ø40 mới cách dầm ≥ 0,16 và cách lõi TH1 0,06.",
+   "CB (dx-cap-32/37): ống bơm lên bồn ở T3 đặt x 0,20 ăn vào tường chắn mái T3-P01 → x 0,235.",
+   "C-A (dx-cap-24/42/43/44/53/54/55, P2 dx-cap-30): ống đứng C-A Ø32 (0,318; −4,80) gần như chạm TH2 Ø60 (khe 2 mm) và lõi Ø40 chồng lên lõi Ø75 của TH2 → C-A (0,34; −4,83), TH2 (0,34; −4,735): 2 lõi cách nhau 0,04, cả hai cách dầm ≥ 0,10.",
+   "Bình nóng lạnh D (dx-cap-102/108/109/111): bình (x 0,33–0,79) chạm TH2/C-A trong hộp S-AD → dời +0,07 m (điểm đấu điện bình D của hệ điện dời theo).",
+   "Ống tràn bồn dx-cap-33: thả xuống +10,85 sát miệng máng (trước xả rơi 0,65 m); hệ thoát bỏ ống tràn trùng (dx-thoat-189).",
+   "Ống nóng WC VP dx-cap-93: cắt ống thoát T3E-RUA Ø90 (dx-thoat-32) 2 chỗ trong trần WC VP → đổi tuyến về y −9,20 (không còn giao)."
+  ],
+  "remaining_issues": [
+   "TỦ ĐIỆN TĐ-C (dx-dien-25) trên mặt phòng server của vách T3-W15, cách ống cấp lavabo E (mặt WC E) 0,27 m – không nằm dưới ống nhưng cùng 1 vách ALC 100: chống thấm kỹ mặt WC hoặc dời lavabo E (Q-C5).",
+   "HỆ ĐIỆN: đầu nối bình NL D dời +0,07 theo bình (dx-cap-111); trần thả WC B phải ≤ +6,50 (ống cấp B ở +6,55/+6,60).",
+   "Ống cấp T3 trong tường biên trục A: các ống xuống bình NL / bồn cầu / lavabo E, G (x 5,45–8,82, y −9,895) đục 2–3 cm vào tường ALC ngoài T3-W02 và ~10 cm vào tường chắn mái gạch T3-P03 dưới +8,20 – trái giả định của chính đề xuất (\"không đục tường ngoài trục A tầng 3\"). Đề nghị đi nổi + ốp hộp mỏng sát mặt tường (y −9,86 trên +8,20; y −9,78 dưới +8,20).",
+   "Ống C-T1 (dx-cap-38) và CB dùng lại lỗ sàn mái cũ – tọa độ 2023 rơi vào dầm DM1/A: phải dò (Q-C9). Lõi Ø40 C-B (0,38; −9,52) và C-A (0,34; −4,83) mới, cùng lõi TH1/TH2 – KS kết cấu duyệt.",
+   "Bàn treo PN E (x 0,45–0,99) phải cắt ngắn 3 cm (hộp K1 T3 tới x 0,48) – hỏi chủ nhà.",
+   "[chủ nhà 24/11] Bơm tăng áp toàn nhà: khi mất điện (bypass tự chảy) sen T2 chỉ 2,2–3,2 m (sát 3 m), sen T3 không đạt (chỉ vòi thấp) – chấp nhận như chế độ dự phòng; có điện thì mọi nhánh đạt.",
+   "Bơm cấp lên bồn 2023 phải đạt ≥ 21 m ở 2 m³/h (Q-C2) – nhiều khả năng phải thay.",
+   "Kiểm chéo lúc ghi (dx_wet_review_check.py): ống cấp/thoát không va chạm ống, cáp, ống gió, tủ, dàn lạnh của new_dien.json / new_dh.json hiện hành."
+  ],
+  "standards_checked": [
+   "TCVN 4513:1988 – q tính toán (Bảng 13 đương lượng; toàn nhà 1,48 l/s qua 1 bơm), áp lực tự do ≥ 3 m ở sen (bơm chạy: T1 14,6 m, T2 22,2–22,7 m, T3 17,4–18,3 m), áp làm việc ≤ 60 m (lớn nhất 47,2 m khi biến tần lỗi), vận tốc ≤ 1,5 m/s (≤ 1,13 m/s), dung tích két + trạm bơm [chủ nhà 24/11]",
+   "TCVN 4474:1987 – ống tràn ≥ ống vào (Ø42 > Ø32), xả hở có khe khí vào máng",
+   "QCVN 06:2022/BXD + hồ sơ PCCC (ĐC-22 thang leo mái dùng chung cho bồn / đồng hồ; chèn kín lỗ xuyên sàn) – hồ sơ không yêu cầu họng nước / sprinkler",
+   "QCVN 12:2014/BXD + TCVN 9206:2012 – bơm, bình NL qua RCBO 30 mA (hệ điện); không đặt tủ điện dưới ống nước (kiểm: không có)",
+   "Hướng dẫn NSX PPR (PN10 lạnh / PN20 nóng / PN16 ống đẩy) và tấm ALC (chỉ rãnh đứng)"
+  ],
+  "coverage_summary": {
+   "A-chau": {
+    "fl": "T2",
+    "loai": "sink",
+    "phong": "T2-02",
+    "cap": [
+     "dx-cap-67"
+    ],
+    "thoat": [
+     "dx-thoat-11",
+     "dx-thoat-54",
+     "dx-thoat-86"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-bon-cau": {
+    "fl": "T2",
+    "loai": "toilet",
+    "phong": "T2-04",
+    "cap": [
+     "dx-cap-63"
+    ],
+    "thoat": [
+     "dx-thoat-12"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-vung-tam": {
+    "fl": "T2",
+    "loai": "shower_area",
+    "phong": "T2-04",
+    "cap": [
+     "dx-cap-65"
+    ],
+    "thoat": [
+     "dx-thoat-13",
+     "dx-thoat-70"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-sen": {
+    "fl": "T2",
+    "loai": "shower_head",
+    "phong": "T2-04",
+    "cap": [
+     "dx-cap-65"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-lavabo": {
+    "fl": "T2",
+    "loai": "basin",
+    "phong": "T2-04",
+    "cap": [
+     "dx-cap-66"
+    ],
+    "thoat": [
+     "dx-thoat-14",
+     "dx-thoat-80"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-binh-nong": {
+    "fl": "T2",
+    "loai": "water_heater",
+    "phong": "T2-04",
+    "cap": [
+     "dx-cap-64"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-ML-khach": {
+    "fl": "T2",
+    "loai": "ac_indoor",
+    "phong": "T2-01",
+    "cap": [],
+    "thoat": [
+     "dx-thoat-190"
+    ],
+    "dh": [
+     "dx-dh-2"
+    ],
+    "ket_qua": "OK"
+   },
+   "A-ML-ngu": {
+    "fl": "T2",
+    "loai": "ac_indoor",
+    "phong": "T2-03",
+    "cap": [],
+    "thoat": [
+     "dx-thoat-190",
+     "dx-thoat-191"
+    ],
+    "dh": [
+     "dx-dh-1"
+    ],
+    "ket_qua": "OK"
+   },
+   "B-chau": {
+    "fl": "T2",
+    "loai": "sink",
+    "phong": "T2-06",
+    "cap": [
+     "dx-cap-85"
+    ],
+    "thoat": [
+     "dx-thoat-19",
+     "dx-thoat-87"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-may-giat": {
+    "fl": "T2",
+    "loai": "washer",
+    "phong": "T2-06",
+    "cap": [
+     "dx-cap-86"
+    ],
+    "thoat": [
+     "dx-thoat-20",
+     "dx-thoat-76"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-bon-cau": {
+    "fl": "T2",
+    "loai": "toilet",
+    "phong": "T2-08",
+    "cap": [
+     "dx-cap-83"
+    ],
+    "thoat": [
+     "dx-thoat-16"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-vung-tam": {
+    "fl": "T2",
+    "loai": "shower_area",
+    "phong": "T2-08",
+    "cap": [
+     "dx-cap-82"
+    ],
+    "thoat": [
+     "dx-thoat-17",
+     "dx-thoat-71"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-sen": {
+    "fl": "T2",
+    "loai": "shower_head",
+    "phong": "T2-08",
+    "cap": [
+     "dx-cap-82"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-lavabo": {
+    "fl": "T2",
+    "loai": "basin",
+    "phong": "T2-08",
+    "cap": [
+     "dx-cap-84"
+    ],
+    "thoat": [
+     "dx-thoat-18",
+     "dx-thoat-81"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-binh-nong": {
+    "fl": "T2",
+    "loai": "water_heater",
+    "phong": "T2-08",
+    "cap": [
+     "dx-cap-81"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "B-ML-khach": {
+    "fl": "T2",
+    "loai": "ac_indoor",
+    "phong": "T2-05",
+    "cap": [],
+    "thoat": [
+     "dx-thoat-192",
+     "dx-thoat-193"
+    ],
+    "dh": [
+     "dx-dh-4"
+    ],
+    "ket_qua": "OK"
+   },
+   "B-ML-ngu": {
+    "fl": "T2",
+    "loai": "ac_indoor",
+    "phong": "T2-07",
+    "cap": [],
+    "thoat": [
+     "dx-thoat-192"
+    ],
+    "dh": [
+     "dx-dh-3"
+    ],
+    "ket_qua": "OK"
+   },
+   "VP-bon-cau": {
+    "fl": "T2",
+    "loai": "toilet",
+    "phong": "T2-11",
+    "cap": [
+     "dx-cap-98"
+    ],
+    "thoat": [
+     "dx-thoat-21"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "VP-lavabo": {
+    "fl": "T2",
+    "loai": "basin",
+    "phong": "T2-11",
+    "cap": [
+     "dx-cap-99"
+    ],
+    "thoat": [
+     "dx-thoat-22",
+     "dx-thoat-82"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "VP-vung-tam": {
+    "fl": "T2",
+    "loai": "shower_area",
+    "phong": "T2-11",
+    "cap": [
+     "dx-cap-97"
+    ],
+    "thoat": [
+     "dx-thoat-23",
+     "dx-thoat-72"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "VP-sen": {
+    "fl": "T2",
+    "loai": "shower_head",
+    "phong": "T2-11",
+    "cap": [
+     "dx-cap-97"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "VP-binh-nong": {
+    "fl": "T2",
+    "loai": "water_heater",
+    "phong": "T2-11",
+    "cap": [
+     "dx-cap-96"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "VP-ML-1": {
+    "fl": "T2",
+    "loai": "ac_cassette",
+    "phong": "T2-09",
+    "cap": [],
+    "thoat": [
+     "dx-thoat-194",
+     "dx-thoat-195"
+    ],
+    "dh": [
+     "dx-dh-5"
+    ],
+    "ket_qua": "OK"
+   },
+   "VP-ML-2": {
+    "fl": "T2",
+    "loai": "ac_cassette",
+    "phong": "T2-10",
+    "cap": [],
+    "thoat": [
+     "dx-thoat-194"
+    ],
+    "dh": [
+     "dx-dh-6"
+    ],
+    "ket_qua": "OK"
+   },
+   "D-chau-rua": {
+    "fl": "T3",
+    "loai": "sink",
+    "phong": "T3-02",
+    "cap": [
+     "dx-cap-115"
+    ],
+    "thoat": [
+     "dx-thoat-28",
+     "dx-thoat-88"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "D-may-giat": {
+    "fl": "T3",
+    "loai": "washer",
+    "phong": "T3-02",
+    "cap": [
+     "dx-cap-116"
+    ],
+    "thoat": [
+     "dx-thoat-27",
+     "dx-thoat-77"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "D-bon-cau": {
+    "fl": "T3",
+    "loai": "toilet",
+    "phong": "T3-04",
+    "cap": [
+     "dx-cap-112"
+    ],
+    "thoat": [
+     "dx-thoat-24"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "D-lavabo": {
+    "fl": "T3",
+    "loai": "basin",
+    "phong": "T3-04",
+    "cap": [
+     "dx-cap-114"
+    ],
+    "thoat": [
+     "dx-thoat-29",
+     "dx-thoat-83"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "D-tam": {
+    "fl": "T3",
+    "loai": "shower",
+    "phong": "T3-04",
+    "cap": [
+     "dx-cap-113"
+    ],
+    "thoat": [
+     "dx-thoat-25",
+     "dx-thoat-73"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "D-binh-nong": {
+    "fl": "T3",
+    "loai": "water_heater",
+    "phong": "T3-04",
+    "cap": [
+     "dx-cap-111"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "E-may-giat": {
+    "fl": "T3",
+    "loai": "washer",
+    "phong": "T3-06",
+    "cap": [
+     "dx-cap-133"
+    ],
+    "thoat": [
+     "dx-thoat-34",
+     "dx-thoat-78"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "E-chau": {
+    "fl": "T3",
+    "loai": "sink",
+    "phong": "T3-06",
+    "cap": [
+     "dx-cap-132"
+    ],
+    "thoat": [
+     "dx-thoat-33",
+     "dx-thoat-89"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "E-lavabo": {
+    "fl": "T3",
+    "loai": "basin",
+    "phong": "T3-08",
+    "cap": [
+     "dx-cap-131"
+    ],
+    "thoat": [
+     "dx-thoat-36",
+     "dx-thoat-84"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "E-bon-cau": {
+    "fl": "T3",
+    "loai": "toilet",
+    "phong": "T3-08",
+    "cap": [
+     "dx-cap-130"
+    ],
+    "thoat": [
+     "dx-thoat-31"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "E-tam": {
+    "fl": "T3",
+    "loai": "shower",
+    "phong": "T3-08",
+    "cap": [
+     "dx-cap-129"
+    ],
+    "thoat": [
+     "dx-thoat-35",
+     "dx-thoat-74"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "E-binh-nong": {
+    "fl": "T3",
+    "loai": "water_heater",
+    "phong": "T3-08",
+    "cap": [
+     "dx-cap-128"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "G-chau-rua": {
+    "fl": "T3",
+    "loai": "sink",
+    "phong": "T3-09",
+    "cap": [
+     "dx-cap-151"
+    ],
+    "thoat": [
+     "dx-thoat-41",
+     "dx-thoat-90"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "G-may-giat": {
+    "fl": "T3",
+    "loai": "washer",
+    "phong": "T3-09",
+    "cap": [
+     "dx-cap-150"
+    ],
+    "thoat": [
+     "dx-thoat-42",
+     "dx-thoat-79"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "G-bon-cau": {
+    "fl": "T3",
+    "loai": "toilet",
+    "phong": "T3-11",
+    "cap": [
+     "dx-cap-148"
+    ],
+    "thoat": [
+     "dx-thoat-38"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "G-lavabo": {
+    "fl": "T3",
+    "loai": "basin",
+    "phong": "T3-11",
+    "cap": [
+     "dx-cap-149"
+    ],
+    "thoat": [
+     "dx-thoat-43",
+     "dx-thoat-85"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "G-binh-nong": {
+    "fl": "T3",
+    "loai": "water_heater",
+    "phong": "T3-11",
+    "cap": [
+     "dx-cap-146"
+    ],
+    "thoat": [],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "G-tam": {
+    "fl": "T3",
+    "loai": "shower",
+    "phong": "T3-11",
+    "cap": [
+     "dx-cap-147"
+    ],
+    "thoat": [
+     "dx-thoat-39",
+     "dx-thoat-75"
+    ],
+    "dh": [],
+    "ket_qua": "OK"
+   },
+   "A-may-giat (chưa có trong mô hình)": {
+    "ghi_chu": "cấp: tê chờ dx-cap-68 trong trần WC A; thoát: CHƯA có phễu/ống chờ – nếu đặt máy giặt A cần lỗ khoan + PM-A (hỏi chủ nhà)"
+   },
+   "VP-pantry (chưa có)": {
+    "ghi_chu": "không cấp / không thoát (mô hình không có chậu pantry)"
+   },
+   "WC1 T1 – bình NL mới": {
+    "ghi_chu": "cấp: dx-cap-156/157/158 (T1)"
+   }
+  },
+  "cap_nhat_chu_nha_2411": "dx_owner2411_patch.py: cụm mái làm lại theo quyết định 4 (dx-cap-4…14, 22 đổi hình học/nhãn, thêm dx-cap-162…166); calc.kiem_tra_ap_luc / bom_tang_ap / kiem_tra_mat_bang_mai tính lại; kiểm lại bằng dx_cap_check, dx_wet_review_check, dx_rv_dry_check."
+ },
+ "owner_decisions": [
+  {
+   "id": "CN-2411-1457-4",
+   "date": "2026-11-24",
+   "time": "14:57Z",
+   "quote": "bơm tăng áp trên mái cho toàn nhà",
+   "question": "(4) Bơm tăng áp chỉ cho T3 (D, E, G) hay cho cả nhà; đặt ở đâu?",
+   "meaning": "1 cụm bơm tăng áp trên mái cạnh bồn cấp cả 7 nhánh đồng hồ (T1, A, B, VP, D, E, G) qua 1 ống góp có áp; giữ ống bypass tự chảy (van 1 chiều) để mất điện / bơm hỏng vẫn có nước. Thay phương án cũ (bơm chỉ cho D, E, G; T1, A, B, VP tự chảy).",
+   "status": "da_chot",
+   "applied_here": "Cụm mái làm lại: 1 bơm biến tần 0,75 kW + 1 ống góp có áp Ø50 + bypass tự chảy; van giảm áp nhánh T1; phao chống cạn; hộp che bơm (dx-cap-4…14, 22, 162…166); calc tính lại cho toàn nhà.",
+   "questions": [
+    "Q-C10"
+   ]
+  },
+  {
+   "id": "CN-2411-1457-2",
+   "date": "2026-11-24",
+   "time": "14:57Z",
+   "quote": "ok",
+   "question": "(2) Mỗi căn 2 hay 3 người? (3 người → thêm bể ≈ 2 m³ hoặc hút bùn 6 tháng/lần)",
+   "meaning": "CHƯA RÕ chủ nhà chọn 2 hay 3 người – đã hỏi lại. Giữ đề xuất hiện tại: 2 người/căn, hầm tự hoại 2,7 m³ hiện hữu, hút bùn 12 tháng/lần; KHÔNG thiết kế bể thêm cho tới khi chủ nhà xác nhận.",
+   "status": "cho_chu_nha_xac_nhan",
+   "applied_here": "Nhu cầu nước giữ 2 người/căn (chờ xác nhận); lưu lượng tính toán theo đương lượng thiết bị không đổi.",
+   "questions": []
+  },
+  {
+   "id": "CN-2411-1457-3",
+   "date": "2026-11-24",
+   "time": "14:57Z",
+   "quote": "công tơ con ở phòng kỹ thuật",
+   "question": "(3) Công tơ điện con đặt trong phòng kỹ thuật T3 (phương án A) hay cụm công tơ ở cổng (phương án B)?",
+   "meaning": "Phương án A: 1 công tơ EVN 3 pha tại cổng (TCT) + 7 công tơ con (A, B, VP, D, E, G, CHUNG) trong tủ TĐ-KT phòng kỹ thuật T3. Bỏ hẳn phương án cụm công tơ ở cổng (không còn là lựa chọn).",
+   "status": "da_chot",
+   "applied_here": "Điện bơm tăng áp đo qua công tơ CHUNG trong TĐ-KT (new_dien TĐ-C/10).",
+   "questions": []
+  }
+ ],
+ "dx_owner2411_patch": {
+  "script": "mep/tools/dx_owner2411_patch.py",
+  "nguon": "mep/backup/new_cap.before-owner2411.json",
+  "sha1_noi_dung": "da4b9ff072fd69c1d292fc579aec8392ea9dcfbd",
+  "ghi_chu": "sha1 của nội dung (trừ khóa này và calc.self_check) lúc script ghi – script chỉ ghi đè khi file còn nguyên như vậy hoặc còn bằng bản backup"
+ }
+}

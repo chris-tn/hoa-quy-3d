@@ -1,0 +1,145 @@
+{
+ "source": "chủ nhà 28/11/2026 05:31Z (Telegram): \"ốp pn3 tầng 1 nhé! mặt hướng bếp thì ốp màu bếp! mặt trước sơn trắng, mặt trong màu xanh đậm – hãy tìm vật liệu tấm ốp tường than tre\"",
+ "room": "T1-06",
+ "hall_room": "T1-10",
+ "materials": [
+  {
+   "id": "than_tre_xanh_dam",
+   "name_vi": "Tấm ốp than tre màu trơn xanh đậm (navy), mờ – phương án 28/11 cho mặt trong PN3, 29/11 chủ nhà đổi sang sage (giữ trong thư viện, không dùng)",
+   "short": "Than tre xanh đậm",
+   "color": "#24324A",
+   "roughness": 0.55
+  },
+  {
+   "id": "than_tre_sage",
+   "name_vi": "Tấm ốp than tre màu trơn xanh sage (#8f9888), mờ – mặt trong PN3 tầng 1 (chủ nhà 29/11: \"đổi màu xanh ngoài vào trong\"; mã màu chốt theo mẫu thật)",
+   "short": "Than tre xanh sage (trong PN3)",
+   "color": "#8F9888",
+   "roughness": 0.55
+  },
+  {
+   "id": "than_tre_xam",
+   "name_vi": "Tấm ốp than tre màu trơn xám ghi, mờ – mặt tường PN3 phía hành lang nhìn sang bếp, theo màu kính ốp lưng bếp thật (ảnh chủ nhà 29/11, đo ≈ #4a4e52; mã màu chốt theo mẫu thật)",
+   "short": "Than tre xám (màu bếp)",
+   "color": "#4A4E52",
+   "roughness": 0.55
+  }
+ ],
+ "panel_width_m": 1.22,
+ "walls": "than_tre_sage",
+ "skirting": null,
+ "feature_hall": {
+  "material": "than_tre_xam",
+  "where": "mặt tường T1-N02 phía hành lang (y −6,56, x 1,92–5,47, cao tới trần) – nhìn sang bếp, màu xám như bếp (29/11)",
+  "ax": "y",
+  "at": -6.56
+ },
+ "front_note": "mặt trước PN3 (T1-N01 phía hành lang, x 5,47, có cửa D-PN3) giữ sơn nước trắng như các tường khác",
+ "split": {
+  "T1-E13": 5.42
+ },
+ "views": [
+  {
+   "id": "pn3-t1",
+   "name": "PN3 tầng 1 – ốp than tre xanh sage (bên trong)",
+   "pos": [
+    6.9,
+    -2.6,
+    7.0
+   ],
+   "target": [
+    3.5,
+    -5.3,
+    0.8
+   ],
+   "show_up_to": "T1",
+   "layers_on": [],
+   "cut": {
+    "mode": "none"
+   },
+   "clip_z": 2.7,
+   "bb": [
+    1.7,
+    -6.7,
+    0.0,
+    5.6,
+    -3.8,
+    2.7
+   ],
+   "pn3": true,
+   "note": "ẩn phần trên +2,70 để nhìn vào trong · mặt trong ốp than tre xanh sage (chủ nhà 29/11 đổi từ xanh đậm)"
+  },
+  {
+   "id": "pn3-t1-bep",
+   "name": "PN3 tầng 1 – mặt hướng bếp xám (màu bếp) + mặt trước sơn trắng",
+   "pos": [
+    10.2,
+    -8.3,
+    5.2
+   ],
+   "target": [
+    4.4,
+    -8.1,
+    1.0
+   ],
+   "show_up_to": "T1",
+   "layers_on": [],
+   "cut": {
+    "mode": "none"
+   },
+   "clip_z": 2.7,
+   "bb": [
+    1.8,
+    -9.9,
+    0.0,
+    7.0,
+    -6.3,
+    2.7
+   ],
+   "pn3": true,
+   "note": "ẩn phần trên +2,70 · mặt PN3 nhìn sang bếp ốp than tre xám như kính ốp bếp, mặt trước (có cửa PN3) sơn trắng · bếp T1 vẽ lại theo ảnh thật: cánh tủ trắng, kính ốp lưng bếp xám, đá đen (chủ nhà 29/11)"
+  }
+ ],
+ "cap_walls": [
+  "T1-E10",
+  "T1-E11",
+  "T1-N01",
+  "T1-N02",
+  "T1-N07",
+  "T1-E13"
+ ],
+ "source_2911": "chủ nhà 29/11/2026 06:24Z (Telegram, kèm ảnh bếp thật photo_2614): \"mặt ngoài bếp đang màu xám này mà sao thành xanh – 1/ đổi màu xanh ngoài vào trong, 2/ sửa màu xám cho bếp\"",
+ "kitchen_t1": {
+  "source": "chủ nhà 29/11/2026 06:24Z (Telegram, kèm ảnh bếp thật photo_2614): \"mặt ngoài bếp đang màu xám này mà sao thành xanh – 1/ đổi màu xanh ngoài vào trong, 2/ sửa màu xám cho bếp\"",
+  "room": "T1-02",
+  "materials": [
+   {
+    "id": "kinh_op_bep_xam",
+    "name_vi": "Kính ốp lưng bếp xám ghi (kính sơn màu) – bếp T1 hiện trạng theo ảnh chủ nhà 29/11 (đo ≈ #4a4e52)",
+    "cat": "wall",
+    "color": "#4A4E52",
+    "roughness": 0.06
+   }
+  ],
+  "backsplash": "kinh_op_bep_xam",
+  "furniture_override": {
+   "T1": {
+    "kitchen_counter": {
+     "doors": "tu_bep_trang",
+     "box_sides": "tu_bep_trang",
+     "backsplash": "kinh_op_bep_xam"
+    }
+   }
+  },
+  "flats": {
+   "NHA-CHU": {
+    "kitchen": {
+     "base_doors": "tu_bep_trang",
+     "backsplash": "kinh_op_bep_xam"
+    }
+   }
+  },
+  "note": "bếp T1 theo ảnh thật photo_2614 (29/11): cánh tủ trên + dưới trắng kem bóng, mặt đá granite đen, kính ốp lưng bếp xám; 3D trước đó vẽ cánh tủ dưới xanh sage + gạch ốp trắng 75×300",
+  "backsplash_before_id": "gach_op_bep_75x300"
+ }
+}
